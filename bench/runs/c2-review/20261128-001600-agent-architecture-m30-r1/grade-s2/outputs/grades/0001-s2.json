@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because an agent is defined by the cycle of the model choosing an action, the program running it and the result coming back, while a longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the model only outputs a structured request naming check_calendar with its arguments, and the program runs the tool and sends the result back, so the model never touches the booking system."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "No, option c is the belief that an agent needs no stopping condition: when the same edit and the same failing test repeat, more steps add nothing, so a step limit that ends the loop and reports back is the safeguard."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right, but the belief that the model runs each tool itself is wrong: like a coach who calls the play while the team runs it, the model only requests a tool. The four calls are the question plus three results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the program puts the result into the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer, which makes every step a fresh model call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the model chooses from each tool's whole description, meaning its name, what it does and its parameters, so check_calendar and check_booking could look alike by name but differ in purpose and parameters."
+    }
+  ],
+  "summary": "- You have down the loop itself (q1), what the model outputs for a tool call (q2) and what the program does with a result (q5).\n- q3 (M6): an agent needs a stopping condition because repeating the same failure never fixes itself. Practice: write the assistant's loop as a Python while loop with a step limit, and say what it reports when it stops.\n- q4 (M4): the model never runs a tool, the program does. Practice: redraw one request as two columns, model outputs and program actions, and check that the model column holds only tool requests and the final answer.\n- q6: the model picks tools from their full descriptions. Practice: write a name, a one-sentence purpose and the parameters for check_calendar, and explain what each part tells the model.\n- You will know it is fixed when you can retry q3 and q4 and justify each answer, and can say how the model chooses between two tools and why a name alone can mislead."
+}

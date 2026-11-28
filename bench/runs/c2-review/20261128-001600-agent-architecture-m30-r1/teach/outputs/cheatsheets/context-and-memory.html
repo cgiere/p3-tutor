@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #ddd; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } th, td { border-color: #36332e; } }
+  </style>
+</head>
+<body>
+<h1>Context and memory: cheat sheet</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+<table>
+  <tr><th>Home</th><th>Holds</th><th>Cost</th></tr>
+  <tr><td>Context</td><td>Prompt, tools, history, tool results; resent every call</td><td>Every call</td></tr>
+  <tr><td>Notes</td><td>Small, stable, dated facts across sessions, keyed by student</td><td>Only when read back</td></tr>
+  <tr><td>Retrieval</td><td>Chunks of long documents</td><td>Only the chunks returned</td></tr>
+  <tr><td>Live tool</td><td>Anything that changes (calendar)</td><td>Only when called</td></tr>
+</table>
+<ul>
+  <li>Total input = sum of every call's input. A result costs its size times the calls it stays through.</li>
+  <li>Trim: clear finished tool results; compact a near-full conversation.</li>
+  <li>Notes are snapshots: date them.</li>
+  <li>Up front retrieval: fetch before the model runs. Just in time: model calls a search tool.</li>
+</ul>
+<p>Source: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering</a>.</p>
+</body>
+</html>

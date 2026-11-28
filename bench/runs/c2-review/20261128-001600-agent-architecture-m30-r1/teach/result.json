@@ -1,0 +1,127 @@
+{
+  "duration_api_ms": 484023,
+  "stop_reason": "end_turn",
+  "session_id": "edf4e694-4855-47c5-a387-ed5c1d1c9c4d",
+  "total_cost_usd": 1.3883165450000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20001,
+    "cache_read_input_tokens": 415440,
+    "output_tokens": 16898,
+    "output_tokens_details": {
+      "thinking_tokens": 1631
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20001,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 859,
+        "cache_read_input_tokens": 112299,
+        "cache_creation_input_tokens": 2386,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2386
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 60,
+      "outputTokens": 66686,
+      "cacheReadInputTokens": 1477992,
+      "cacheCreationInputTokens": 154624,
+      "webSearchRequests": 0,
+      "costUSD": 1.3568502,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12312,
+      "cacheCreationEphemeral5mInputTokens": 50950,
+      "cacheCreationEphemeral1hInputTokens": 103674,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 44934,
+      "outputTokens": 9481,
+      "cacheReadInputTokens": 3207,
+      "cacheCreationInputTokens": 17603,
+      "webSearchRequests": 2,
+      "costUSD": 0.031466345,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5307,
+      "cacheCreationEphemeral5mInputTokens": 17603,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mwznzc59-e9de4993"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 is written, with a quiz and a cheat sheet. I haven't counted its words or opened it in a browser. My estimate is about 3,000 words, which is inside the 2,700 to 6,750 range for 30 minutes.\n\n**Lesson:** `lessons/0001-context-and-memory.html`. By the end, you can decide what the makerspace assistant keeps in context, what it saves between sessions, and what it looks up.\n- **Context window:** the program resends the whole history on every call, so nothing is kept inside the model. This section has a figure and a check.\n- **Between steps:** repeated results cost tokens on every later call, and a bloated context makes recall worse. It covers clearing finished tool results and compaction.\n- **Between sessions:** memory means notes stored outside the window and read back in. It covers what to save and what to leave out, and a note is a snapshot that can go stale.\n- **Retrieval:** fetching chunks of a long manual, either up front or just in time.\n- **Sorting practice:** a short exercise for sorting items into context, notes, retrieval or a live tool.\n- **Cost example:** a worked token-cost example comparing two search designs, then a practice version with the middle steps left for you.\n\nThe lesson follows your preferences: big picture first, bullets and figures, direct feedback and no praise. I kept it tighter than the last lesson. The main source is Anthropic's [context engineering post](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents), alongside the [Claude docs on context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows).\n\n**Review:** two reviewer passes ran, with 40 and then 29 findings. I fixed them in the lesson, mostly cutting repeated statements and adding missing definitions. The lesson was written from those edits without a third draft, so `drafts/` still holds the pass-2 text. The record is in `review-records/0001-lesson.md`.\n\n**Quiz:** quiz 0002 is ready, with five items and a key. I used new misconception ids M7 to M9 for it. Ask when you want to take it.\n\n**Other files:**\n- `cheatsheets/context-and-memory.html`\n- `RESOURCES.md`\n- `NOTES.md`, updated\n\nAsk me anything in the chat about any part of the lesson.\n\nTwo questions for you:\n- Is about 3,000 words the right size for 30 minutes?\n- Should the next lesson cover retrieval in more depth, such as how to chunk a manual? It's the part of the mission this lesson only introduces.",
+  "ttft_ms": 12991,
+  "type": "result",
+  "duration_ms": 102726,
+  "uuid": "af559f4a-0f2d-4847-ad37-1b1e0d364818",
+  "ttft_stream_ms": 1018,
+  "time_to_request_ms": 33,
+  "first_content_frame_ms": 1018,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

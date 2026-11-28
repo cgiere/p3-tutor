@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 18280,
+  "stop_reason": "end_turn",
+  "session_id": "f1684b81-ba86-4674-b941-db50de4a8633",
+  "total_cost_usd": 0.08441670000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14983,
+    "cache_read_input_tokens": 56827,
+    "output_tokens": 1879,
+    "output_tokens_details": {
+      "thinking_tokens": 656
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14983,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 649,
+        "cache_read_input_tokens": 25027,
+        "cache_creation_input_tokens": 967,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 967
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1879,
+      "cacheReadInputTokens": 56827,
+      "cacheCreationInputTokens": 14983,
+      "webSearchRequests": 0,
+      "costUSD": 0.08441670000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 656,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14983,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Tool calling:** the model can only write text. It can't click, search or book anything itself. So it writes a request in a set format, \"please do X with these details\". Your program does the action and hands the result back as text.\n\n**The analogy: a coach on the sideline**\n- The **coach** is the model. They see the game through reports and decide what to do, but they never touch the ball.\n- The **sideline staff** is your program. They run the plays the coach calls and report back.\n- The **playbook** is the tool list. Each play has a name and a short description, like \"Fast break: use when we're down and need quick points\". The coach picks plays from that list and can't invent new ones.\n\n```\nCoach (model):  \"Run play: check_calendar, laser cutter, Friday\"\n        │\n        ▼\nStaff (your program): actually looks at the calendar\n        │\n        ▼\nReport back:    \"Friday 2-4pm is open\"\n        │\n        ▼\nCoach (model):  reads it, then calls the next play\n                or tells the player the answer\n```\n\n**Your makerspace assistant**\n- A student asks: \"Can I use the laser cutter Friday?\"\n- The model calls the calendar play. Your program checks the real calendar and returns the open slots.\n- The model reads the result and replies, or calls the booking play.\n- This repeats until the coach has what they need. That repeat is the agent loop.\n\n**Why this matters for your design**\n- The model never *does* anything. Your program decides which plays exist and what each one is allowed to do.\n- The model picks plays based on their descriptions, so a vague description gets the wrong play called.\n\n**Trap:** it's tempting to think the model \"has access\" to the calendar. It doesn't. It only sees whatever text the staff brings back.\n\n**One question back:** In the analogy, who actually checks the booking calendar?\n- (i) the model, since it's the one deciding\n- (ii) your program, when the model asks it to\n- (iii) the tool description, since it explains the calendar\n- (iv) the model and your program together, in the same step",
+  "ttft_ms": 2302,
+  "type": "result",
+  "duration_ms": 18545,
+  "uuid": "a0e75007-5163-4f21-8052-0e3e54e6344f",
+  "ttft_stream_ms": 1832,
+  "time_to_request_ms": 237,
+  "first_content_frame_ms": 1832,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1879,
+      "cacheReadInputTokens": 56827,
+      "cacheCreationInputTokens": 14983,
+      "webSearchRequests": 0,
+      "costUSD": 0.08441670000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 656,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14983,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

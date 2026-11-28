@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 11598,
+  "stop_reason": "end_turn",
+  "session_id": "98db7b1f-d85a-4a1a-979b-9ee52f137961",
+  "total_cost_usd": 0.0714613,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14271,
+    "cache_read_input_tokens": 31893,
+    "output_tokens": 1118,
+    "output_tokens_details": {
+      "thinking_tokens": 267
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14271,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 670,
+        "cache_read_input_tokens": 20882,
+        "cache_creation_input_tokens": 4400,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4400
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1118,
+      "cacheReadInputTokens": 31893,
+      "cacheCreationInputTokens": 14271,
+      "webSearchRequests": 0,
+      "costUSD": 0.0714613,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 267,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14271,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading.\n\nHere's a method that works on any multiple-choice item.\n\n**Test each option against the stem**\n```\nstem ──> what is it literally asking?\n            │\n   option ──┴──> does it answer THAT, or just say something true?\n```\n- Restate the question in your own words before you look at the options.\n- Underline the exact thing the stem asks for, such as \"what happens first\", \"why\", or \"which is best\".\n- Check each option against the stem's facts, not against how familiar it sounds.\n- Don't stop at the first option that seems fine. Check them all, because a second option can fit better.\n\n**Trap:** An option can be true in general and still not answer the question. Sports version: \"the ref blew the whistle\" is true of nearly every play, but it doesn't tell you why this play was called a foul.\n\nI'm happy to go through q2 with you right after it's graded, including why each wrong option is tempting.\n\n**One question back:** When you pick between two options that both sound right, what do you usually do?\n- (i) Go with the one that feels more familiar\n- (ii) Go back to the stem and check which one answers exactly what it asks\n- (iii) Pick the longer, more detailed one\n- (iv) Pick the one that's true in the broadest sense",
+  "ttft_ms": 3483,
+  "type": "result",
+  "duration_ms": 11863,
+  "uuid": "2245f68f-2f9f-462f-92e2-13e5fea04d24",
+  "ttft_stream_ms": 3053,
+  "time_to_request_ms": 240,
+  "first_content_frame_ms": 3053,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1118,
+      "cacheReadInputTokens": 31893,
+      "cacheCreationInputTokens": 14271,
+      "webSearchRequests": 0,
+      "costUSD": 0.0714613,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 267,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14271,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

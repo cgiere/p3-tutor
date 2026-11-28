@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chatted with your makerspace assistant on Monday and returns on Friday in a brand-new session. What lets the assistant know on Friday what the student finished on Monday?",
+      "options": [
+        {"id": "a", "text": "The model updated its own weights during Monday's chat"},
+        {"id": "b", "text": "A saved note that the program reads back in on Friday"},
+        {"id": "c", "text": "A larger context window that holds Monday's chat itself"},
+        {"id": "d", "text": "The model keeping earlier chats inside its own memory"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An assistant answers a question in two model calls. Call 1 input: a 1,000-token system prompt and tool definitions plus a 20-token question. The model replies with a 40-token request for search_manuals, which returns 2,000 tokens. Call 2 sends everything so far and the model writes the answer. Counting only input tokens, what is the total across both calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which fact should your assistant look up with a live tool call each time, rather than save in its notes between sessions?",
+      "options": [
+        {"id": "a", "text": "The date a student finished their laser cutter training"},
+        {"id": "b", "text": "The email address a student prefers for confirmations"},
+        {"id": "c", "text": "Whether the vacuum former is free tomorrow afternoon"},
+        {"id": "d", "text": "The student ID number that keys each saved note"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A 200-page manual would fit inside your model's context window. Give one reason to retrieve only a few relevant chunks per question instead of loading the whole manual."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your agent holds only a list of manual page IDs and calls a search tool to load a page when a question needs it. Which retrieval approach is this?",
+      "options": [
+        {"id": "a", "text": "Compaction, because it shrinks the manual into short summaries"},
+        {"id": "b", "text": "Up front, because the page list is loaded before the model runs"},
+        {"id": "c", "text": "Note-taking, because the page list is stored outside the context"},
+        {"id": "d", "text": "Just in time, because pages are loaded only when they are needed"}
+      ]
+    }
+  ]
+}

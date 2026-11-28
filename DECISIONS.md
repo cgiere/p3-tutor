@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+Round 8 helped the most since it gave all mcq for quizzes. I think this helps with my learning style and keeps the learning moving to prevent standstills. This change is best exemplified with q5 in round 7's run 20261117-170531 having the type "numeric". Each question from round 8 in the run 20261117-195101 has the type "mcq".
 
 ---
 
@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+I think the quiz token increase from c1 to c2 (230.6k to 549.4k) earned its cost since I wanted the difficulty to be moved from 3 to 4 (round 1) and I wanted the wording to be closer in round 2. I think the grading increase in token usage was surprising since it made the biggest jump in token increase by over 500k tokens (326.3k to 846.0k). This was caused by round 4's input that I gave, as I wanted the summarization to give next steps from each misanswered question. However, I think the improvement wouldn't have been as costly as it was and the change does not necessarily show for it.
 
 ---
 

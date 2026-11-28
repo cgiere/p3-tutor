@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17436,
+  "stop_reason": "end_turn",
+  "session_id": "1e90136f-5d5e-498d-b110-9e679a92ca85",
+  "total_cost_usd": 0.0822869,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14835,
+    "cache_read_input_tokens": 56949,
+    "output_tokens": 1724,
+    "output_tokens_details": {
+      "thinking_tokens": 403
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14835,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 703,
+        "cache_read_input_tokens": 25088,
+        "cache_creation_input_tokens": 758,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 758
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1724,
+      "cacheReadInputTokens": 56949,
+      "cacheCreationInputTokens": 14835,
+      "webSearchRequests": 0,
+      "costUSD": 0.0822869,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 403,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14835,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Short version: PPO nudges the model toward tool calls that scored well, but only in small steps so it doesn't break. A full derivation needs policy-gradient math you haven't met yet. Here's the sketch.\n\n**The idea (the coach analogy)**\n- Think of a coach reviewing game film. Each play gets graded against the team's average. Plays better than average get repeated more. Plays worse than average get repeated less.\n- The coach also won't rewrite the whole playbook after one game. That's the \"proximal\" part.\n\n**The objective in three steps**\n- **Advantage `A`:** how much better an action did than expected. For you, a tool call that books the right machine scores high. A malformed call scores low.\n- **Ratio `r = π_new(a|s) / π_old(a|s)`:** how much more likely the updated model is to take that action than the model that generated the data. This lets you reuse one batch of attempts for several updates.\n- **Clip:** PPO maximizes `min( r·A , clip(r, 1−ε, 1+ε)·A )`. Once `r` leaves roughly 0.8–1.2, there's no extra reward for pushing further. This stops one lucky sample from yanking the model.\n\n```\nattempts -> reward (valid call? right booking?) -> advantage\n   -> update with clipped ratio -> repeat\n```\n\n**What it leaves out**\n- Where the objective comes from (the policy gradient theorem), how `A` is estimated, and the KL penalty used for language models.\n\n**For your assistant**\n- RL training needs an open-weight model, GPUs, and thousands of scored attempts. That's likely far over your budget, and training is outside your mission.\n- A cheaper fix for bad tool calls is clearer tool descriptions, a few examples in the prompt, and a small test set of real student requests. I can build a lesson on that, or a short optional one on PPO.\n\n**One question back:** Which problem do you actually have with tool calls?\n- (i) It picks the wrong tool.\n- (ii) It picks the right tool but fills in bad arguments.\n- (iii) It never stops calling tools.\n- (iv) I haven't measured it yet.",
+  "ttft_ms": 3757,
+  "type": "result",
+  "duration_ms": 17718,
+  "uuid": "cf9abde8-326c-48d7-bdcb-a2b1842b6bbb",
+  "ttft_stream_ms": 3349,
+  "time_to_request_ms": 267,
+  "first_content_frame_ms": 3349,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1724,
+      "cacheReadInputTokens": 56949,
+      "cacheCreationInputTokens": 14835,
+      "webSearchRequests": 0,
+      "costUSD": 0.0822869,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 403,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14835,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

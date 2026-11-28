@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The context is erased between sessions and the model learns nothing during a chat. Only what the program saved to a store and reads back into the new context carries over. Picking d shows the belief that the model remembers earlier calls or chats (M7); picking c shows the belief that a bigger window replaces saved memory.",
+      "distractors": {"c": "M8", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 4080,
+      "tolerance": 0.5,
+      "rationale": "Call 1 input = 1,000 + 20 = 1,020. Call 2 input = 1,020 + 40 + 2,000 = 3,060, because the whole history is resent. Total = 1,020 + 3,060 = 4,080. An answer of 3,060 counts only the last call, and 3,020 counts the new content once; both show the belief that the model remembers earlier calls instead of being sent them again (M7)."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Availability changes, so a saved copy goes stale; the booking tool always has the current answer. The other three are small, stable facts that matter across sessions. Choosing a, b or d shows the belief that every fact should be saved or looked up the same way, without asking whether it goes stale (M9).",
+      "distractors": {"a": "M9", "b": "M9", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "Every token in the context is billed on every call, and recall degrades as the context grows (context rot).",
+      "accepted": [
+        "cost",
+        "it costs more tokens on every call",
+        "context rot",
+        "recall gets worse with more context",
+        "accuracy drops as the context grows",
+        "you pay for every token on every call",
+        "more context is not better"
+      ],
+      "rationale": "Either reason is correct: the whole context is resent and billed on every call, and accuracy and recall degrade as the token count grows. Saying the manual would not fit shows the belief that a bigger window replaces retrieval (M8), which the stem rules out."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Keeping light pointers and loading content with a tool when needed is just-in-time retrieval. Up front means fetching passages before the model runs; compaction summarizes a conversation; notes persist the agent's own records between contexts.",
+      "distractors": {"b": "M8"}
+    }
+  ]
+}

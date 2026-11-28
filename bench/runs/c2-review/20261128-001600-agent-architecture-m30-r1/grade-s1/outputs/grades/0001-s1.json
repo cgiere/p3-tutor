@@ -1,0 +1,19 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null,
+     "feedback": "That's right, because the loop of choosing an action, running it and feeding the result back is the structure that makes a system an agent, while a longer prompt or bigger model changes what one call can do."},
+    {"id": "q2", "verdict": "wrong", "misconception": "M4",
+     "feedback": "No, picking a treats the model as opening the booking system itself, but it only writes text. Its output is a request naming check_calendar with machine and date, and the program then runs the tool."},
+    {"id": "q3", "verdict": "correct", "misconception": null,
+     "feedback": "That's right, because repeating the same failing step adds nothing and all 40 steps already fit in context, so only a stopping condition like a step limit ends the loop and hands the problem to a person."},
+    {"id": "q4", "verdict": "wrong", "misconception": "M4",
+     "feedback": "No, it is 4: you assumed the model runs the 3 tools itself inside one call, but the program runs them. The model is called once for the question and once after each tool result, so 1 + 3 = 4."},
+    {"id": "q5", "verdict": "partial", "misconception": null,
+     "feedback": "Partly right: the program sends the result back to the model, but you left out why. It adds the result to the model's next input and calls it again, so the model can pick its next step."},
+    {"id": "q6", "verdict": "partial", "misconception": "M3",
+     "feedback": "Partly right: the model picks from the tool names and descriptions it is sent. But it does not remember past picks on its own, because each call sees only the text the program sends in that call."}
+  ],
+  "summary": "You have q1 (an agent is a loop of choose, run, feed back), q3 (a step limit stops a stuck loop) and the core of q6 (the model chooses from tool descriptions).\n- q2 and q4 (M4): the model only writes the request and the program runs every tool, so each tool result costs one more model call. Like a coach calling a play while the players run it: sketch your laser cutter trace with a model column and a program column, then retry q2 and q4 from memory. Fixed when you can say who runs check_calendar and how many model calls a 3-tool request takes.\n- q5: the program puts the result into the model's next input and calls it again so the model can continue. Sketch the makerspace loop and mark where each tool result re-enters the model's input. Fixed when you can say why the result must go back.\n- q6 (M3): the model sees only the text sent in the current call, so a past session reaches it only if the program includes it. Predict what the model receives when a student returns next week, then check that prediction in the memory lesson. Fixed when you can state that prediction and retry q6."
+}

@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two teams build a booking feature with the same two tools, check_calendar and book_slot. Team A's Python function calls the model to read the message, then calls both tools in a set order. Team B gives the model both tools and a goal, and lets it pick calls until it says it's done. Which statement is right?",
+      "options": [
+        {"id": "a", "text": "Team A's model owns the control flow, and Team B's code owns the control flow"},
+        {"id": "b", "text": "Team A's code owns the control flow, and Team B's model owns the control flow"},
+        {"id": "c", "text": "Both are agents, because both give the model tools and call it more than once"},
+        {"id": "d", "text": "Both are workflows, because both use the same two tools and the same goal"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the assistant, the model returns one word for each message, 'booking' or 'manual'. The code only reads that word and runs one of two fixed branches. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The code: it reads the word the model returns and runs a fixed branch, so it owns the flow"},
+        {"id": "b", "text": "Both equally: the model picks the branch and the code only runs it, so they share the flow"},
+        {"id": "c", "text": "The model: it reads the word the model returns and runs a fixed branch, so it owns the flow"},
+        {"id": "d", "text": "The code, but only until the model returns its word; after that, the model owns the flow"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your budget is small. The manual-lookup feature does the same thing for every question: search the manuals for the machine's name, take the top three pages, then ask the model to answer from them. Which design should you pick, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because a small budget is best spent letting the model find the cheapest route"},
+        {"id": "b", "text": "A fixed workflow, because the answers are known ahead of time, so no calls go on choosing them"},
+        {"id": "c", "text": "A fixed workflow, because the steps are known ahead of time, so no calls go on choosing them"},
+        {"id": "d", "text": "An agent, because the model should judge whether the top three pages are enough to use"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You let an agent handle open-ended questions about the makerspace, with a step limit of 10. What does giving it the control flow do to your cost per request?",
+      "options": [
+        {"id": "a", "text": "The model decides how many calls a request needs, up to the limit, so cost per request varies"},
+        {"id": "b", "text": "The model decides how many calls a request needs, up to the limit, so cost per request is fixed at the limit"},
+        {"id": "c", "text": "The model decides how many calls a request needs, up to the limit, so cost per request varies only with prompt length"},
+        {"id": "d", "text": "The model decides how many calls a request needs, up to the limit, so cost per request drops below a workflow's"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant has to (1) book a laser slot at 3 pm, (2) check a student's training status, and (3) diagnose why a student's print keeps failing. To keep cost per request low without losing quality, how should you split them?",
+      "options": [
+        {"id": "a", "text": "Make the booking and the diagnosis agents, and the status check a fixed workflow"},
+        {"id": "b", "text": "Make the booking and the status check fixed workflows, and the diagnosis an agent"},
+        {"id": "c", "text": "Make the booking and the status check agents, and the diagnosis a fixed workflow"},
+        {"id": "d", "text": "Make all three of them agents, so the model can handle whatever comes in"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student reports a wrong booking, and you need to find which step failed. Which design is easier to debug, and why?",
+      "options": [
+        {"id": "a", "text": "The agent: the model records its reasons, so every run is easy to replay and check"},
+        {"id": "b", "text": "Neither: both designs fail in ways that no log or trace of the run can show"},
+        {"id": "c", "text": "The agent: the steps are the same each run, so you can replay the path and find the failed step"},
+        {"id": "d", "text": "The workflow: the steps are the same each run, so you can replay the path and find the failed step"}
+      ]
+    }
+  ]
+}

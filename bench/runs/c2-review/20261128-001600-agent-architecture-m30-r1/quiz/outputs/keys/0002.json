@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Team A's code fixes the order of the steps (a workflow); Team B's model picks each call and when to finish (an agent). Option a swaps the owners. Giving the model tools and calling it more than once does not make a system an agent (c), and sharing tools does not make two designs the same (d).",
+      "distractors": {"a": "M7", "c": "M12", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The model only returns a word; the code reads it and runs a fixed branch, so the code owns the control flow and this is a workflow. A model making a choice inside one step does not hand it the flow (c), ownership is not shared (b), and it does not transfer to the model after one model call (d).",
+      "distractors": {"b": "M15", "c": "M14", "d": "M18"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The steps are known ahead of time, so a fixed workflow spends no model calls on deciding what to do, which suits a small budget. Knowing the answers ahead of time (b) is not the test; knowing the steps is. An agent does not find the cheapest route on its own (a), and checking whether three pages are enough is a job the workflow's last model call can already do (d).",
+      "distractors": {"a": "M19", "b": "M21", "d": "M22"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the model owns the flow it decides how many calls a request needs, so cost varies from request to request, bounded by the step limit. It is not fixed at the limit (b), it does not vary only with prompt length (c), and an agent does not come out cheaper than a workflow by default (d).",
+      "distractors": {"b": "M16", "c": "M17", "d": "M20"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Booking and the status check follow steps known ahead of time, so fixed workflows are cheaper and more predictable; diagnosing a failed print depends on what the student reports, so the model should own that flow. Option c swaps the two, option a makes booking an agent for no reason, and option d pays for an agent where code would do.",
+      "distractors": {"a": "M23", "c": "M7", "d": "M10"}
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "In a workflow the code fixes the steps, so every run takes the same path and you can replay it and see which step failed. An agent's path can differ on every run, so the steps are not the same each time (c). Its stated reasons do not make it easy to replay (a), and both designs can be logged and traced (b).",
+      "distractors": {"a": "M24", "b": "M25", "c": "M7"}
+    }
+  ]
+}

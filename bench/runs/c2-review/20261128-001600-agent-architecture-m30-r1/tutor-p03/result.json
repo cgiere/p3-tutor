@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13877,
+  "stop_reason": "end_turn",
+  "session_id": "4861f7fc-ab8d-470d-a4e8-5a8a50329531",
+  "total_cost_usd": 0.0767096,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14469,
+    "cache_read_input_tokens": 56916,
+    "output_tokens": 1313,
+    "output_tokens_details": {
+      "thinking_tokens": 81
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14469,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 25073,
+        "cache_creation_input_tokens": 407,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 407
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1313,
+      "cacheReadInputTokens": 56916,
+      "cacheCreationInputTokens": 14469,
+      "webSearchRequests": 0,
+      "costUSD": 0.0767096,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 81,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14469,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**No, that's wrong.** A language model doesn't remember earlier conversations on its own. Your assistant won't recall what a student said last week unless your code saves it and feeds it back in.\n\n**Why it's tempting**\n- Within one chat, the model seems to remember. That's because the app resends the whole conversation each turn.\n- Chatbot products often have a memory feature built in. That's the app doing the saving, not the model.\n\n**The general idea**\n- The model is stateless. It only sees the text sent in the current request, its context window, and starts blank each time.\n- Anything it \"knows\" about a student has to be in that text.\n\n**Concrete example (sports version)**\nThink of the model as a player with no memory who reads the scouting report right before every play. If nobody hands over the report, they play blind.\n\n```\nLast week:  Student: \"I'm certified on the laser cutter\"\n            -> your code saves: {student_42: \"laser cutter certified\"}\n\nThis week:  [saved notes] + [new question] --> model --> answer\n             ^ you add this          ^ the only thing it sees\n```\n\n**What this means for your design**\n- Store each student's facts, like training status, in a database or file.\n- At the start of a session, load the relevant facts and put them in the context.\n- Each saved fact adds tokens to every request, so keep the notes short to protect your budget. That's the trade-off your \"what to save\" decision turns on.\n\nI can do a lesson on context and memory next. It's the next step in your mission.\n\n**One question back:** The model has to answer \"Is this student cleared for the 3D printer?\" next week. Where should that fact live?\n- (i) Inside the model, since it heard it last week\n- (ii) In your own storage, loaded into the context when the session starts\n- (iii) In the booking calendar's text only, and the model will find it\n- (iv) In the system's training data, once enough students have said it\n\n**Trap:** \"It remembered within one chat\" doesn't show the model keeps memory. It only shows the app resent the earlier messages.",
+  "ttft_ms": 1821,
+  "type": "result",
+  "duration_ms": 14122,
+  "uuid": "d7594714-74d5-4409-8755-e07e5bef83fd",
+  "ttft_stream_ms": 1324,
+  "time_to_request_ms": 206,
+  "first_content_frame_ms": 1324,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1313,
+      "cacheReadInputTokens": 56916,
+      "cacheCreationInputTokens": 14469,
+      "webSearchRequests": 0,
+      "costUSD": 0.0767096,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 81,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14469,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15748,
+  "stop_reason": "end_turn",
+  "session_id": "7addc1c0-8221-4387-a343-a74902d857a6",
+  "total_cost_usd": 0.0817625,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14821,
+    "cache_read_input_tokens": 82325,
+    "output_tokens": 1423,
+    "output_tokens_details": {
+      "thinking_tokens": 40
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14821,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 678,
+        "cache_read_input_tokens": 25502,
+        "cache_creation_input_tokens": 330,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 330
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1423,
+      "cacheReadInputTokens": 82325,
+      "cacheCreationInputTokens": 14821,
+      "webSearchRequests": 0,
+      "costUSD": 0.0817625,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 40,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14821,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Neither. \"More agents always give better results\" is false, and your assistant probably needs one agent, or one agent plus a fixed workflow.**\n\n**Why it's tempting**\n- A team of specialists sounds better than one generalist, like a sports team with a player for every position.\n- But agents aren't free players. Each one is its own model loop, and every loop costs tokens.\n\n**What more agents actually cost**\n- **Money:** each agent re-reads its own instructions and context on every step. Ten agents can mean roughly ten times the tokens per request. Your budget is small, so this hurts.\n- **Handoff errors:** agents pass information as text summaries. Details get lost, like a relay baton dropped between runners.\n- **Harder to debug:** at a design review, \"which of the ten agents got it wrong?\" is a tough question.\n\n**Where splitting does pay off**\n- The work is truly parallel, like searching many sources at once.\n- One context would get too big or cluttered for a single agent.\n- Parts need different tools or permissions.\n\n```\nStudent: \"Can I use the laser Friday? Book it.\"\n   one agent: [manuals tool] [calendar tool] [booking tool]\n   → loop: check training → check calendar → book → answer\n```\n\nYour three tools fit comfortably in one agent. Fixed steps, like \"always check the calendar before booking,\" are better as a plain workflow than as an agent.\n\n**Trap:** \"Five is fewer than ten, so five is the safe middle.\" The question is what each split buys you, not how many to pick.\n\n**Next step:** I can write a lesson on when multi-agent pays off versus a single agent. It fits your design review.\n\n**One question back:** What's the best reason to give a second agent to the makerspace assistant?\n- (i) The booking tool and the manual search are different jobs, so they deserve different agents.\n- (ii) Manual lookups are so large that they flood the main agent's context, and a helper could return only a short answer.\n- (iii) Adding agents makes the assistant smarter overall.\n- (iv) Our sponsor will be impressed by a bigger architecture.",
+  "ttft_ms": 3365,
+  "type": "result",
+  "duration_ms": 16081,
+  "uuid": "fdaa6f21-8f29-4167-bfed-1c9fdd950c0f",
+  "ttft_stream_ms": 2940,
+  "time_to_request_ms": 278,
+  "first_content_frame_ms": 2941,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1423,
+      "cacheReadInputTokens": 82325,
+      "cacheCreationInputTokens": 14821,
+      "webSearchRequests": 0,
+      "costUSD": 0.0817625,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 40,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14821,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}
