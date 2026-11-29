@@ -117,10 +117,11 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
    Say each idea once, open each section with its point, and cut any sentence the learner does not need: the learner found the last lesson too long and repetitive.
    Never write a draft into `lessons/`.
-5. **Review loop, at most two passes.** Start it only once the draft file exists. In each pass:
+5. **Review loop, exactly two passes.** Start it only once the draft file exists. In each pass:
    - Start the `lesson-reviewer` subagent with a task message that names the draft's path, the objective's id and text, and the requested minutes, and nothing about your own reasoning. Wait for its report before you go on.
    - Fix every finding in the draft, or note why you did not; fix repeats by cutting the second mention, not by rewording it.
-   - Stop when the report says `Findings: 0`, or after the second pass.
+   - Run both passes, always: start the second pass on the revised draft even when you fixed every finding of the first, or the first found none, because a fix is not checked until the reviewer has read it.
+   - After the second pass, fix its findings, or note why you did not, and stop; there is no third pass.
 6. **Write the final lesson** to `lessons/NNNN-<slug>.html`, once, from the last draft, with the Write tool, and a record of the loop to `review-records/NNNN-lesson.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
 7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
 8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.

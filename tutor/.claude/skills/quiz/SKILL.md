@@ -52,10 +52,11 @@ The other two options stay plausible distractors, each encoding its own misconce
 2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read; cover the core first.
 3. Take the next number in `quizzes/` (NNNN), and write a first draft of the quiz to `drafts/NNNN-quiz.json` and of its key to `drafts/NNNN-key.json`, in the shapes `FORMATS.md` shows.
    Never write a draft into `quizzes/` or `keys/`.
-4. **Review loop, at most two passes.** In each pass:
+4. **Review loop, exactly two passes.** In each pass:
    - Start the `quiz-reviewer` subagent with a task message that names the two draft paths, the objective's id and text, and nothing about your own reasoning. Wait for its report before you go on.
    - Fix the findings under check 3 (the near-miss pair) first, rebuilding each named item's pair with the recipe above; then fix every other finding in the drafts, or note why you did not.
-   - Stop when the report says `Findings: 0`, or after the second pass.
+   - Run both passes, always: start the second pass on the revised draft even when you fixed every finding of the first, or the first found none, because a fix is not checked until the reviewer has read it.
+   - After the second pass, fix its findings, or note why you did not, and stop; there is no third pass.
 5. Write the final quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, once, from the last drafts, with the Write tool (no shell command); confirm every item is `mcq` and carries the objective's id, and that the quiz file holds no answers.
 6. Write a record of the loop to `review-records/NNNN-quiz.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
 7. Finish with a short message: the quiz's path, how many items, and that the learner can take it in the chat or hand in answers to be graded. Never put an answer in the message.

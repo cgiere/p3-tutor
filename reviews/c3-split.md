@@ -11,17 +11,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c2-review/20261128-001600-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+Each of the three review loops now requires two review passes so that a second check is put in place after a fix occurs in the first pass. This also acts a safeguard if nothing is found in the first pass. 
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/skills/grade/SKILL.md
+- Why: The teach, quiz and grade review loops now always run exactly two passes, starting the second on the revised draft even when the first pass's findings were all fixed or there were none, so every fix is checked by the reviewer before the final file is written.
 
 ### Round 2
 

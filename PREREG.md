@@ -57,7 +57,7 @@ One or two sentences: as the requested length grows from 10 to 60 minutes, which
 For example: "The single-agent `c1-skills` loses more than `final` as lessons get longer, because one context writing a 60-minute lesson drifts from the plan, so its `teach_facts_correct` falls further from 10 to 60 minutes, and `final` wins more of the blind pairs at 60 minutes than at 10."
 It should be something you could be wrong about.
 
-TODO: your hypothesis.
+Both c1-skills and final will score 5 at 10 minutes for level_fit, however, final will score a 5 at 60 minutes whereas c1-skills will score less than that at 60 minutes. This will be from less rounds of working out kinks between final and c1-skills that helped hone in on the personalization for the learner.
 
 ---
 
@@ -72,7 +72,7 @@ Across all three lengths there are nine pairs: 8 of 9 gives a p-value of about 0
 An objective measure, such as `teach_facts_correct` or the judge's level fit, gives three numbers per cell, and you can see a difference only when it is larger than the spread between the three runs.
 So choose a Δ that is large enough to matter and large enough for three runs to see.
 
-TODO: your primary measure and your Δ, with the reason.
+My primary measure is level_fit and the smallest difference that would matter would be 0.5. For instance, the difference in rating from 3 to 4 between c1-skills and final's (respectively) level_fit at 60 minutes each could affect a learner's ability to understand concepts and retain information. This would mean that the cell's mean has moved by 0.5. If the level_fit isn't good enough for a learner, they won't be able to sequentially learn material in a way that is impactful.
 
 ---
 
@@ -88,7 +88,7 @@ At least these:
 - **Cost against length:** tokens per minute of lesson for each config, and whether `final`'s overhead grows in step with length or faster.
   Say whether you divide by the minutes requested or by the estimated minutes.
 
-TODO: your measures, and how you compute each one.
+My primary measure will be the level_fit measure and this will be included in each cell, as the mean and the range of the two runs. I will also include the blind comparison which finds the final's share of the picks that aren't ties at each length. Additionally, included will be the length accuracy; more specifically, teach_length_ratio for each cell. If a cell whose lesson misses their length, I will flag the cells that missed the threshold. Lastly, I will include the cost against length so that I measure tokens per minute of lesson. I will divide by the estimated minutes in the lesson.
 
 ---
 
@@ -108,7 +108,7 @@ This is the default rule, and you can tighten it, but do not loosen it after you
 Then name the threats to validity you will report (lecture 22): blinding failures (your could-tell share at each length), judge bias toward longer outputs (lecture 24), the rough length estimate, and three runs per cell.
 Say which one worries you most for your hypothesis.
 
-TODO: confirm or tighten this rule, and name your threats to validity.
+I am going to keep the table as written because this is supported. There are four threats to validity and I think the most problematic would be bias towards longer estimates as being better. If there is a cell that is above the length ratio of 0.6, then the judge will have bias towards these cells as being of higher quality with better coverage of the material. Blinding failures is also a threat to validity since I could recognize a lesson having been produced by an agent that I know the writing of, which wouldn't produce a true "blind" test. Additionally, the rough length estimate is a validity threat since the actual reading time could be less or more than the suggested time. Lastly, two runs per cell is a threat to validity since two runs or scores per cell limit what any one cell can show. These two scores could be different from pure randomness and could add noise to what the run actually produced. 
 
 ---
 

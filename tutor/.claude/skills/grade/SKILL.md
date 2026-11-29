@@ -55,10 +55,11 @@ This replaces the guide's "the one thing to work on next": the summary is a few 
 1. Grade every item: a verdict (`correct`, `partial` or `wrong`) and a misconception id or `null`, as the guide says.
 2. Write each item's feedback at about 200 characters, as above, and the `summary`, as above.
 3. Write a draft of the grades to `drafts/NNNN-sN-grade.json`, exactly as `FORMATS.md` shows; never write a draft into `grades/`.
-4. **Review loop, at most two passes.** Start it only once the draft file exists. In each pass:
+4. **Review loop, exactly two passes.** Start it only once the draft file exists. In each pass:
    - Start the `grade-reviewer` subagent with a task message that names the draft's path and the paths of the quiz, its key and the submission, and nothing about your own reasoning. Wait for its report before you go on.
    - Fix every finding in the draft, or note why you did not; when the reviewer's verdict differs from yours, re-grade that item against the key and keep the verdict the key supports.
-   - Stop when the report says `Findings: 0`, or after the second pass.
+   - Run both passes, always: start the second pass on the revised draft even when you fixed every finding of the first, or the first found none, because a fix is not checked until the reviewer has read it.
+   - After the second pass, fix its findings, or note why you did not, and stop; there is no third pass.
 5. Write the final grades to `grades/NNNN-sN.json`, once, from the last draft, with the Write tool, and a record of the loop to `review-records/NNNN-sN-grade.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
 6. Write a learning record when the grades are evidence of real understanding or of a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
 7. Finish in the chat with the summary.
