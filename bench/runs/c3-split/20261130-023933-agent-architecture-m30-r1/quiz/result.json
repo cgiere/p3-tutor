@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 274539,
+  "stop_reason": "end_turn",
+  "session_id": "d12ae30d-aea7-4e1e-8a79-8c54cc291615",
+  "total_cost_usd": 0.6841522999999999,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 56752,
+    "cache_read_input_tokens": 304253,
+    "output_tokens": 28050,
+    "output_tokens_details": {
+      "thinking_tokens": 14395
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 56752,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 316,
+        "cache_read_input_tokens": 60584,
+        "cache_creation_input_tokens": 7174,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7174
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 37554,
+      "cacheReadInputTokens": 351928,
+      "cacheCreationInputTokens": 75291,
+      "webSearchRequests": 0,
+      "costUSD": 0.6841522999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 18268,
+      "cacheCreationEphemeral5mInputTokens": 18539,
+      "cacheCreationEphemeral1hInputTokens": 56752,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01U1qNXwBR8SGZP47wrBdFB2",
+      "tool_input": {
+        "command": "cd /private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-3jza15rr; mkdir -p drafts review-records; cat > drafts/0002-quiz.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"objective\": \"O4\",\n  \"title\": \"Workflows, agents and who owns the control flow\",\n  \"items\": [\n    {\"id\": \"q1\", \"type\": \"mcq\", \"objective\": \"O4\",\n     \"stem\": \"Which statement correctly separates a workflow from an agent?\",\n     \"options\": [\n       {\"id\": \"a\", \"text\": \"In a workflow, the model fixes the order of the steps; in an agent, the code chooses the next step\"},\n       {\"id\": \"b\", \"text\": \"In a workflow, the code fixes the order of the steps; in an agent, the model chooses the next step\"},\n       {\"id\": \"c\", \"text\": \"A workflow never calls a model at any point, while an agent calls a model on every step it takes\"},\n       {\"id\": \"d\", \"text\": \"A workflow never uses any tools at all, while an agent is any system that is allowed to call tools\"}\n     ]},\n    {\"id\": \"q2\", \"type\": \"mcq\", \"objective\": \"O4\",\n     \"stem\": \"Your team builds booking as Python code that always runs check_calendar, then book_machine if the slot is free, then asks the model to write a confirmation message. Who owns the control flow, meaning the choice of which step runs next?\",\n     \"options\": [\n       {\"id\": \"a\", \"text\": \"The model: it fixes every step in advance, and the code only writes the confirmation text\"},\n       {\"id\": \"b\", \"text\": \"The model: it picks the next step after each result, because it writes the final message\"},\n       {\"id\": \"c\", \"text\": \"The tools: each one decides which step runs after it hands its result back to the program\"},\n       {\"id\": \"d\", \"text\": \"The code: it fixes every step in advance, and the model only writes the confirmation text\"}\n     ]},\n    {\"id\": \"q3\", \"type\": \"mcq\", \"objective\": \"O4\",\n     \"stem\": \"The booking feature always runs the same three steps in the same order for every request. Why is a fixed workflow the better choice here?\",\n     \"options\": [\n       {\"id\": \"a\", \"text\": \"The steps are known in advance, so fixed code is cheaper and more flexible than an agent\"},\n       {\"id\": \"b\", \"text\": \"A workflow is always better than an agent, since fixed code never fails on any request\"},\n       {\"id\": \"c\", \"text\": \"The steps are known in advance, so fixed code is cheaper and more predictable than an agent\"},\n       {\"id\": \"d\", \"text\": \"Agents cannot call tools such as book_machine, so only a workflow is able to run this feature\"}\n     ]},\n    {\"id\": \"q4\", \"type\": \"mcq\", \"objective\": \"O4\",\n     \"stem\": \"Your sponsor's model budget is small. Compared with the fixed booking workflow, which statement about an agent doing the same job is correct?\",\n     \"options\": [\n       {\"id\": \"a\", \"text\": \"An agent always costs less, because the model skips any step that a fixed workflow would run\"},\n       {\"id\": \"b\", \"text\": \"An agent's number of model calls depends on how the run goes, so you must cap it to bound cost\"},\n       {\"id\": \"c\", \"text\": \"An agent's number of model calls depends on how the run goes, so you need no cap to bound cost\"},\n       {\"id\": \"d\", \"text\": \"An agent costs the same, because it calls the same model and the same tools as the workflow\"}\n     ]},\n    {\"id\": \"q5\", \"type\": \"mcq\", \"objective\": \"O4\",\n     \"stem\": \"A student asks, \\\"Which machine can cut 6 mm acrylic, is one free this week, and what training do I need?\\\" Which lookups are needed, and in what order, depends on what the earlier results show. Which design fits this request best?\",\n     \"options\": [\n       {\"id\": \"a\", \"text\": \"A workflow, because it is the cheapest design for every request the assistant gets\"},\n       {\"id\": \"b\", \"text\": \"An agent, because any request that needs more than one tool needs an agent to run it\"},\n       {\"id\": \"c\", \"text\": \"A workflow, because the steps needed depend on what the earlier results show\"},\n       {\"id\": \"d\", \"text\": \"An agent, because the steps needed depend on what the earlier results show\"}\n     ]},\n    {\"id\": \"q6\", \"type\": \"mcq\", \"objective\": \"O4\",\n     \"stem\": \"At the design review you must defend one architecture for two jobs: (1) booking, which uses the same three steps every time, and (2) open-ended questions that may span several manuals. Which architecture do you defend?\",\n     \"options\": [\n       {\"id\": \"a\", \"text\": \"A fixed workflow for the booking steps, with an agent only for the open-ended manual questions\"},\n       {\"id\": \"b\", \"text\": \"A fixed workflow for the open-ended manual questions, with an agent only for the booking steps\"},\n       {\"id\": \"c\", \"text\": \"One agent for both jobs, so that the model handles every request in exactly the same way\"},\n       {\"id\": \"d\", \"text\": \"One fixed workflow for both jobs, so that the cost stays the same for every request\"}\n     ]}\n  ]\n}\nEOF\ncat > drafts/0002-key.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"items\": [\n    {\"id\": \"q1\", \"answer\": \"b\",\n     \"rationale\": \"The difference is who owns the control flow: in a workflow the code fixes the path, in an agent the model chooses each next step. Option a reverses the owners. Workflows may call a model and use tools, so c and d wrongly define the difference by model or tool use.\",\n     \"distractors\": {\"a\": \"M10\", \"c\": \"M7\", \"d\": \"M8\"}},\n    {\"id\": \"q2\", \"answer\": \"d\",\n     \"rationale\": \"The code decides the order of steps in advance; the model only fills in one step, the confirmation text. That is a workflow even though a model is called. Option a reverses the owners, and b assumes any model call means the model steers.\",\n     \"distractors\": {\"a\": \"M10\", \"b\": \"M9\", \"c\": \"M14\"}},\n    {\"id\": \"q3\", \"answer\": \"c\",\n     \"rationale\": \"When the steps are known in advance, fixed code gives lower cost and more predictable behaviour; an agent's flexibility buys nothing here. Option a reverses the trade-off: flexibility is what an agent offers. Option b overstates, since workflows are not always better.\",\n     \"distractors\": {\"a\": \"M11\", \"b\": \"M12\"}},\n    {\"id\": \"q4\", \"answer\": \"b\",\n     \"rationale\": \"An agent decides how many steps to take, so its calls per request vary and need a cap (a step limit) to bound cost; a workflow's call count is set by the code. Option c says no cap is needed, d says costs match, and a says an agent is always cheaper.\",\n     \"distractors\": {\"a\": \"M12\", \"c\": \"M13\", \"d\": \"M15\"}},\n    {\"id\": \"q5\", \"answer\": \"d\",\n     \"rationale\": \"When the needed steps depend on earlier results and cannot be listed in advance, the model must choose them: an agent fits. Option c picks a workflow despite those variable steps. Option b treats tool count as the test, and a treats workflows as always best.\",\n     \"distractors\": {\"a\": \"M12\", \"b\": \"M8\", \"c\": \"M16\"}},\n    {\"id\": \"q6\", \"answer\": \"a\",\n     \"rationale\": \"Use fixed code where the steps are known (booking) for lower cost and predictability, and an agent only where the steps cannot be known in advance (open-ended manual questions). Option b assigns them the wrong way round, and c and d pick one design for everything.\",\n     \"distractors\": {\"b\": \"M17\", \"c\": \"M12\", \"d\": \"M12\"}}\n  ]\n}\nEOF"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote quiz 0002 to `quizzes/0002.json`: six multiple-choice items on O4, with its key in `keys/0002.json`. You can take it here in the chat, or hand in answers to be graded.\n\nNo lesson on O4 exists yet, so this quiz is ahead of the lessons. It checks the objective itself.\n\nThe record of the two review passes is in `review-records/0002-quiz.md`. My first attempt at the reviewer ran before the drafts were on disk, so I didn't count it. The second pass's fixes went straight into the final files and were never re-reviewed.\n\nTwo things you should know about the key:\n- The reviewer flagged that the quiz is mostly one-step items. I only partly fixed that: q3 and q6 take two steps, and I added no trace-then-redesign item.\n- The misconception ids M7–M20 are new for this objective. They're my labels, because the workspace has no list of O4 misconceptions.\n\nWant to take it now?",
+  "ttft_ms": 1720,
+  "type": "result",
+  "duration_ms": 264944,
+  "uuid": "c72ffde6-df02-43b4-b186-1aa2f3e19dab",
+  "ttft_stream_ms": 947,
+  "time_to_request_ms": 59,
+  "first_content_frame_ms": 948,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 37554,
+      "cacheReadInputTokens": 351928,
+      "cacheCreationInputTokens": 75291,
+      "webSearchRequests": 0,
+      "costUSD": 0.6841522999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 18268,
+      "cacheCreationEphemeral5mInputTokens": 18539,
+      "cacheCreationEphemeral1hInputTokens": 56752,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

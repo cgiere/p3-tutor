@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null, "feedback": "That's right, because an agent is defined by its loop: the model picks an action, the program runs it, and the result returns for the next step, while a longer prompt or bigger model only changes one call."},
+    {"id": "q2", "verdict": "correct", "misconception": null, "feedback": "That's right: the model outputs only a structured request naming check_calendar and its arguments, and the program around it runs the tool, so the model never touches the booking system or the tool's code."},
+    {"id": "q3", "verdict": "wrong", "misconception": "M6", "feedback": "No, each step feeds the same failing test back, so the next edit repeats the last, like a team running one broken play 40 times. The program needs a stopping condition: a step limit ends the loop and tells your team."},
+    {"id": "q4", "verdict": "partial", "misconception": "M4", "feedback": "Your count of 4 is right, but the reason is wrong: the model never runs tools itself. Each call ends with one tool request, the program runs it, and the fourth call writes the answer after the third result."},
+    {"id": "q5", "verdict": "correct", "misconception": null, "feedback": "That's right, because the program adds the result to the model's next input and calls it again, so the model can use the result to choose its next step or write the final answer; your group-chat picture fits."},
+    {"id": "q6", "verdict": "partial", "misconception": null, "feedback": "Partial: the name helps, but the model relies on the whole description the program gives it. A name like check_calendar does not say which date format it takes, just as a play name tells a player nothing about the play."}
+  ],
+  "summary": "q1: the agent is the model-action-result loop. q2: the model outputs a request and the program runs the tool. q5: the program sends each result back for the next model call. Fix three groups. q4: the model only requests a tool and the program runs it, as you showed in q2, so redraw the laser cutter trace from learning record 0002 in two lanes, 'model' and 'program', marking which lane runs each of the three tools and which lane makes each of the four model calls. q6: the model chooses from each tool's full description, not just its name, so write a name, purpose and parameters description for check_calendar and predict which request would confuse the model given only the name. q3: a stuck agent needs a stopping condition because more steps repeat the same failure, so predict what the 40-step run does at step 41 with and without a limit of 10. You will know it is fixed when you can retry q3, q4 and q6 and give the reason in one sentence each."
+}

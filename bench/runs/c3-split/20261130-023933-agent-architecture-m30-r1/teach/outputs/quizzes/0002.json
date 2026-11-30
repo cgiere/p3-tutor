@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Midway through a booking chat, your code makes the model's fifth call but sends only the system prompt and the student's newest message. What happens to the student's four earlier messages on that call?",
+      "options": [
+        {"id": "a", "text": "The model still uses them, because it remembers the whole chat"},
+        {"id": "b", "text": "The model cannot see them, so they are missing for that call"},
+        {"id": "c", "text": "The model rebuilds them from clues in the system prompt text"},
+        {"id": "d", "text": "The model fetches them from a hidden store inside itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent run has a system prompt plus tool definitions of 800 tokens and a question of 20 tokens. Call 1 ends with a tool request of 50 tokens; the tool's result is 200 tokens. Call 2 ends with a tool request of 50 tokens; that result is 400 tokens. Call 3 writes the final answer. Nothing is ever removed from the message list. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your three machine manuals total about 900,000 tokens, and a typical student question needs only two or three paragraphs from them. Which design suits that best for a small model budget?",
+      "options": [
+        {"id": "a", "text": "Put all three manuals in the system prompt for every call"},
+        {"id": "b", "text": "Save the manuals as notes and load them at session start"},
+        {"id": "c", "text": "Pick a model with a bigger window and skip any search tool"},
+        {"id": "d", "text": "Split them into chunks and return the best few per question"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Every model call starts with no memory of earlier sessions. In one or two sentences, how can the assistant still know next week that a student finished laser cutter training?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks about the 3D printer, and your manual search returns a chunk reading \"set the speed to 40%\" that actually comes from the laser cutter manual. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The model forgot which machine the student had asked about"},
+        {"id": "b", "text": "The context window was too small to hold the right page"},
+        {"id": "c", "text": "The chunk did not say which machine it belonged to"},
+        {"id": "d", "text": "The student's saved notes held an outdated machine name"}
+      ]
+    }
+  ]
+}

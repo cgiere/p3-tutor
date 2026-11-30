@@ -117,15 +117,19 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
    Say each idea once, open each section with its point, and cut any sentence the learner does not need: the learner found the last lesson too long and repetitive.
    Never write a draft into `lessons/`.
-5. **Review loop, exactly two passes.** Start it only once the draft file exists. In each pass:
+5. **Build the exercises:** once the draft file exists, start the `exercise-builder` subagent with a task message that names the draft's path; it turns every check question and every blank step of the practice into a dropdown with immediate feedback, editing the draft in place.
+   Wait for its reply before the review loop, and keep its dropdowns when you revise: fix a finding about an exercise inside its dropdown, not by turning it back into buttons.
+6. **Review loop, exactly two passes.** Start it only once the draft file exists. In each pass:
    - Start the `lesson-reviewer` subagent with a task message that names the draft's path, the objective's id and text, and the requested minutes, and nothing about your own reasoning. Wait for its report before you go on.
    - Fix every finding in the draft, or note why you did not; fix repeats by cutting the second mention, not by rewording it.
    - Run both passes, always: start the second pass on the revised draft even when you fixed every finding of the first, or the first found none, because a fix is not checked until the reviewer has read it.
    - After the second pass, fix its findings, or note why you did not, and stop; there is no third pass.
-6. **Write the final lesson** to `lessons/NNNN-<slug>.html`, once, from the last draft, with the Write tool, and a record of the loop to `review-records/NNNN-lesson.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
-7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+7. **Summarize:** once the review loop is done, start the `summarizer` subagent with a task message that names the draft's path, the objective's id and text, and the requested minutes.
+   Replace the draft's Summary section with the fragment it returns, as it is; this summary is a synthesis of the lesson, not a repeat to cut.
+8. **Write the final lesson** to `lessons/NNNN-<slug>.html`, once, from the last draft, with the Write tool, and a record of the loop to `review-records/NNNN-lesson.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
+9. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+10. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+11. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz

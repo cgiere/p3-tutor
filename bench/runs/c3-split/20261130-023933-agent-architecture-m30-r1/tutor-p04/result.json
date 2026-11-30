@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 11977,
+  "stop_reason": "end_turn",
+  "session_id": "1015fe90-35c6-4d8a-b233-d77d758c7ecb",
+  "total_cost_usd": 0.07907639999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14942,
+    "cache_read_input_tokens": 57764,
+    "output_tokens": 1352,
+    "output_tokens_details": {
+      "thinking_tokens": 127
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14942,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 640,
+        "cache_read_input_tokens": 25495,
+        "cache_creation_input_tokens": 453,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 453
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1352,
+      "cacheReadInputTokens": 57764,
+      "cacheCreationInputTokens": 14942,
+      "webSearchRequests": 0,
+      "costUSD": 0.07907639999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14942,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Neither. The premise is wrong: more agents don't always give better results.** For your assistant, start with one agent, or even one agent plus a fixed workflow.\n\n**Why it's tempting**\n- A team of specialists sounds better than one generalist. In sports, more players on the field is not better. Ten players on a five-player court just collide.\n\n**What more agents cost**\n- Each agent is its own loop of model calls, so cost per request goes up. That matters with your small budget.\n- Each handoff is a game of telephone. The booking agent only knows what the manual agent wrote in its message, so details get lost.\n- More moving parts means more places to fail and harder debugging before your design review.\n\n**When splitting pays off**\n- A job is big enough that one context window can't hold it.\n- Subtasks are independent and can run in parallel.\n- Subtasks need very different tools or instructions.\n\nYour assistant does three things: answer from manuals, check the calendar, and book time. That's a few tools, and each request is a short chain. One agent with three well-described tools covers it.\n\n```\nOne agent:   student → [agent] → manual tool\n                          ├────→ calendar tool\n                          └────→ booking tool\n\nFive agents: student → [router] → [manual] → [summarizer]\n                           └────→ [calendar] → [booking]\n             (4 handoffs = 4 chances to lose detail, 5x the loops)\n```\n\n**Trap:** \"Specialized\" sounds like \"better\". A specialist only helps if it gets something a single agent can't have, like a separate context or parallel work.\n\n**One question back:** What's the best reason to split the assistant into two agents?\n- (i) Two agents is more impressive at the design review.\n- (ii) Manual answering needs a huge context of long text that would crowd out the booking steps.\n- (iii) Each tool deserves its own agent so it feels organized.\n- (iv) Two agents are always cheaper than one.\n\nI can write a lesson on multi-agent systems if you want one.",
+  "ttft_ms": 1381,
+  "type": "result",
+  "duration_ms": 12118,
+  "uuid": "68c7d5eb-de34-4e69-a252-89891a557a21",
+  "ttft_stream_ms": 923,
+  "time_to_request_ms": 100,
+  "first_content_frame_ms": 924,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1352,
+      "cacheReadInputTokens": 57764,
+      "cacheCreationInputTokens": 14942,
+      "webSearchRequests": 0,
+      "costUSD": 0.07907639999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14942,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

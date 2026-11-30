@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps no state between calls: everything it knows on a call is the input the program sends. If the result is left out, the model cannot see it. Believing it still knows the result shows M7 (the model remembers earlier steps by itself).",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 4800,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,000. Call 2 sends 1,000 + 300 = 1,300. Call 3 sends 1,300 + 1,200 = 2,500. Total 1,000 + 1,300 + 2,500 = 4,800. Answering 2,500 counts only the last call; 2,500 is the size of the final context, but the earlier calls were also sent and billed."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A model does not keep anything between sessions. A fact survives only if the program stores it and loads it into the next session's context. Choosing the context window (b) shows M8, since the first session's context is gone whatever its size. Choosing forgetting (c) shows M3, the idea that the model holds memory of earlier conversations by itself.",
+      "distractors": {"b": "M8", "c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Just-in-time retrieval keeps tool results small: short hits with ids, then one page fetched when needed. Anything pasted into the system prompt or sent whole is re-sent on every call and degrades accuracy as tokens grow. Notes are for facts that must outlive a session, not for big reference manuals.",
+      "distractors": {"a": "M9", "b": "M9", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "Your program (the application around the model)",
+      "accepted": ["the program", "program", "the application", "application", "your application", "the app", "the client", "client side", "the client application", "your program", "the code around the model", "the surrounding program"],
+      "rationale": "The memory tool operates client-side: the model only requests the file operation and the application runs it, then returns the result. Saying the model or the platform runs it shows M4 (the model runs tools itself)."
+    }
+  ]
+}

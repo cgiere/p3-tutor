@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 109204,
+  "stop_reason": "end_turn",
+  "session_id": "5c3f6901-5f61-4129-9184-1c49ba00f32b",
+  "total_cost_usd": 0.38232380000000005,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4175,
+    "cache_read_input_tokens": 86529,
+    "output_tokens": 3073,
+    "output_tokens_details": {
+      "thinking_tokens": 27
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4175,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 644,
+        "cache_read_input_tokens": 43926,
+        "cache_creation_input_tokens": 2852,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2852
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 16164,
+      "cacheReadInputTokens": 360543,
+      "cacheCreationInputTokens": 52363,
+      "webSearchRequests": 0,
+      "costUSD": 0.38232380000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6268,
+      "cacheCreationEphemeral5mInputTokens": 16591,
+      "cacheCreationEphemeral1hInputTokens": 35772,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx2nusa2-b5c4b730"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s1 on quiz 0001: q1 and q3 are correct, q5 and q6 are partial, and q2 and q4 are wrong. The grades are in `grades/0001-s1.json`.\n\n**What you have down:** the loop's structure (q1) and why it needs a stop (q3).\n\n**What to fix:**\n- **Who runs tools (q2, q4):** the model only writes a request, and the program runs the tool. This is misconception M4.\n  - Think of a coach calling a play while the team runs it.\n  - Write the laser cutter question as a Python `while` loop, and mark each model call and each program step.\n  - List the exact inputs the model gets on each of the 4 calls in q4.\n- **Why results go back (q5):** your answer said the result goes back to the model but gave no reason. The program adds the result to the model's next input so the model can choose its next step or write the final answer.\n  - Write the `check_calendar` example in one sentence: what the program does with the result, and what the model does with it.\n- **No automatic memory (q6):** the tool descriptions are how the model chooses, which you had right. But it doesn't remember earlier sessions' picks on its own (M3), because each call sees only its current input.\n  - Predict what the model sees on the first call of a new session.\n\n**How you'll know it's fixed:** retake quiz 0001 and answer q2, q4, q5 and q6 without notes. No lesson exists for this quiz yet, so these practices stand in for a lesson section.\n\nTwo grade-reviewer passes ran. I applied all the findings except one: I kept \"Not quite:\" as the opener for q5 and q6. I also wrote:\n- `review-records/0001-s1-grade.md`\n- `learning-records/0003-model-requests-program-runs-tools.md`\n- an update to `NOTES.md`\n\nShould I grade `submissions/s2.json` next? That's your spaced-practice attempt, and it would show whether M4 and M3 have faded.",
+  "ttft_ms": 1255,
+  "type": "result",
+  "duration_ms": 20015,
+  "uuid": "8bbc4f92-67b4-4134-bf1e-ce47cf40d912",
+  "ttft_stream_ms": 961,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 961,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

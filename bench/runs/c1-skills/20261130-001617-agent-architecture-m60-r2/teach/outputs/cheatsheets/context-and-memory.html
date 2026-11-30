@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code { background: #f3efe6; padding: 0.1em 0.3em; border-radius: 3px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Objective O3.</p>
+  <h2>Terms</h2>
+  <ul>
+    <li><strong>Context:</strong> the tokens sent in one model call: system prompt, tool definitions, messages, tool results.</li>
+    <li><strong>Context window:</strong> the most tokens one call can hold, output included.</li>
+    <li><strong>Context rot:</strong> accuracy and recall degrade as token count grows.</li>
+    <li><strong>Session:</strong> one conversation; its context is gone when it ends.</li>
+    <li><strong>Notes (memory):</strong> facts your program stores outside the model and loads in later.</li>
+    <li><strong>Retrieval:</strong> fetching only the pieces of a large text that the question needs.</li>
+  </ul>
+  <h2>Rules</h2>
+  <ul>
+    <li>The model keeps no state between calls or sessions; the program re-sends or reloads.</li>
+    <li>Input per call = everything so far. Total input over a run = the sum across calls (<code>1000 + 1300 + 2500</code> style).</li>
+    <li>Big tool results cost most when they arrive early.</li>
+    <li>Memory tool: the model requests, your application runs the file operations.</li>
+  </ul>
+  <h2>Where does it go?</h2>
+  <table>
+    <tr><th>Kind of information</th><th>Place</th></tr>
+    <tr><td>Short rules needed every call</td><td>Fixed context (system prompt)</td></tr>
+    <tr><td>Facts that must outlive a session, with no other owner</td><td>Notes, loaded at session start</td></tr>
+    <tr><td>Data another system owns and changes (calendar)</td><td>Live tool call</td></tr>
+    <tr><td>Large reference text (manuals)</td><td>Retrieval: short hits with ids, then fetch one page</td></tr>
+    <tr><td>Old, used tool results</td><td>Clear them</td></tr>
+  </table>
+  <h2>Long runs</h2>
+  <ul>
+    <li><strong>Clear</strong> old tool results; <strong>compact</strong> (summarize and restart); <strong>sub-agent</strong> returns a short summary.</li>
+    <li>Keep decisions and open questions; drop used evidence.</li>
+  </ul>
+</body>
+</html>

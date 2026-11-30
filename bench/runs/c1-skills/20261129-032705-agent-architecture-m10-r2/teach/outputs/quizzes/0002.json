@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant on Monday and finishes the session. On Thursday they start a new session. With no extra code on your side, what does the assistant know about Monday?",
+      "options": [
+        {"id": "a", "text": "Everything said on Monday, because the model keeps its conversations"},
+        {"id": "b", "text": "A short summary of Monday, which the model writes by itself"},
+        {"id": "c", "text": "Nothing, because a new session starts with an empty context"},
+        {"id": "d", "text": "Only the student's name, because the model stores user identities"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one run, the agent makes 5 model calls and a 3,000-token tool result arrives right after call 1. Ignoring everything else, how many of the 5 calls include that result in their input?",
+      "options": [
+        {"id": "a", "text": "Four of them, calls 2 to 5, since the result stays in the context"},
+        {"id": "b", "text": "One of them, call 2, since it only reaches the model once"},
+        {"id": "c", "text": "All five, since the model reads the whole run in advance"},
+        {"id": "d", "text": "None of them, since results are kept outside the context"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer from 40 long machine manuals within a small model budget. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Search the manuals and put only the best few pages into each context"},
+        {"id": "b", "text": "Put all 40 manuals into the context at the start of every request"},
+        {"id": "c", "text": "Switch to a model with a larger window and paste in all manuals"},
+        {"id": "d", "text": "Save the manuals as notes and let the model recall them unaided"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant should remember each student's training status across visits. In one sentence, what must your program do for that to work?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Give one reason why a very long context makes each request more expensive, in one sentence."
+    }
+  ]
+}

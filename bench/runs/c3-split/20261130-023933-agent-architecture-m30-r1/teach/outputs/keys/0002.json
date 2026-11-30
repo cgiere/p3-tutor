@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model carries nothing between calls; it sees only what the program sends. If the earlier messages are left out of the list, they are missing for that call. Choosing a or d shows the belief that the model remembers the conversation by itself.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 3410,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 800 + 20 = 820. Call 2 resends that and adds the 50-token request and 200-token result: 1,070. Call 3 adds 50 and 400: 1,520. The total is 820 + 1,070 + 1,520 = 3,410. An answer of 1,520 is the final window size only, and forgets that every call pays for the whole list again."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Large material that is needed only a few paragraphs at a time belongs behind retrieval: chunk it, search it, and return the top few chunks as a tool result. Putting everything in the prompt (a), in notes loaded at start (b) or relying on a bigger window (c) sends or pays for the manuals on every call and can lower accuracy. These choices show the belief that a bigger window fixes everything.",
+      "distractors": {"a": "M7", "b": "M7", "c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "The program saves the training status outside the context window (in a notes file or database) and loads it into the new session's context, at the start or through a tool call.",
+      "accepted": [
+        "It is stored in saved notes or a database and loaded back into the context window in the new session.",
+        "The program writes a record of the training and reads it back into the window next time."
+      ],
+      "rationale": "Full credit needs both parts: the information is saved outside the window, and the program puts it back in front of the model in the new session. Saying the model remembers it, or that it stays in the window, is wrong. Saying only 'it is saved' without loading it back is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A chunk is searched on its own, so it can lose the surroundings that said which machine it belonged to; 'set the speed to 40%' could be any machine. Adding the machine name to every chunk fixes it. The model did not forget (a), the window was not involved (b), and the notes hold student records, not manual text (d).",
+      "distractors": {"a": "M3", "b": "M7"}
+    }
+  ]
+}

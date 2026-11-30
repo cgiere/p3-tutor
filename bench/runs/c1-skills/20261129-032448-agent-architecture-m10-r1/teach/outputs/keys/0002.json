@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls; it sees only what the program puts in the context. With nothing saved or loaded, the new chat is blank. Believing the model keeps every conversation (a) is M3; a model-written summary (b) and direct access to the booking system (d) do not exist unless the program provides them.",
+      "distractors": {"a": "M3", "b": "M3", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "A training status must outlive the session, so it is a note. The manual (a) is too large and is a retrieval case; the calendar result (b) is only needed now, so it stays in context; the system prompt (c) is fixed and is simply part of every request.",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "Larger, because the context has grown and every call resends and is billed for the whole context.",
+      "accepted": ["larger", "more", "larger, because the context has grown", "more expensive because it resends all earlier steps"],
+      "rationale": "Each call resends the system prompt, history and tool results, which accumulate, so later calls process more tokens and cost more. Answering 'about the same' shows M3 (the model remembers, so nothing is resent)."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Context is resent and billed on every call, so pasting a whole library multiplies cost, and a crowded context also hurts focus. Retrieval is the alternative. The window would hold it (b), the model does not erase context (c), and window size does not cause forgetting (d).",
+      "distractors": {"b": "M7", "c": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "Retrieval: the manual is split into pages and searched, and only the best-matching pages are loaded into context.",
+      "accepted": ["retrieval", "search", "RAG", "retrieval-augmented generation", "retrieval, search the manual and load only the matching pages"],
+      "rationale": "Full credit names retrieval (search) and says that only the relevant pieces are placed into the context. Naming a note or the memory tool alone is wrong: notes hold small facts, not search over a large document."
+    }
+  ]
+}

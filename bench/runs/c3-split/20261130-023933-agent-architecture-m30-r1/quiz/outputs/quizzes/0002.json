@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O4",
+     "stem": "In one design of the makerspace assistant, the program gives the model the tools check_calendar and search_manuals and calls it in a loop. After each tool result, the model picks the next tool or writes the final answer. What is this design, and why?",
+     "options": [
+       {"id": "a", "text": "An agent, because the model chooses which tool runs next at each step of the loop"},
+       {"id": "b", "text": "An agent, because the code chooses which tool runs next at each step of the loop"},
+       {"id": "c", "text": "A workflow, because the list of tools the model may use is fixed in advance by the code"},
+       {"id": "d", "text": "An agent, because it uses more than one tool to answer a single request from a student"}
+     ]},
+    {"id": "q2", "type": "mcq", "objective": "O4",
+     "stem": "Another design: for each question, your code first runs a manual search, then passes the top three pages to the model in one call and shows the model's answer. A teammate says, \"A model writes the answer, so this is an agent.\" On who owns the control flow, what is the best reply?",
+     "options": [
+       {"id": "a", "text": "It is an agent: the code fixed the steps, and the model only writes text inside one step"},
+       {"id": "b", "text": "It is a workflow: the code fixed the steps, and the model only writes text inside one step"},
+       {"id": "c", "text": "It is an agent: the model reads the retrieved pages, and that context shapes everything it writes"},
+       {"id": "d", "text": "It is an agent: the model decides how long its answer is and when it stops writing"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "A student lists three machines they might use. Your code goes through the list in order. For each machine it calls check_calendar; if the slot is taken, it calls the model once to suggest another time, then moves to the next machine. Who owns the control flow, and so what is this design?",
+     "options": [
+       {"id": "a", "text": "An agent: the model is called inside the loop, so it decides whether the loop goes on"},
+       {"id": "b", "text": "An agent: the program branches on a tool result, and only an agent ever branches on one"},
+       {"id": "c", "text": "A workflow: the loop and the branch are in the code, and the model never chooses the next step"},
+       {"id": "d", "text": "An agent: the loop and the branch are in the code, and the model never chooses the next step"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O4",
+     "stem": "Your sponsor wants the cost of a booking request estimated before launch. Compare fixed code (check the calendar, book the slot, model writes a confirmation) with an agent that chooses its own steps. For which can you state the number of model calls per request in advance, and why?",
+     "options": [
+       {"id": "a", "text": "The fixed code: the code sets how many model calls happen, so you can count them before launch"},
+       {"id": "b", "text": "Neither: the model's answers vary in length, so the number of calls cannot be known for either"},
+       {"id": "c", "text": "The agent: the code sets how many model calls happen, so you can count them before launch"},
+       {"id": "d", "text": "Both: a step limit on an agent fixes the exact number of calls it makes on every request"}
+     ]},
+    {"id": "q5", "type": "mcq", "objective": "O4",
+     "stem": "A student writes: \"I need 6 mm acrylic cut by Friday. What can do it, is one free, and what do I need first?\" If the only machine that can cut it is booked, the assistant must look for another one; if none is free this week, it must say so. Which design fits best for answering correctly without wasted calls?",
+     "options": [
+       {"id": "a", "text": "An agent, because the request asks about several different things at the same time"},
+       {"id": "b", "text": "An agent, because what to look up next is only known after seeing earlier answers"},
+       {"id": "c", "text": "A workflow, because what to look up next is only known after seeing earlier answers"},
+       {"id": "d", "text": "A workflow, because it keeps cost lower, and cost matters most under a small budget"}
+     ]},
+    {"id": "q6", "type": "mcq", "objective": "O4",
+     "stem": "Your assistant has two jobs: booking, which uses the same three steps every time, and open-ended questions that may span several manuals. For each job you must decide whether the code or the model owns the control flow. Which design do you defend?",
+     "options": [
+       {"id": "a", "text": "One agent for both jobs, so that a single design is simpler to build and maintain than two"},
+       {"id": "b", "text": "One fixed workflow for both jobs, so that extra search steps can be added for each new question"},
+       {"id": "c", "text": "A fixed workflow for the manual questions and an agent for booking, so that the model owns only the steps that cannot be listed in advance"},
+       {"id": "d", "text": "A fixed workflow for booking and an agent for the manual questions, so that the model owns only the steps that cannot be listed in advance"}
+     ]}
+  ]
+}

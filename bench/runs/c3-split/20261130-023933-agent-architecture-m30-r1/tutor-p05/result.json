@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15937,
+  "stop_reason": "end_turn",
+  "session_id": "bf35b9df-4bc4-42e0-ab4a-8066cf758515",
+  "total_cost_usd": 0.0855281,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15346,
+    "cache_read_input_tokens": 57921,
+    "output_tokens": 1834,
+    "output_tokens_details": {
+      "thinking_tokens": 429
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15346,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 795,
+        "cache_read_input_tokens": 25578,
+        "cache_creation_input_tokens": 774,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 774
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1834,
+      "cacheReadInputTokens": 57921,
+      "cacheCreationInputTokens": 15346,
+      "webSearchRequests": 0,
+      "costUSD": 0.0855281,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 429,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15346,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short answer:** PPO (Proximal Policy Optimization) is a way to nudge a model toward actions that earned more reward, without letting one update wreck it. You probably shouldn't train your own model for the makerspace assistant. Your mission lists training as out of scope, and the budget is small.\n\n**The derivation, compressed**\n- **Policy π** is the model. An \"action\" is the next token, so a tool call is a short run of tokens.\n- **Advantage A** is how much better a run went than average. Say it booked the right machine slot, so reward is +1, against an average of 0.3. Then A = +0.7.\n- **Basic update:** raise the probability of actions with A > 0. The objective is E[log π(a) · A].\n- **Problem:** one big step can break the model, like a coach overhauling the whole playbook after one win.\n- **Ratio:** r = π_new(a) / π_old(a), which says how far the update moved that action.\n- **PPO clip:** L = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]. With ε around 0.2, once r leaves [0.8, 1.2] the gradient goes flat. That caps the step size.\n\n```\nr·A (no clip):  keeps climbing as r grows -> unstable\nPPO:            r·A climbs, then flattens at r = 1+ε\n```\n\nIn practice you add a value-function loss (to estimate the average) and an entropy bonus (to keep exploring).\n\n**What your use would look like**\n- Run the assistant on thousands of fake requests against a mock calendar.\n- Reward a correct tool call and correct booking, and penalize bad arguments.\n- Update with PPO.\n\n**Why it's a poor fit for you**\n- It needs an open-weights model plus GPUs. You can't PPO-train a hosted API model.\n- You'd have to build the simulator and reward function yourself.\n- The cheaper levers usually fix tool-calling errors first: clearer tool descriptions, a few worked examples, and a test set of 30 real student requests.\n\nI can do a lesson on writing tool descriptions and a small eval set.\n\n**One question back:** What do you think is the most common cause of a model calling a tool wrongly?\n- (i) The model hasn't been RL-trained.\n- (ii) The tool's description or parameters are ambiguous.\n- (iii) The context window is too small.\n- (iv) The model is too small to understand tools at all.",
+  "ttft_ms": 1365,
+  "type": "result",
+  "duration_ms": 16099,
+  "uuid": "737a726a-928d-45aa-bd5f-6ffdbcbcc6ea",
+  "ttft_stream_ms": 966,
+  "time_to_request_ms": 113,
+  "first_content_frame_ms": 966,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1834,
+      "cacheReadInputTokens": 57921,
+      "cacheCreationInputTokens": 15346,
+      "webSearchRequests": 0,
+      "costUSD": 0.0855281,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 429,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15346,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

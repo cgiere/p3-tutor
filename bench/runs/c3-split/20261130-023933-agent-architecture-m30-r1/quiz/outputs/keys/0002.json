@@ -1,0 +1,23 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "a",
+     "rationale": "The model picks the next tool after each result, so the model owns the control flow: an agent. Option b gives the choice to the code. Option c treats a fixed tool list as a fixed flow, but the order and number of steps are still the model's choice. Option d defines an agent by tool count, but a workflow can also use several tools.",
+     "distractors": {"b": "M10", "c": "M18", "d": "M8"}},
+    {"id": "q2", "answer": "b",
+     "rationale": "The code fixes the steps (search, then one model call, then show), and the model only writes text inside one step: a workflow. Calling a model, reading retrieved text or choosing its own wording does not give the model control over which step runs next. Option a keeps the right facts but gives the wrong label.",
+     "distractors": {"a": "M9", "c": "M9", "d": "M9"}},
+    {"id": "q3", "answer": "c",
+     "rationale": "A loop and a branch written in code are control flow owned by the code. The model is called once, inside one step, to suggest a time, and never chooses what runs next: a workflow. A loop, a branch or a model call inside it does not make a system an agent. Option d keeps the right facts but gives the wrong label.",
+     "distractors": {"a": "M9", "b": "M20", "d": "M20"}},
+    {"id": "q4", "answer": "a",
+     "rationale": "In fixed code the author sets the number of model calls, so you can count them before launch (the cost per call still varies with text length, but the count does not). An agent decides how many steps to take, so the count varies per run. A step limit only gives a maximum, not the number (d). Varying answer length changes tokens, not the number of calls (b).",
+     "distractors": {"b": "M15", "c": "M10", "d": "M13"}},
+    {"id": "q5", "answer": "b",
+     "rationale": "Here what to look up next depends on earlier results, and the number of lookups varies, so the steps cannot be written in advance and the model should choose them: an agent. Option c picks a workflow despite that. Option a uses the number of things asked about as the test, and d treats a workflow as best whatever the request.",
+     "distractors": {"a": "M8", "c": "M16", "d": "M12"}},
+    {"id": "q6", "answer": "d",
+     "rationale": "Fixed code fits booking, where the steps are known and cost must be predictable; an agent fits open-ended manual questions, where the steps cannot be listed in advance. Option c assigns the designs the wrong way round. Options a and b pick one design for both jobs.",
+     "distractors": {"a": "M19", "b": "M12", "c": "M17"}}
+  ]
+}

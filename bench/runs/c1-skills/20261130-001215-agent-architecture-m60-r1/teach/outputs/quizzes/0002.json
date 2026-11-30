@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student books the 3D printer in a chat on Monday. On Tuesday they open a new chat with your assistant, which has no saving or loading code. What does the model know about Monday's chat?",
+      "options": [
+        {"id": "a", "text": "Everything, because the model keeps all of its past conversations"},
+        {"id": "b", "text": "Only the booking, because bookings are stored in the model"},
+        {"id": "c", "text": "Nothing, because Tuesday's context window starts out without it"},
+        {"id": "d", "text": "A summary, because the model compacts old chats by itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request makes three model calls. The setup plus question is 1,000 tokens. Each tool request the model writes is 50 tokens. Call 1 ends with a tool request whose result is 200 tokens; call 2 ends with a tool request whose result is 700 tokens; call 3 writes the final answer. Each call's input is everything so far. How many input tokens are billed across all three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your sponsor gives you a 400-page set of machine manuals, and the budget is small. Which design best answers questions from them?",
+      "options": [
+        {"id": "a", "text": "Split them into chunks, index them, and return the best few per question"},
+        {"id": "b", "text": "Paste all of them into the system prompt so every call can see them"},
+        {"id": "c", "text": "Save them into each student's notes so the model carries them along"},
+        {"id": "d", "text": "Wait for the model to ask for pages by number from memory"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which item is the best candidate to save in a student's memory record for use in future sessions?",
+      "options": [
+        {"id": "a", "text": "The laser cutter's open slots as read from this morning's calendar"},
+        {"id": "b", "text": "Three manual chunks that were retrieved for today's question"},
+        {"id": "c", "text": "The student's sign-off to use the laser cutter, with its date"},
+        {"id": "d", "text": "The model's full list of steps from this one chat session"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, why can a notes file still be read after the context window has been cleared or compacted?"
+    }
+  ]
+}

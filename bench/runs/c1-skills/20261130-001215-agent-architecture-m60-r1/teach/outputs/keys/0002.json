@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model is stateless: each new session starts with an empty window, and nothing carries over unless the program saves and loads it. Picking a, b or d shows the idea that the model itself remembers or stores past chats."
+    },
+    {
+      "id": "q2",
+      "answer": 4250,
+      "tolerance": 0.5,
+      "rationale": "Call 1 input = 1,000. Call 2 input = 1,000 + 50 + 200 = 1,250. Call 3 input = 1,250 + 50 + 700 = 2,000. Total = 1,000 + 1,250 + 2,000 = 4,250. An answer of 2,000 gives only the final window size and misses that history is re-billed on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Chunking, indexing and returning only the best few chunks keeps per-request cost low and the window small. Pasting everything into the system prompt pays for every token on every call and invites context rot; notes are for small stable facts; the model cannot recall page numbers from nothing."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Stable, small facts that must outlive the session, like a training sign-off, belong in memory. Calendar slots go stale and should be fetched by tool; retrieved chunks are re-retrievable and bulky; a session's full steps are bulky and mostly useless later."
+    },
+    {
+      "id": "q5",
+      "answer": "It is stored outside the context window, so clearing or compacting the window does not touch it.",
+      "accepted": [
+        "it is stored outside the context window",
+        "the file lives outside the window and is loaded back in by the program",
+        "it is saved outside the context window, so it persists",
+        "notes are persisted outside the context window"
+      ],
+      "rationale": "Notes are saved by the program to storage outside the window, so they persist across clears, compaction and sessions, and can be read back into a fresh window. An answer saying the model remembers the file shows the idea that the model itself stores things."
+    }
+  ]
+}

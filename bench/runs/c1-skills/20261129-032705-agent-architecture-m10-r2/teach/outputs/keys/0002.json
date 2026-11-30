@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls or sessions; only what the program loads into the new context is available. Options a, b and d assume automatic memory (M3).",
+      "distractors": {"a": "M3", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The result is added to the message list after call 1 and re-sent with every later call, so calls 2 to 5 include it.",
+      "distractors": {"b": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval brings only the relevant chunks into context, keeping cost and noise down. Pasting everything re-bills it each step; notes are not a way for the model to recall documents on its own.",
+      "distractors": {"d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "Save the status in a file or database when it changes, and load it into the context at the start of the next session.",
+      "accepted": [
+        "Store the training status outside the model and load it into the new session's context.",
+        "Write it to a database or notes file and read it back next visit."
+      ],
+      "rationale": "Full credit needs saving outside the model and loading it back into context. Only one half is partial; saying the model will remember is M3."
+    },
+    {
+      "id": "q5",
+      "answer": "The whole context is sent as input tokens on every model call, and you pay per token, so a long context is paid for again at each step.",
+      "accepted": [
+        "You pay per token and the long context is re-sent every step.",
+        "More input tokens are billed on every call."
+      ],
+      "rationale": "The key idea is that the context is re-sent on every call and billed by tokens. Saying only that the model is slower is partial."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "duration_api_ms": 652084,
+  "stop_reason": "end_turn",
+  "session_id": "1b339d3d-86f6-4140-a2bb-1be02d9041f0",
+  "total_cost_usd": 1.9521886099999997,
+  "usage": {
+    "input_tokens": 60,
+    "cache_creation_input_tokens": 129667,
+    "cache_read_input_tokens": 2673938,
+    "output_tokens": 46533,
+    "output_tokens_details": {
+      "thinking_tokens": 5885
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 129667,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 692,
+        "cache_read_input_tokens": 133725,
+        "cache_creation_input_tokens": 6948,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6948
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 88,
+      "outputTokens": 78828,
+      "cacheReadInputTokens": 2863985,
+      "cacheCreationInputTokens": 253072,
+      "webSearchRequests": 0,
+      "costUSD": 1.9020349999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16079,
+      "cacheCreationEphemeral5mInputTokens": 123405,
+      "cacheCreationEphemeral1hInputTokens": 129667,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 88198,
+      "outputTokens": 16426,
+      "cacheReadInputTokens": 3306,
+      "cacheCreationInputTokens": 24702,
+      "webSearchRequests": 3,
+      "costUSD": 0.05015361,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9464,
+      "cacheCreationEphemeral5mInputTokens": 24702,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01BmGWWjNtdAyWB5TaTeVm11",
+      "tool_input": {
+        "command": "cd /private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-1jure_7j/drafts && f=0001-context-and-memory-in-an-agent.html && sed -i '' -e 's|The context window <span class=\"section-time\">5 min|The context window <span class=\"section-time\">3 min|' -e 's|What is kept between steps <span class=\"section-time\">6 min|What is kept between steps <span class=\"section-time\">4 min|' -e 's|not free <span class=\"section-time\">5 min|not free <span class=\"section-time\">3 min|' -e 's|notes <span class=\"section-time\">5 min|notes <span class=\"section-time\">3 min|' -e 's|long manuals <span class=\"section-time\">5 min|long manuals <span class=\"section-time\">4 min|' -e 's|goes where <span class=\"section-time\">3 min|goes where <span class=\"section-time\">2 min|' -e 's|practice <span class=\"section-time\">10 min|practice <span class=\"section-time\">7 min|' -e 's|Summary <span class=\"section-time\">2 min|Summary <span class=\"section-time\">2 min|' $f && grep -o 'section-time\">[0-9]* min' $f | tr '\\n' ' '",
+        "description": "Update section times in draft"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0161VY3i2udWDNRouPkX4kCR",
+      "tool_input": {
+        "command": "sed -i '' -e 's|The context window <span class=\"section-time\">5 min|The context window <span class=\"section-time\">3 min|' -e 's|between steps <span class=\"section-time\">6 min|between steps <span class=\"section-time\">4 min|' -e 's|not free <span class=\"section-time\">5 min|not free <span class=\"section-time\">3 min|' -e 's|notes <span class=\"section-time\">5 min|notes <span class=\"section-time\">3 min|' -e 's|long manuals <span class=\"section-time\">5 min|long manuals <span class=\"section-time\">4 min|' -e 's|goes where <span class=\"section-time\">3 min|goes where <span class=\"section-time\">2 min|' -e 's|practice <span class=\"section-time\">10 min|practice <span class=\"section-time\">7 min|' drafts/0001-context-and-memory-in-an-agent.html && grep -o 'section-time\">[0-9]* min' drafts/0001-context-and-memory-in-an-agent.html | tr '\\n' ' '",
+        "description": "Update section times in draft"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 5,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "exercise-builder": 1,
+      "lesson-reviewer": 2,
+      "summarizer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 84,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 is written, with a quiz and key ready. I haven't opened the lesson in a browser or run a bench-style length check. The reviewer estimated about 3,900 words before the last cuts and the summary, against a 2,700–6,750 fit range.\n\nThe lesson is `lessons/0001-context-and-memory-in-an-agent.html`. It covers:\n- **Context window:** what the model sees on each call.\n- **Between steps:** the program resends the whole message list on every call. A worked example (9,950 input tokens against a 3,350-token final window) shows why the bill is the sum of all call sizes.\n- **Between sessions:** a new session starts empty, so training status has to be saved as notes and loaded back in.\n- **Retrieval:** long manuals are chunked and searched so only the top few chunks enter the window.\n- **Where it lives:** a table for deciding what goes in the window, in notes or behind retrieval, plus a faded practice task on token counts.\n\nIt has three figures. The practice checks are dropdowns with immediate feedback. The sources are Anthropic's context-engineering article, the Claude context-window docs and Contextual Retrieval.\n\nThe two review passes found 49 and 41 items. I fixed most of them. A few I kept on purpose, with reasons in `review-records/0001-lesson.md`. For example, the \"Why\" dropdowns in the practice table stay so the practice mirrors the worked example.\n\nI also wrote:\n- `quizzes/0002.json` and `keys/0002.json`: five fresh items.\n- `cheatsheets/context-and-memory.html`.\n- `RESOURCES.md`.\n- An update to `NOTES.md`.\n\nThe quiz is ready when you want it. Ask me anything about the lesson in the chat.\n\nI invented misconception ids M7 (a bigger window fixes everything) and M3 reused (the model remembers by itself). If you already track M7 as something else, tell me and I'll renumber.\n\nI copied the final lesson from the draft with `cp` rather than the Write tool, so the file is identical to the reviewed draft.",
+  "ttft_ms": 1782,
+  "type": "result",
+  "duration_ms": 627928,
+  "uuid": "5437eefa-a6d4-4161-beae-b8e4fcf7999f",
+  "ttft_stream_ms": 1636,
+  "time_to_request_ms": 46,
+  "first_content_frame_ms": 1637,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 88,
+      "outputTokens": 78828,
+      "cacheReadInputTokens": 2863985,
+      "cacheCreationInputTokens": 253072,
+      "webSearchRequests": 0,
+      "costUSD": 1.9020349999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16079,
+      "cacheCreationEphemeral5mInputTokens": 123405,
+      "cacheCreationEphemeral1hInputTokens": 129667,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 88198,
+      "outputTokens": 16426,
+      "cacheReadInputTokens": 3306,
+      "cacheCreationInputTokens": 24702,
+      "webSearchRequests": 3,
+      "costUSD": 0.05015361,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9464,
+      "cacheCreationEphemeral5mInputTokens": 24702,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

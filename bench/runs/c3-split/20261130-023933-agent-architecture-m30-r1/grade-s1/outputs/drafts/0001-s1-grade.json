@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null, "feedback": "Correct: an agent is the cycle of the model choosing an action, the program running it and the result coming back, while a longer prompt or a bigger model only changes what one call can do."},
+    {"id": "q2", "verdict": "wrong", "misconception": "M4", "feedback": "No, the model only produces text, so it cannot open the booking system; believing it acts directly is M4. It outputs a request naming check_calendar with the laser cutter and date, and the program runs it."},
+    {"id": "q3", "verdict": "correct", "misconception": null, "feedback": "Correct: the agent repeats one failing step, so a bigger context window or a stronger prompt changes nothing; a step limit ends the loop and hands the problem to a person with a report of what happened."},
+    {"id": "q4", "verdict": "wrong", "misconception": "M4", "feedback": "No, the answer is 4: the model never runs tools, the program does, and each model call ends with one tool request or the final answer, so three tool requests plus the final answer make four calls."},
+    {"id": "q5", "verdict": "partial", "misconception": null, "feedback": "Not quite: sending the result back to the model is the what, but you left out the why. The program puts it in the model's next input and calls it again so the model can pick its next step or answer."},
+    {"id": "q6", "verdict": "partial", "misconception": "M3", "feedback": "Not quite: names and descriptions are exactly how it chooses, but it does not remember earlier sessions' tool picks, because each call sees only its current input unless the program saves something."}
+  ],
+  "summary": "You have the loop's structure (q1) and when to stop it (q3). Fix these three groups:\n- Who runs tools (q2, q4): the model only writes a request and the program runs the tool, like a coach calling a play while the team runs it. Action: write the laser cutter question as a Python while loop, marking each model call and each program step. Check: redo q4 and q2.\n- Why results go back (q5): the program feeds the result into the model's next input so the model can choose its next step. Action: write one sentence that has both the what and the why. Check: retry q5.\n- No automatic memory (q6): the model chooses only from the tool descriptions in its current input, and nothing carries over between sessions unless the program saves it. Action: predict what the model sees on the first call of a new session, then list the exact inputs for each of the 4 calls in q4. Check: retry q6 and say why a new session starts with no memory of past tool picks.\nNo lesson exists yet for this quiz, so these practices replace a lesson section."
+}

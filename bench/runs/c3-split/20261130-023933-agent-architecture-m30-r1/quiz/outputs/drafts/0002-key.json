@@ -1,0 +1,23 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "a",
+     "rationale": "The model picks the next tool after each result, so the model owns the control flow: an agent. Option b gives the choice to the code. Option c treats a fixed tool list as a fixed flow, but the order and number of steps are still the model's choice. Option d defines an agent by tool count, but a workflow can also use several tools.",
+     "distractors": {"b": "M10", "c": "M18", "d": "M8"}},
+    {"id": "q2", "answer": "b",
+     "rationale": "The code fixes the steps (search, then one model call, then show), and the model only writes text inside one step: a workflow. A model call does not make a system an agent. Options c and d wrongly define the difference by whether a model is called or by the presence of a tool.",
+     "distractors": {"a": "M9", "c": "M7", "d": "M8"}},
+    {"id": "q3", "answer": "d",
+     "rationale": "The sequence of steps is identical for every machine; only the content changes. So the code can fix the path, which is cheaper and more predictable. Option c picks an agent although the path is fixed. Option a mistakes varying content for varying steps, and b overgeneralises to say agents are never worth it.",
+     "distractors": {"a": "M16", "b": "M12", "c": "M16"}},
+    {"id": "q4", "answer": "a",
+     "rationale": "In fixed code the number of model calls is set in advance, so the exact cost per request is known before it runs. An agent decides how many steps to take, so its cost varies from run to run. A step limit only sets a maximum, not the exact cost (d), and the agent does not set the call count in advance (c).",
+     "distractors": {"b": "M15", "c": "M10", "d": "M13"}},
+    {"id": "q5", "answer": "c",
+     "rationale": "When each result decides what to look up next and the number of lookups varies, the steps cannot be written in advance, so the model should choose them: an agent. Option b picks a workflow despite that variability. Option a uses the number of things asked as the test, and d treats a workflow as always best.",
+     "distractors": {"a": "M8", "b": "M16", "d": "M12"}},
+    {"id": "q6", "answer": "d",
+     "rationale": "Fixed code fits booking, where the steps are known and cost must be predictable; an agent fits open-ended manual questions, where the steps cannot be known in advance. Option c assigns the designs the wrong way round. Options a and b pick one design for everything.",
+     "distractors": {"a": "M19", "b": "M12", "c": "M17"}}
+  ]
+}

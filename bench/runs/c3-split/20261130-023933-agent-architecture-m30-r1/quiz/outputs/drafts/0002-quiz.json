@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O4",
+     "stem": "In one design of the makerspace assistant, the program gives the model the tools check_calendar and search_manuals and calls it in a loop. After each tool result, the model picks the next tool or writes the final answer. What is this design, and why?",
+     "options": [
+       {"id": "a", "text": "An agent, because the model chooses which tool runs next at each step of the loop"},
+       {"id": "b", "text": "An agent, because the code chooses which tool runs next at each step of the loop"},
+       {"id": "c", "text": "A workflow, because the list of tools the model may use is fixed in advance by the code"},
+       {"id": "d", "text": "An agent, because it uses more than one tool to answer a single request from a student"}
+     ]},
+    {"id": "q2", "type": "mcq", "objective": "O4",
+     "stem": "Another design: for each question, your code searches the manuals, passes the top three pages to the model in one call, and shows the model's answer. A teammate says, \"A model writes the answer, so this is an agent.\" What is the best reply?",
+     "options": [
+       {"id": "a", "text": "It is an agent: the code fixed the steps, and the model only writes text inside one step"},
+       {"id": "b", "text": "It is a workflow: the code fixed the steps, and the model only writes text inside one step"},
+       {"id": "c", "text": "It is neither: a workflow cannot call a model, and an agent must call a model many times"},
+       {"id": "d", "text": "It is an agent: the manual search counts as a tool, and the model uses that tool for the answer"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "Students ask the assistant about the lathe, the 3D printer, the laser cutter and more. For every question it does the same two steps: search that machine's manual, then answer from the pages found. Which design is better for cost and predictability?",
+     "options": [
+       {"id": "a", "text": "An agent: students ask about many different machines, so each request needs the model to plan its own steps"},
+       {"id": "b", "text": "A workflow: it is cheaper whichever request arrives, so an agent is never worth using for any job"},
+       {"id": "c", "text": "An agent: the sequence of steps is the same for every machine, and only the content they work on changes"},
+       {"id": "d", "text": "A workflow: the sequence of steps is the same for every machine, and only the content they work on changes"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O4",
+     "stem": "Compare booking done as fixed code (check the calendar, book the slot, send a confirmation) with an agent that chooses its own steps. Which one has an exact cost per request that you can know before it runs, and why?",
+     "options": [
+       {"id": "a", "text": "The fixed code: it sets the number of model calls, so the exact cost is known before the run"},
+       {"id": "b", "text": "Neither one: each makes one model call per tool, so the cost depends only on which tools exist"},
+       {"id": "c", "text": "The agent: it sets the number of model calls, so the exact cost is known before the run"},
+       {"id": "d", "text": "Both: adding a step limit to an agent makes its exact cost per request known before the run"}
+     ]},
+    {"id": "q5", "type": "mcq", "objective": "O4",
+     "stem": "A student writes: \"I need 6 mm acrylic cut by Friday. What can do it, is one free, and what do I need first?\" The first lookup's result decides which lookup comes next, and a request may need two lookups or six. Which design fits best for answering correctly without wasted calls?",
+     "options": [
+       {"id": "a", "text": "An agent, because the request asks about more than one thing for the assistant to look up"},
+       {"id": "b", "text": "A workflow, because the next lookups depend on what each result returns to the program"},
+       {"id": "c", "text": "An agent, because the next lookups depend on what each result returns to the program"},
+       {"id": "d", "text": "A workflow, because fixed code is cheaper and so is the best design for every request"}
+     ]},
+    {"id": "q6", "type": "mcq", "objective": "O4",
+     "stem": "Your assistant has two jobs: booking, which uses the same three steps every time, and open-ended questions that may span several manuals. You want predictable cost on booking and good coverage on the manuals. Which design do you defend?",
+     "options": [
+       {"id": "a", "text": "One agent for both jobs, because one design is simpler to build and maintain than two"},
+       {"id": "b", "text": "One fixed workflow for both jobs, because extra search steps can be added for each new question"},
+       {"id": "c", "text": "A fixed workflow for the manual questions, with an agent only for the booking steps"},
+       {"id": "d", "text": "A fixed workflow for the booking steps, with an agent only for the manual questions"}
+     ]}
+  ]
+}

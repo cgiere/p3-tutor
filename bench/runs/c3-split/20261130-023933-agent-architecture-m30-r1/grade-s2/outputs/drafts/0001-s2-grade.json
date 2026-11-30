@@ -1,0 +1,13 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null, "feedback": "That's right, because an agent is defined by its loop: the model picks an action, the program runs it, and the result returns for the next step, while a longer prompt or bigger model only changes one call."},
+    {"id": "q2", "verdict": "correct", "misconception": null, "feedback": "That's right: the model outputs only a structured request naming check_calendar and its arguments, and the program around it runs the tool, so the model never touches the booking system or the tool's code."},
+    {"id": "q3", "verdict": "wrong", "misconception": "M6", "feedback": "No, it repeats the same failed edit, like a team running one broken play 40 times, so more time adds nothing; believing it will eventually succeed assumes an agent needs no stopping condition. A step limit hands it to a person."},
+    {"id": "q4", "verdict": "partial", "misconception": "M4", "feedback": "Your count of 4 is right, but the reason is wrong: the model never runs tools itself. Each call ends with one tool request, the program runs it, and the fourth call writes the answer after the third result."},
+    {"id": "q5", "verdict": "correct", "misconception": null, "feedback": "That's right, because the program adds the result to the model's next input and calls it again, so the model can use the result to choose its next step or write the final answer; your group-chat picture fits."},
+    {"id": "q6", "verdict": "partial", "misconception": null, "feedback": "Not fully: the name helps, but the model relies on the whole description the program gives it, meaning what the tool does and its parameters. A name alone can mislead, as with search_manuals and check_manual_stock."}
+  ],
+  "summary": "You have the loop down (q1), what the model outputs when it picks a tool (q2), and that the program sends each result back for the next model call (q5). Fix three things. First, q4: the model only requests a tool and the program runs it, so redraw the laser cutter trace in two lanes, 'model' and 'program', and mark which lane runs each of the three tools and which lane makes each of the four model calls. Second, q6: the model chooses from each tool's full description, not just its name, so write a name, purpose and parameters description for check_calendar and predict which request would confuse the model if only the name were given. Third, q3: a stuck agent needs a stopping condition such as a step limit, because more steps and more context do not change a repeated failure, so list the stop rules for the makerspace assistant. You will know it is fixed when you can retry q3, q4 and q6 and say why in one sentence each."
+}

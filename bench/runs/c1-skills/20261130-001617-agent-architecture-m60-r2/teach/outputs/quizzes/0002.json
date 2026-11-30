@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a makerspace assistant run, the program's list of messages holds the question and the calendar result. By mistake, the program leaves the calendar result out of the next model call. What happens on that call?",
+      "options": [
+        {"id": "a", "text": "The model still knows the result, because it saw it one call earlier"},
+        {"id": "b", "text": "The model has no access to the result, because it is not in the input"},
+        {"id": "c", "text": "The model asks the calendar again by itself, without any tool request"},
+        {"id": "d", "text": "The model receives the result from the platform, which stores every call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run starts with 1,000 tokens (system prompt, tool definitions, question). The model requests a tool, which returns 300 tokens. It requests a second tool, which returns 1,200 tokens. Then it writes the final answer, which is 3 model calls in total. Each call is sent the whole history so far. Ignoring the model's own output tokens, how many input tokens are sent across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Yesterday a student told the assistant they prefer the left-side workbench. Today, in a new session, the assistant asks again. Which is the most direct cause?",
+      "options": [
+        {"id": "a", "text": "Nothing was saved after the first session, and nothing was loaded"},
+        {"id": "b", "text": "The context window was too small to hold the first session"},
+        {"id": "c", "text": "The model forgot it, since long-term recall fades over time"},
+        {"id": "d", "text": "The model was never trained on this student's own details"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer from a 300-page set of machine manuals, and each chat has several tool calls. Which design best keeps cost per request low while still finding the right page?",
+      "options": [
+        {"id": "a", "text": "Put the whole manual set in the system prompt of every chat"},
+        {"id": "b", "text": "Copy the whole manual set into each student's saved notes"},
+        {"id": "c", "text": "Search returns short hits with ids; a second tool fetches one page"},
+        {"id": "d", "text": "Use a model with a bigger window, and send all manuals once"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "With a memory tool that stores notes as files, the model asks to create or view a file. In a few words, what part of the system actually carries out that file operation?"
+    }
+  ]
+}

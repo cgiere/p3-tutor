@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant has just helped a student book the vinyl cutter. The student returns next week in a brand-new chat. Nothing was saved. What can the model use from last week?",
+      "options": [
+        {"id": "a", "text": "Last week's chat, because the model keeps every conversation"},
+        {"id": "b", "text": "A summary of it, because the model writes one at close"},
+        {"id": "c", "text": "Only what the new request's context contains, which is nothing"},
+        {"id": "d", "text": "The booking, because the model can see the booking system"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which fact is best kept as a saved note that the assistant loads at the start of each session?",
+      "options": [
+        {"id": "a", "text": "The full text of the CNC router manual, all 200 pages"},
+        {"id": "b", "text": "The result of the calendar lookup made a moment ago"},
+        {"id": "c", "text": "The system prompt's rules, which stay the same each time"},
+        {"id": "d", "text": "That this student completed the laser cutter training"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A request runs 6 model calls. Is the cost of the 6th call larger, smaller or about the same as the 1st, and why? Answer in one sentence."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes switching to a model with a much larger context window, so the whole manual library can be pasted into every request. What is the strongest objection?",
+      "options": [
+        {"id": "a", "text": "Every call would resend and be billed for all of it"},
+        {"id": "b", "text": "The model could not read that much text in one call"},
+        {"id": "c", "text": "The manuals would be erased from the context after use"},
+        {"id": "d", "text": "A larger window makes the model forget the student"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name the technique that lets the assistant answer from a 200-page manual while putting only a few pages into its context, and say in a few words how it works."
+    }
+  ]
+}
