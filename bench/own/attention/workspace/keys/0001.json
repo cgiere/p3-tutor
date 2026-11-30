@@ -1,0 +1,49 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The query says what a token is looking for, the key says what it offers for matching, and the value is the content passed on once a match is scored. Option a is the Q/K/V blur, and c swaps the roles.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A head's output for a token is the weighted sum of all value vectors, with the softmax weights as coefficients. The highest weight dominates but does not select a single value.",
+      "distractors": {
+        "a": "M2"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Dot products grow with d_head, which pushes the softmax toward a near one-hot output with tiny gradients. Dividing by √d_head keeps the scores in a stable range. Softmax, not the scaling, makes the weights sum to 1, and masking is a separate step.",
+      "distractors": {}
+    },
+    {
+      "id": "q4",
+      "answer": 5,
+      "tolerance": 0.01,
+      "rationale": "Divide the raw score by √d_head: √64 = 8, so 40 / 8 = 5."
+    },
+    {
+      "id": "q5",
+      "answer": "A dictionary lookup matches one exact key and returns one stored value. Attention compares the query to every key, turns the scores into softmax weights, and returns a weighted blend of all the values.",
+      "accepted": [
+        "A dict gets a hard exact match and returns a single value, while attention is a soft match over all keys that returns a weighted mix of values.",
+        "Attention does not pick one entry: every key gets a weight and the result is a weighted sum of the values."
+      ],
+      "rationale": "A right answer must say that attention is soft: it scores the query against all keys and returns a weighted combination of values, not a single exact match. Saying only that attention is \"like a lookup\" is not enough."
+    },
+    {
+      "id": "q6",
+      "answer": "They are three different vectors. Each is made by applying a separate learned matrix (W_Q, W_K, W_V) to the same embedding, so the model can learn what to match on (query and key) separately from what content to pass on (value).",
+      "accepted": [
+        "Q, K, and V are not copies: the embedding goes through three different learned projections, so each token gets three different vectors.",
+        "The input embedding is shared, but each of Q, K, and V comes from its own weight matrix, which lets matching and content be learned independently."
+      ],
+      "rationale": "A right answer must say that Q, K, and V come from separate learned projections of the embedding, so they differ, and give a reason for the separation. Saying only that \"they are different\" is not enough."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "She chose b, the right roles: query is what a token looks for, key is what it offers for matching, value is the content passed on."
+      },
+      {
+        "id": "q2",
+        "verdict": "wrong",
+        "misconception": "M2",
+        "why": "She chose a, the value of the single highest-weight token. The head outputs the weighted sum of all three values, so this is the hard-focus misconception (M2)."
+      },
+      {
+        "id": "q3",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "She chose a, that the division makes the scores sum to 1. The softmax does that. The division by √d_head keeps the dot products from growing with d_head and pushing the softmax toward a near one-hot output. No listed misconception covers this slip."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "She answered 5, which is 40 / √64 = 40 / 8, within the 0.01 tolerance."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "She says a dict returns one value for an exact match, while attention compares the query to every key, applies softmax, and returns a weighted sum of all the values. This meets the rationale: a soft match that blends values."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "She correctly says the vectors are not copies and come from separate weight matrices, so they differ. Her reason, 'so they can specialize', is too vague. A full answer says it lets matching (query and key) be learned separately from the content passed on (value)."
+      }
+    ]
+  }
+}

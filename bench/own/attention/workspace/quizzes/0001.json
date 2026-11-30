@@ -1,0 +1,62 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Queries, keys, values, and the weighted mix",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "In one attention head, what are the roles of the query, key, and value for a token?",
+      "options": [
+        {"id": "a", "text": "All three are the same embedding vector, copied so the model can use it in three places"},
+        {"id": "b", "text": "The query is what a token looks for, the key is what it offers for matching, and the value is the content it passes on"},
+        {"id": "c", "text": "The query is the content a token passes on, the key is what it looks for, and the value is what it offers for matching"},
+        {"id": "d", "text": "The query and key come from one shared matrix so scores are symmetric, and only the value is learned separately"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "After the softmax, one token's attention weights over three tokens are [0.70, 0.20, 0.10]. What does this head output for that token?",
+      "options": [
+        {"id": "a", "text": "The value vector of the first token only, because it has the highest weight"},
+        {"id": "b", "text": "The sum 0.70·v1 + 0.20·v2 + 0.10·v3, a blend of all three value vectors"},
+        {"id": "c", "text": "The plain average of the three value vectors, because all three tokens are visible"},
+        {"id": "d", "text": "The key vector of the first token, scaled by its weight of 0.70"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Why are the query-key scores divided by √d_head before the softmax?",
+      "options": [
+        {"id": "a", "text": "To make the scores sum to 1 so that they can be used as weights"},
+        {"id": "b", "text": "To keep the dot products from growing with d_head and pushing the softmax toward a near one-hot output"},
+        {"id": "c", "text": "To shrink the output so that it has the same size as the input embedding"},
+        {"id": "d", "text": "To hide later tokens so that a token cannot attend to words that come after it"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "In a head with d_head = 64, the dot product of one token's query with another token's key is 40. What value goes into the softmax for that pair?",
+      "unit": "score"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Attention is often compared to a lookup in a key-value store. In one or two sentences, how does an attention lookup differ from a dictionary lookup in your code?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A teammate says, \"A token's query, key, and value vectors are just its embedding copied three times.\" In one or two sentences, what is wrong with that?"
+    }
+  ]
+}

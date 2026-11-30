@@ -1,0 +1,60 @@
+{
+  "id": "attention",
+  "title": "The Attention Mechanism",
+  "learner_summary": "Maya is a backend software engineer with four years of experience who calls LLM APIs daily and has built a retrieval-augmented chatbot at work. She is comfortable with Python, matrix multiplication, and softmax, and has a rough idea of what embeddings and tokens are, but she only has a rough idea of what a transformer is and treats attention as a black box. She wants to understand it well enough to read model papers and reason about why long contexts get expensive. She has had one session on this topic",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Describe how queries, keys, and values produce attention weights, including the scaled dot-product softmax(QKᵀ/√d)·V, and why each token's output is a weighted mix of other tokens' values."
+    },
+    {
+      "id": "O2",
+      "text": "Walk through one head's matrices and shapes, then say why multi-head attention helps (different heads can learn different relationships in parallel)."
+    },
+    {
+      "id": "O3",
+      "text": "Explain causal masking, why cost grows quadratically with sequence length, and how the KV cache and variants (multi-query/grouped-query, sliding-window, FlashAttention) address memory and speed."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "In a single head, each token's d_model-sized embedding is multiplied by learned matrices W_Q, W_K, and W_V to give query, key, and value vectors of size d_head, so for a sequence of n tokens Q, K, and V are each n × d_head matrices."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Within one head, QKᵀ produces an n × n score matrix, the scores are divided by √d_head, softmax is applied to each row to get attention weights, and multiplying those weights by V gives an n × d_head output."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Multi-head attention runs several heads in parallel with separate W_Q, W_K, and W_V (typically d_head = d_model / number of heads), then concatenates their outputs and applies an output matrix W_O, so different heads can learn different relationships at about the same total cost as one large head."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Attention weights show why a model gave an answer: the tokens with the highest weights are the ones that caused the output.",
+      "correction": "Treat attention maps as a hint about where information may flow, and use causal tests like ablating or patching heads to find what actually drives an output."
+    },
+    {
+      "id": "M2",
+      "text": "Attention works like human focus: each head locks onto one important token or concept, and every head has a clean, meaningful job.",
+      "correction": "Attention is a soft weighted average over all visible tokens, and many heads do simple or redundant jobs rather than mapping to clean human concepts."
+    },
+    {
+      "id": "M3",
+      "text": "The KV cache removes the cost of long contexts, so generating a token with a long prompt costs about the same as with a short one.",
+      "correction": "The KV cache saves compute by reusing earlier tokens' keys and values, but it uses memory that grows linearly with context length, and each new token still attends over every cached key."
+    }
+  ]
+}

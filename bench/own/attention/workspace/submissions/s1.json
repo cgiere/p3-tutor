@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Maya",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "b"
+    },
+    {
+      "id": "q2",
+      "response": "a"
+    },
+    {
+      "id": "q3",
+      "response": "a"
+    },
+    {
+      "id": "q4",
+      "response": 5
+    },
+    {
+      "id": "q5",
+      "response": "A dict gives you one value for an exact key match. Attention compares the query against every key, runs softmax on the scores, and returns a weighted sum of all the values, so it's a fuzzy lookup that blends instead of picking one."
+    },
+    {
+      "id": "q6",
+      "response": "They're not copies. Each one goes through its own weight matrix, so you end up with three different vectors. I think it's so they can specialize."
+    }
+  ]
+}
