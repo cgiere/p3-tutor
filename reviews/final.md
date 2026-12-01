@@ -14,17 +14,45 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261130-192414-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+I think the blocking helped. The feedback for each question appear to be correct. This makes me question if a subagent is necessary.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: A grader subagent, the one agent the keys guard lets read keys/, now writes the draft grade and makes every revision after the grade-reviewer's passes, and the grade skill no longer reads the key in the main conversation but hands each step that needs it to the grader, so grading works with the guard on.
+
+### Round 2 (optional)
+
+**Run:** bench/runs/_live/20261130-200218-agent-architecture-m30-r1
+
+**My thoughts:**
+
+The output for grading is very similar to the previous round. I don't think there was anything added to this. For instance, the wording on feedback for q1 to q6 is all very similar and hit on the same points. I want to add progress skill so that the learner can see where they are currently, what they have accomplished, and what they need to learn next.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/progress/SKILL.md, tutor/.claude/skills/grade/SKILL.md
+- Why: Round 2 showed the grader alone added nothing new to the grade, so /grade now ends by running a progress skill that compares the new grades with the learner's earlier ones and reports what is solid, what moved and what is still open, giving the grade output something it did not have before.
+
+### Round 3 (optional)
+
+**Run:** bench/runs/_live/20261130-203131-agent-architecture-m30-r1
+
+**My thoughts:**
+
+The progress lines look fine however I want the title for each line to be more intuitive. Instead of "Solid", "Moved", and "Open", plesae change these to make more sense to a first time user.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/progress/SKILL.md, tutor/.claude/skills/grade/SKILL.md
+- Why: The labels Solid, Moved and Open did not make sense to a first-time user, so the progress report now uses "What you've mastered", "What changed since last time" and "What to learn next", with each misconception named in plain words before its id.
 
 ## Major review
 

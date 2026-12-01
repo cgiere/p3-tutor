@@ -46,7 +46,7 @@ I think the quiz token increase from c1 to c2 (230.6k to 549.4k) earned its cost
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+There were actually no improvements in my own ratings for the lesson, even though I liked how the information was presented more than in step 2. My favorability towards step 3 is not captured in these ratings. The cost for all jobs increased by almost 1.6M tokens which is a dramatic increase. This must be due to the added subagents summarizer and exercise-builder, as well as the quiz and grade loops always running two passes. Because I like how personalized the lesson becomes with the changes in step 3, I would pay that price in tokens again.
 
 ---
 

@@ -21,8 +21,14 @@ Do what the request asks now, and put any question for the learner at the end of
 
 The current directory is the workspace root.
 Read `FORMATS.md` (the exact shape of the grades file), `PREFERENCES.md`, `MISSION.md`, `NOTES.md` and every file in `learning-records/`.
-Then read the quiz, its key, the submission, and the lesson on the quiz's objective if there is one.
-Read `.claude/skills/teach/references/GRADING.md`, the guide to verdicts, misconceptions and feedback, and follow it, except where this skill says otherwise below.
+Then read the quiz, the submission, and the lesson on the quiz's objective if there is one.
+
+## The key stays with the grader
+
+You never read anything in `keys/`: a guard blocks it in this conversation, so do not try, not with Read, Grep, Glob or the shell.
+The `grader` subagent is the only agent allowed to read a key, so it writes the draft grade and makes every revision; you run the steps, start the subagents and write the final files.
+Use the Read and Write tools for files, and keep the word for that folder out of any shell command, since the guard blocks every command that names it.
+The grader follows `.claude/skills/teach/references/GRADING.md` and the two sections below.
 Never write anything under `.claude/`, and never edit `PREFERENCES.md`.
 
 ## Feedback of about 200 characters
@@ -52,14 +58,13 @@ This replaces the guide's "the one thing to work on next": the summary is a few 
 
 ## Steps
 
-1. Grade every item: a verdict (`correct`, `partial` or `wrong`) and a misconception id or `null`, as the guide says.
-2. Write each item's feedback at about 200 characters, as above, and the `summary`, as above.
-3. Write a draft of the grades to `drafts/NNNN-sN-grade.json`, exactly as `FORMATS.md` shows; never write a draft into `grades/`.
-4. **Review loop, exactly two passes.** Start it only once the draft file exists. In each pass:
+1. **Grade in the grader.** Start the `grader` subagent with a task message that says to write a new draft, and names the quiz, its key (`keys/NNNN.json`), the submission and the draft path `drafts/NNNN-sN-grade.json`. Wait for its reply; it grades every item (a verdict, a misconception id or `null`, feedback of about 200 characters) and writes the summary, as the two sections above say.
+2. Confirm the draft exists; never write a draft into `grades/`.
+3. **Review loop, exactly two passes.** In each pass:
    - Start the `grade-reviewer` subagent with a task message that names the draft's path and the paths of the quiz, its key and the submission, and nothing about your own reasoning. Wait for its report before you go on.
-   - Fix every finding in the draft, or note why you did not; when the reviewer's verdict differs from yours, re-grade that item against the key and keep the verdict the key supports.
-   - Run both passes, always: start the second pass on the revised draft even when you fixed every finding of the first, or the first found none, because a fix is not checked until the reviewer has read it.
-   - After the second pass, fix its findings, or note why you did not, and stop; there is no third pass.
-5. Write the final grades to `grades/NNNN-sN.json`, once, from the last draft, with the Write tool, and a record of the loop to `review-records/NNNN-sN-grade.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
-6. Write a learning record when the grades are evidence of real understanding or of a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-7. Finish in the chat with the summary.
+   - Start the `grader` subagent again, with a task message that says to revise the draft and carries the reviewer's findings as they are. It fixes them, re-grading against the key any item whose verdict or misconception a finding questions; you do not edit the draft yourself.
+   - Run both passes, always: start the second pass on the revised draft even when the grader fixed every finding of the first, or the first found none, because a fix is not checked until the reviewer has read it.
+   - After the second pass and the grader's revision, stop; there is no third pass.
+4. Read the last draft and write the final grades to `grades/NNNN-sN.json`, once, from it, with the Write tool, and a record of the loop to `review-records/NNNN-sN-grade.md`: how many passes ran, each pass's findings in a line each, and what you changed or chose not to change and why.
+5. **Track progress.** Run the `progress` skill with the Skill tool, passing the path of the grades file you just wrote; it compares these grades with the learner's earlier ones, writes the learning records and updates `NOTES.md`, so you write neither yourself. If the Skill tool is not available, read `.claude/skills/progress/SKILL.md` and follow its steps here.
+6. Finish in the chat with the summary, then the progress skill's three lines (`What you've mastered:`, `What changed since last time:`, `What to learn next:`) as it gave them.
