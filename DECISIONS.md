@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+The subagent summarizer is removed and I think the quality will remain within one standard deviation of being the same and the cost in terms of token usage will decrease by over 100k. 
 
 ---
 
