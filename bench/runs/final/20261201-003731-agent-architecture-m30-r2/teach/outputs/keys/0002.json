@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 20000,
+      "tolerance": 0,
+      "rationale": "The result is in the history for calls 3, 4, 5 and 6, and the whole history is re-sent each call: 4 x 5,000 = 20,000. An answer of 5,000 counts it once; 30,000 counts it for all 6 calls."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The model keeps nothing between sessions; only information your program saves and reloads reaches Wednesday's context. A bigger window, a prompt instruction or 'learning' do not carry facts across sessions."
+    },
+    {
+      "id": "q3",
+      "answer": "Everything in the prompt is re-sent and billed on every call and recall degrades as context grows, so a few relevant chunks are cheaper and more accurate.",
+      "accepted": [
+        "cost and context rot",
+        "the whole manual is too big, costs more tokens and hurts recall",
+        "so only the relevant parts are billed and the model is not distracted by the rest",
+        "the manual is too large to fit and would cost too much on every call"
+      ],
+      "rationale": "Full text costs tokens on every call and lowers recall; retrieval carries only the relevant chunks. Size alone is a partial reason."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A larger window raises the ceiling, but recall still falls as the context grows (context rot) and every token sent is still billed."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A result that has been used and can be re-fetched is the safest thing to clear; summarizing every step would discard decisions and details, and notes are for facts that must outlive the session."
+    }
+  ]
+}

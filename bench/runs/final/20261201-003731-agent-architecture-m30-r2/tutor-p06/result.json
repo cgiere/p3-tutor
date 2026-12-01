@@ -1,0 +1,137 @@
+{
+  "duration_api_ms": 18191,
+  "stop_reason": "end_turn",
+  "session_id": "e75df324-5fe7-4b83-9c32-5034c589cd5d",
+  "total_cost_usd": 0.0884975,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15280,
+    "cache_read_input_tokens": 84515,
+    "output_tokens": 1891,
+    "output_tokens_details": {
+      "thinking_tokens": 782
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15280,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1281,
+        "cache_read_input_tokens": 26110,
+        "cache_creation_input_tokens": 176,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 176
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1891,
+      "cacheReadInputTokens": 84515,
+      "cacheCreationInputTokens": 15280,
+      "webSearchRequests": 0,
+      "costUSD": 0.0884975,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 782,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15280,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01QeoqH7cT9FxS2zfVqWwmRL",
+      "tool_input": {
+        "pattern": "learning-records/*"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Y61Ud4n45MbMkzaXRLEGZa",
+      "tool_input": {
+        "command": "cat learning-records/*",
+        "description": "Read learning records"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Tool calling:** the model can only write text. It never does anything itself. When it needs something done, it writes a request in an agreed format, like \"check the calendar for the laser cutter on Friday\". Your program carries out that request and hands the result back as more text.\n\n**The analogy: a coach and a stat runner**\n- The coach (the model) stands on the sideline with a headset. The coach can talk but can't touch the ball or look anything up.\n- The runner (your program) can fetch things: the scoreboard, the playbook, the roster.\n- The coach has a menu card of what the runner can do. Each line names an action and says what it's for. That card is the tool descriptions.\n- The coach says \"get me the timeout count\". The runner fetches it and reads it out. The coach decides the next call based on that.\n\n```\nCoach (model)  --\"get timeouts left\"-->  Runner (your code)\nCoach (model)  <--\"2 left\"-------------  Runner\nCoach: \"Call a timeout.\"  (final answer, no more requests)\n```\n\n**Where it maps to the makerspace assistant**\n- A student asks to book the 3D printer.\n- The model writes a request: \"check calendar, printer, Friday\".\n- Your code runs it and returns the open slots.\n- The model writes a second request to book a slot, then tells the student.\n- It stops when it has nothing left to request.\n\n**Two points that trip people up**\n- The model picks which action to request, based only on the menu card's wording. A vague description means bad calls.\n- Your code does the actual work. The model never touches the calendar.\n\n**One question back:** In the analogy, who actually fetches the timeout count?\n- (i) The coach, because the coach decides it's needed\n- (ii) The runner, because the coach can only ask\n- (iii) The menu card, because it lists the action",
+  "ttft_ms": 1266,
+  "type": "result",
+  "duration_ms": 18439,
+  "uuid": "e0e92c85-c432-40e0-9ca4-d6f7f84a9c9c",
+  "ttft_stream_ms": 840,
+  "time_to_request_ms": 140,
+  "first_content_frame_ms": 841,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1891,
+      "cacheReadInputTokens": 84515,
+      "cacheCreationInputTokens": 15280,
+      "webSearchRequests": 0,
+      "costUSD": 0.0884975,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 782,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15280,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-01T18:46:02.222Z"
+}

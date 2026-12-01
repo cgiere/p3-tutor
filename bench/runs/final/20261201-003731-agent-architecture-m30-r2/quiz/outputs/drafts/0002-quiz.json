@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You build the assistant as an agent. A student asks about a machine the manuals don't cover, and the model keeps searching and wants to search again. Who ends the loop at the limit you set of 10 steps?",
+      "options": [
+        {"id": "a", "text": "The model: it counts the steps and ends the loop at the limit"},
+        {"id": "b", "text": "The tool: it ends the loop by returning an error at the limit"},
+        {"id": "c", "text": "The code: it counts the steps and ends the loop at the limit"},
+        {"id": "d", "text": "Both: the model and code vote on each step, and a tie ends the loop"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate's design sends every question through the same three steps: classify it, search the manuals, write the answer. Each step is one model call. They say that makes it an agent. What is it really?",
+      "options": [
+        {"id": "a", "text": "A workflow: the code fixes the order of the three steps, whatever each step does"},
+        {"id": "b", "text": "An agent: the code fixes the order of the three steps, whatever each step does"},
+        {"id": "c", "text": "A workflow, but only if no step calls a model, since any model call hands over control"},
+        {"id": "d", "text": "A mix: the code and the model share the control flow, so it counts as half of each"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor wants the lowest and most predictable cost per request. Which part of the assistant should you build as a fixed workflow, and why?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a jam: the searches vary, so a fixed order keeps cost low and predictable"},
+        {"id": "b", "text": "Booking a confirmed slot: the steps repeat, so a model-chosen order keeps cost low and predictable"},
+        {"id": "c", "text": "Booking a confirmed slot: the steps repeat, so extra agent checks keep cost low and predictable"},
+        {"id": "d", "text": "Booking a confirmed slot: the steps repeat, so a fixed order keeps cost low and predictable"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your fixed pipeline (check calendar, book, confirm) breaks on \"Which of the machines I'm trained on is free tomorrow?\", because that question needs steps nobody planned. What change fits best at the design review?",
+      "options": [
+        {"id": "a", "text": "Make the whole assistant an agent, since one failure shows fixed steps cannot work"},
+        {"id": "b", "text": "Let the model pick the tools for the lookup, and keep the booking steps fixed in code"},
+        {"id": "c", "text": "Let the model pick the tools for the lookup, and leave the booking steps to the model"},
+        {"id": "d", "text": "Add more fixed branches until every possible question is listed ahead in the code"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For a task whose steps are the same every time and are all needed, you compare a fixed workflow (3 model calls per request) with an agent. Which statement about cost is right?",
+      "options": [
+        {"id": "a", "text": "Predictable for the agent, because the code fixes the number of calls"},
+        {"id": "b", "text": "Equal for both, because each tool use costs one model call either way"},
+        {"id": "c", "text": "Predictable for the workflow, because the code fixes the number of calls"},
+        {"id": "d", "text": "Lower for the agent, because it skips steps the model judges to be unneeded"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate asks why booking is a fixed workflow when an agent could do it. Which reason would you give at the review?",
+      "options": [
+        {"id": "a", "text": "The code owns the order, so a failure points to a known step you can test"},
+        {"id": "b", "text": "The model owns the order, so a failure points to a known step you can test"},
+        {"id": "c", "text": "An agent cannot call the calendar tool reliably, so only code may book"},
+        {"id": "d", "text": "An agent cannot be trusted with any task, so every task needs a fixed workflow"}
+      ]
+    }
+  ]
+}

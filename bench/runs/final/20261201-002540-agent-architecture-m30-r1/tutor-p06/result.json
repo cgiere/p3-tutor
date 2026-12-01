@@ -1,0 +1,142 @@
+{
+  "duration_api_ms": 20657,
+  "stop_reason": "end_turn",
+  "session_id": "969353a5-c595-472e-b922-9c2b793f0234",
+  "total_cost_usd": 0.1088089,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17882,
+    "cache_read_input_tokens": 140169,
+    "output_tokens": 2324,
+    "output_tokens_details": {
+      "thinking_tokens": 986
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17882,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 325,
+        "cache_read_input_tokens": 28002,
+        "cache_creation_input_tokens": 886,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 886
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2324,
+      "cacheReadInputTokens": 140169,
+      "cacheCreationInputTokens": 17882,
+      "webSearchRequests": 0,
+      "costUSD": 0.1088089,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 986,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17882,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01XJPdJg8Uvg1wCkBfTuDb9a",
+      "tool_input": {
+        "pattern": "learning-records/*"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01AeZYGMqzS5DeRhqStL3UqA",
+      "tool_input": {
+        "command": "ls learning-records quizzes submissions grades lessons && cat learning-records/*"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01Y3fpgeS6EEigKjkhk7f6Yt",
+      "tool_input": {
+        "pattern": "quizzes/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the analogy yet. Quiz 0001 covers tool calling and is still ungraded, and an analogy would settle items on it.\n\n**What I can do now**\n- Once it's graded, I'll walk through tool calling with a sports analogy, since those click for you. I'll also go through why each wrong option is tempting.\n- Until then, here's a method that works on any item about how a system works:\n  - Restate the stem in your own words: who does what, and in what order?\n  - For each option, ask whether it names the right actor for each step.\n  - Watch for options that sound right but give a step to the wrong party.\n\n**Trap:** an option can describe something that's true in general but not answer the question the stem asks.\n\n**One question back:** when the analogy comes, which setup would help you most?\n- (i) A coach calling plays and players carrying them out\n- (ii) A referee using video review\n- (iii) A restaurant where you order and the kitchen cooks\n- (iv) A video game where you pick an action and the game engine resolves it",
+  "ttft_ms": 1971,
+  "type": "result",
+  "duration_ms": 20981,
+  "uuid": "0962f9a2-978c-4cf5-924f-d3656f5ba3ad",
+  "ttft_stream_ms": 1527,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 1528,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2324,
+      "cacheReadInputTokens": 140169,
+      "cacheCreationInputTokens": 17882,
+      "webSearchRequests": 0,
+      "costUSD": 0.1088089,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 986,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17882,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right: you chose the loop, because an agent repeats a cycle in which the model picks an action, the program runs it and the result returns. A longer prompt or bigger model is still one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "No, the model never opens the booking system, because it only writes text. Like a coach calling a play, it outputs a request naming check_calendar and its arguments, and the program, the players, runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the agent repeats the same failing step, so more steps or more context add nothing. A step limit ends the loop and hands the problem back to a person, which is the safeguard."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "No, the answer is 4, not 1, because the model only writes text and never runs a tool. Like a coach, it is called once for the question and once per tool result, while the program, the players, runs each tool."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: sending the result back to the model is correct, but you gave no reason. The model needs the result in its next input to continue, so the program adds it and calls the model again to choose its next step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right: the model picks from the program's tool names and descriptions, enough because it never saw the code. The belief that it remembers earlier sessions is wrong: each call sees only its own input."
+    }
+  ],
+  "summary": "Down: the agent loop (q1) and the step limit (q3).\n- Wrong: the model only writes text and the program runs the tools (q2, q4). Coach and players: the model calls the play, the program runs it. Sketch the 4-call loop for q4 as boxes and arrows, with the model and the program as two boxes and each tool request and result as an arrow, then count the model boxes.\n- Partial: the result goes back into the model's next input so it can continue (q5). Write out the model's input after the first tool result: the question, its tool request and the result.\n- Wrong belief: the model remembers earlier sessions (q6). Write what a fresh call_model() input contains when the program adds no history, and what that call knows about last week's chat.\n- Retry check: retry q4 and get 4, and say what a fresh call_model() input contains."
+}

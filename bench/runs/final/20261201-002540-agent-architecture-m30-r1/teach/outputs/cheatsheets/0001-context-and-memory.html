@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: where information lives in the assistant</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.55; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-family: system-ui, sans-serif; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+  <h1>Where information lives in the assistant</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. Place a fact by how fast it changes and how big it is.</p>
+  <table>
+    <tr><th>Store</th><th>Lasts</th><th>Cost</th><th>Put here</th></tr>
+    <tr><td>Context window</td><td>One session</td><td>Re-sent every call</td><td>Current request, tool results in use</td></tr>
+    <tr><td>Notes file</td><td>Across sessions</td><td>Only when read</td><td>Small stable facts: certification, preferences, bookings</td></tr>
+    <tr><td>Searchable manuals</td><td>Permanent</td><td>Only retrieved chunks</td><td>Large reference text</td></tr>
+    <tr><td>Live tool call</td><td>One call</td><td>Result size</td><td>Fast-changing facts: calendar</td></tr>
+  </table>
+  <h2>Keep the context small</h2>
+  <ul>
+    <li>Shape tool output first (return only what is needed).</li>
+    <li>Tool-result clearing: drop spent results (a light form of compaction).</li>
+    <li>Compaction: summarize a long chat, restart with the summary.</li>
+  </ul>
+  <h2>Retrieval checklist</h2>
+  <ul>
+    <li>Under about 500 pages (200,000 tokens): put it all in the prompt, with caching.</li>
+    <li>Over that: chunk, search with keywords (BM25) plus embeddings, load only the hits.</li>
+    <li>Chunks must say where they came from (machine, section).</li>
+  </ul>
+  <p>Sources: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">contextual retrieval</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>.</p>
+</body>
+</html>

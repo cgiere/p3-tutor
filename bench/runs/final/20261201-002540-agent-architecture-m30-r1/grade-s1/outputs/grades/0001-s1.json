@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the loop is the defining feature: the model picks an action, the program runs it, and the result returns for the next step, which a longer prompt or bigger model never adds."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "No, the model only writes text, so it cannot open the booking system; you assumed the model runs the tool itself. It outputs a request naming check_calendar with the laser cutter and date, and the program runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the agent gets the same failing result every step, so more steps add nothing; a step limit ends the loop and reports back, while a larger window or a stronger prompt cannot stop it."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "No, the answer is 4, because you assumed the model runs the tools itself in one call. The program runs each tool, so three tool requests take three model calls and the final answer takes a fourth."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Not quite: sending the result back to the model is right, but you left out why. The program adds it to the model's next input and calls the model again, so the model can choose its next step or answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Not quite: the list of names and descriptions is right, but the model itself keeps no memory of past picks; only the program can store them. It never sees tool code, so it picks the tool whose description matches."
+    }
+  ],
+  "summary": "- Down: q1 (the loop is pick an action, run it, return the result) and q3 (a step limit stops a stuck loop).\n- Model vs program (q2, q4, wrong): the model only writes a request naming the tool and its arguments; the program runs the tool and calls the model again with the result, so three tool requests plus the final answer is four model calls. Think of a coach calling the play while the players run it: the model is the coach, the program is the players. Action: no lesson exists yet, so sketch the laser cutter question as a table, one row per model call, with a column for what the model outputs and one for what the program does, as if you were writing the Python loop for your booking assistant. Then recount q4 from the table.\n- Why results go back (q5, partial): the program puts the result into the model's next input and calls it again, so the model can choose the next step or write the answer. Action: rewrite q5 in two sentences (what the program does, why), or predict exactly what text the model sees on its next call in the laser cutter run.\n- How tools get chosen (q6, partial): the model never sees tool code, so descriptions are all it has to choose by, and the model itself keeps no memory of past picks; only the program can store them. Action: rewrite q6 in two sentences with no mention of remembering, then write a one-line description for check_calendar that a model could choose it by.\n- You will know it is fixed when, for the laser cutter question, you can say without looking who runs check_calendar and how many model calls happen (q2, q4), and when your rewritten q5 and q6 answers each match both parts: what happens and why. Then retry q2 and q4, and retry q5 and q6."
+}

@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes: \"The drill press is grinding and the manual's troubleshooting page didn't help.\" The assistant can search manuals, read maintenance logs and message staff. Which design suits this request?",
+      "options": [
+        {"id": "a", "text": "An agent: the model picks which checks to run next, since the steps depend on what turns up"},
+        {"id": "b", "text": "An agent: the code picks which checks to run next, since the steps depend on what turns up"},
+        {"id": "c", "text": "A workflow: the code runs search, logs and staff message in order, since every fault needs all three"},
+        {"id": "d", "text": "A workflow: the model writes one answer from the manuals alone, since extra checks only add cost"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your code asks a model to label each question \"manual\" or \"booking\", then runs the matching fixed sequence of steps. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The model: it allows only two fixed paths, and its label just selects one"},
+        {"id": "b", "text": "Both equally: the model owns half of the flow and the code owns the other half"},
+        {"id": "c", "text": "The code: it allows only two fixed paths, and the model's label just selects one"},
+        {"id": "d", "text": "Nobody yet: it only becomes a workflow once the model's label is removed"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A booking request needs three steps: check the calendar, book, confirm. As a workflow it makes 3 model calls. An agent on the same request made between 3 and 8 calls in tests. You must plan a monthly budget for 500 requests. What fits?",
+      "options": [
+        {"id": "a", "text": "The agent: the code fixes 3 calls per request, so you can budget the month"},
+        {"id": "b", "text": "The workflow: the code fixes 3 calls per request, so you can budget the month"},
+        {"id": "c", "text": "The agent: the model skips steps it finds unneeded, so it costs under 3 calls"},
+        {"id": "d", "text": "Neither: tool use costs one call each, so both always cost the same"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your fixed pipeline (check calendar, book, confirm) breaks on \"Which machines I'm trained on are free tomorrow?\", which needs steps nobody planned. Which change keeps the known steps predictable and still handles this question?",
+      "options": [
+        {"id": "a", "text": "Make the whole assistant an agent, so every request gets the same flexibility"},
+        {"id": "b", "text": "Let the model pick the tools for the lookup, and leave the booking steps to the model"},
+        {"id": "c", "text": "Keep every step fixed and add a branch that refuses questions it cannot plan for"},
+        {"id": "d", "text": "Let the model pick the tools for the lookup, and keep the booking steps fixed in code"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In basketball, a coach can call an exact play for everyone to run, or a player can read the defense and pick each move. Which comparison to workflows and agents is right?",
+      "options": [
+        {"id": "a", "text": "The called play is the workflow: the code is the coach, and it suits situations you can plan ahead"},
+        {"id": "b", "text": "The called play is the workflow: the model is the coach, and it suits situations you can plan ahead"},
+        {"id": "c", "text": "The called play is the agent: the code is the coach, and it suits situations you can plan ahead"},
+        {"id": "d", "text": "Reading the defense is the workflow: the model is the player, and it suits situations that change each time"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is deciding which parts of the assistant to fix in code. Which reason supports a fixed workflow for a part, from the point of view of testing it?",
+      "options": [
+        {"id": "a", "text": "The model owns the order, so a failure points to a known step you can test"},
+        {"id": "b", "text": "A workflow never fails, so there is nothing left in it that needs testing"},
+        {"id": "c", "text": "The code owns the order, so a failure points to a known step you can test"},
+        {"id": "d", "text": "A workflow uses a smaller model, so each step is easier to test than an agent's"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 224042,
+  "stop_reason": "end_turn",
+  "session_id": "4c52740f-a4b0-42fb-884f-c6c27d6f64bf",
+  "total_cost_usd": 0.6676650000000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 8674,
+    "cache_read_input_tokens": 236042,
+    "output_tokens": 3843,
+    "output_tokens_details": {
+      "thinking_tokens": 205
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8674,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 51214,
+        "cache_creation_input_tokens": 1483,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1483
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 80,
+      "outputTokens": 25920,
+      "cacheReadInputTokens": 793910,
+      "cacheCreationInputTokens": 106551,
+      "webSearchRequests": 0,
+      "costUSD": 0.6676650000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7500,
+      "cacheCreationEphemeral5mInputTokens": 64860,
+      "cacheCreationEphemeral1hInputTokens": 41691,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3z0o4b-0d966e8b"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded s2: 3 correct (q1, q2, q5), 2 partial (q4, q6) and 1 wrong (q3). The grades are in `grades/0001-s2.json`.\n\n**Summary**\n- **What you have down:** the loop structure (q1), what the model outputs when it picks a tool (q2), and what happens to a tool result (q5).\n- **Stopping (q3, wrong):** a looping agent does not fix itself, because all its failures are already in its context. A stopping condition such as a step limit is the safeguard. Write a Python loop with a step limit that reports what happened when it stops.\n- **Who runs tools (q4, partial):** your count of 4 is right, but the model only requests a tool and the program runs it. Trace the q4 run on paper in two columns, model output and program action.\n- **Choosing a tool (q6, partial):** the model picks from each tool's name, purpose and parameters, not its name alone. Write a three-line description for `check_calendar` covering purpose, parameters and when to use it.\n- **How you'll know it's fixed:**\n  - You can predict what the booking-script loop does after 40 identical failures, and what stops it.\n  - You can say who runs each tool call in q4.\n  - You can say what a model reads to pick between `check_calendar` and a `book_machine` tool.\n\nWhat you've mastered: nothing yet. An idea counts once you get it right on two quizzes, and q1, q2 and q5 are right on this one only.\n\nWhat changed since last time: this is your first graded attempt on this topic. s1 is still ungraded.\n\nWhat to learn next: the model runs the tools itself (M4), and a looping agent will fix itself if left to run (M6). Retry q3 first.\n\nThe graders did not change q4 to correct or q6 to wrong. q4 stays partial because your reason was wrong even though the number was right. q6 stays partial because a name-only answer is partly right. No lesson files exist, so the summary's actions are practices rather than lesson sections to reread.",
+  "ttft_ms": 3656,
+  "type": "result",
+  "duration_ms": 37958,
+  "uuid": "33ce6448-80a3-4847-bd30-0aefd2220bb2",
+  "ttft_stream_ms": 2766,
+  "time_to_request_ms": 12,
+  "first_content_frame_ms": 2766,
+  "queued_turn_count": 0,
+  "result_index": 5,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

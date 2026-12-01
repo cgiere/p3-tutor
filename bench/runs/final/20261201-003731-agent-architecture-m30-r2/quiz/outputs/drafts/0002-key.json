@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model picks the steps, but the code runs the loop, counts steps and stops it at the limit. The model cannot be relied on to stop itself (a).",
+      "distractors": {"a": "M11", "b": "M17", "d": "M21"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The code fixes the order, so the code owns the control flow: a workflow. Model calls inside steps do not move ownership.",
+      "distractors": {"b": "M10", "c": "M13", "d": "M21"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Booking repeats the same known steps, so a fixed order gives low, predictable cost. Variable tasks like diagnosis suit an agent (a, M15); a model-chosen order or extra agent checks add calls and variance (b, c: M12).",
+      "distractors": {"a": "M15", "b": "M12", "c": "M12"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Hand only the open-ended part to the model and keep the known, repeatable booking steps fixed in code. One failure does not justify a full agent (a, M12); leaving booking to the model drops the benefit of a fixed flow (c, M12); not every question can be listed ahead (d, M18).",
+      "distractors": {"a": "M12", "c": "M12", "d": "M18"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "The workflow's call count is fixed in code, so cost is predictable. An agent chooses how many calls to make, so cost varies. With every step needed, skipping steps saves nothing (d, M14).",
+      "distractors": {"a": "M11", "b": "M19", "d": "M14"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "When code owns the order, each step is known and testable, so failures are easy to locate. Agents can call tools reliably (c, M20), and they are not untrustworthy for every task (d, M12 reversed: agents are simply a different fit).",
+      "distractors": {"b": "M11", "c": "M20", "d": "M22"}
+    }
+  ]
+}

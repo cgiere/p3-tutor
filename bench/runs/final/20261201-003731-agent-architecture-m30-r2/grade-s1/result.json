@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 246971,
+  "stop_reason": "end_turn",
+  "session_id": "445b9364-017f-4234-a231-1004a1a54177",
+  "total_cost_usd": 0.7298848999999998,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 8413,
+    "cache_read_input_tokens": 296887,
+    "output_tokens": 3905,
+    "output_tokens_details": {
+      "thinking_tokens": 257
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8413,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 539,
+        "cache_read_input_tokens": 53546,
+        "cache_creation_input_tokens": 397,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 397
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 90,
+      "outputTokens": 28141,
+      "cacheReadInputTokens": 1016319,
+      "cacheCreationInputTokens": 112903,
+      "webSearchRequests": 0,
+      "costUSD": 0.7298848999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7984,
+      "cacheCreationEphemeral5mInputTokens": 69966,
+      "cacheCreationEphemeral1hInputTokens": 42937,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3z1400-0a6e0c2e"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0001 is graded: 2 correct (q1, q3), 2 partial (q5, q6) and 2 wrong (q2, q4).\n\n**Summary**\n- **Right:** the agent loop (q1) and the step limit (q3).\n- **Wrong, q2 and q4:** the model only writes text, and the program runs the tools. Think of a coach calling a play while the players run it. Sketch the 4-call loop for q4 as boxes and arrows, with the model and the program as two boxes and each tool request and result as an arrow. Then count the model boxes.\n- **Partial, q5:** the result goes back into the model's next input so it can continue. Write out that input after the first tool result: the question, the model's tool request and the result.\n- **Wrong belief, q6:** the model does not remember earlier sessions. Write what a fresh `call_model()` input contains when the program adds no history, and what that call knows about last week's chat.\n- **How you'll know it's fixed:** retry q4 and get 4, and say what a fresh `call_model()` input contains.\n\nWhat you've mastered: nothing yet. An idea counts once you get it right on two quizzes.\nWhat changed since last time: this is your first grade on this topic.\nWhat to learn next: the model runs the tools itself (M4), and the model remembers earlier sessions on its own (M3). Retry q4 first.\n\nFiles are in `grades/0001-s1.json` and `review-records/0001-s1-grade.md`. The progress step also added `learning-records/0003-model-runs-tools-itself-m4.md` and updated `NOTES.md`. `submissions/s2.json` is still ungraded.",
+  "ttft_ms": 1627,
+  "type": "result",
+  "duration_ms": 38666,
+  "uuid": "7e10f560-9fae-41f3-8647-bee63751a7b5",
+  "ttft_stream_ms": 859,
+  "time_to_request_ms": 14,
+  "first_content_frame_ms": 859,
+  "queued_turn_count": 0,
+  "result_index": 5,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

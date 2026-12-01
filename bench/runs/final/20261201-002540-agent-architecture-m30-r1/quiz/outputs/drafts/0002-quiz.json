@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A run of your makerspace bot: it searched the manual, then wrote \"the laser cutter is walk-in, so no calendar check is needed\", then answered. No line of your program mentions skipping the calendar. Who decided to skip it, and what does that make the system?",
+      "options": [
+        {"id": "a", "text": "The code decided to skip it, so the system is an agent"},
+        {"id": "b", "text": "The model decided to skip it, so the system is an agent"},
+        {"id": "c", "text": "The framework decided to skip it, so the system is a workflow"},
+        {"id": "d", "text": "The prompt decided to skip it, so the code is irrelevant to the flow"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A script always searches the manual, then checks the calendar, then asks the model to write the reply. A teammate changes it so the model decides whether the calendar check happens at all. What changed?",
+      "options": [
+        {"id": "a", "text": "Nothing: the code still runs the calendar tool, so it is the same workflow"},
+        {"id": "b", "text": "The model now owns the whole flow, so the system is fully an agent"},
+        {"id": "c", "text": "Control of the calendar step moved from the model to the code, so it acts more like an agent"},
+        {"id": "d", "text": "Control of the calendar step moved from the code to the model, so it acts more like an agent"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking always means the same four steps in the same order: read the request, check the calendar, check the training record, confirm. You want low, predictable cost per request. Which design and reason is best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow: the code sets the steps, so the number of model calls is known upfront"},
+        {"id": "b", "text": "A fixed workflow: the model sets the steps, so the number of model calls is known upfront"},
+        {"id": "c", "text": "An agent: the model can recover from a failed check, so it is the better choice here"},
+        {"id": "d", "text": "A fixed workflow: the code sets the steps, so the system needs no model calls at all"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes, \"My print keeps warping.\" What to try next depends on what the previous lookups turn up, and nobody can script it ahead of time. Which design handles this request most reliably?",
+      "options": [
+        {"id": "a", "text": "A workflow: the code has a branch ready for every result a lookup might return"},
+        {"id": "b", "text": "A workflow: the code runs a fixed lookup order, then retries that order once"},
+        {"id": "c", "text": "An agent: the model weighs each result and then picks the next step itself"},
+        {"id": "d", "text": "An agent: the code weighs each result and then picks the next step itself"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is small, and every agent run is capped at 10 steps. For the booking steps, what is the strongest budget argument for a fixed workflow over an agent?",
+      "options": [
+        {"id": "a", "text": "Agents cost more only per token, so the number of calls is the same either way"},
+        {"id": "b", "text": "Workflows use shorter tool descriptions, so each of their calls costs much less"},
+        {"id": "c", "text": "The code sets the number of model calls, so cost per request is known, not just capped"},
+        {"id": "d", "text": "The model sets the number of model calls, so cost per request is known, not just capped"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking step is fixed except one: when a slot is taken, the bot hunts for alternatives, and the reasons a slot is taken are open-ended and unknown. To keep cost predictable while handling that hunt, how should you build it?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow overall, with an agent inside only the alternatives step"},
+        {"id": "b", "text": "An agent overall, with a fixed workflow inside only the alternatives step"},
+        {"id": "c", "text": "A fixed workflow overall, with a branch for each known reason a slot is taken"},
+        {"id": "d", "text": "An agent overall, with a fallback to a fixed workflow if the budget runs out"}
+      ]
+    }
+  ]
+}

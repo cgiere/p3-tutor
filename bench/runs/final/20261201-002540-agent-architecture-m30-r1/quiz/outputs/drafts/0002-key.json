@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "No code scripts the skip, so the model chose it. When the model picks the next step, the model owns the control flow, which makes the system an agent.",
+      "distractors": {"a": "M20", "c": "M32", "d": "M33"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "The calendar step used to be fixed by the code; now the model chooses whether it runs, so control of that step moved from the code to the model. The code still running the tool does not mean it owns the flow, and the other steps are still fixed.",
+      "distractors": {"a": "M34", "b": "M35", "c": "M20"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The steps are the same every time, so code can fix them, and the number of model calls and the cost per request are known upfront. An agent's recovery is not needed for fixed steps, and a workflow still uses the model for its language steps.",
+      "distractors": {"b": "M20", "c": "M36", "d": "M23"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "When the next step depends on earlier results and cannot be scripted, an agent fits: the model weighs each result and picks the next step. A fixed order or a branch for every result cannot cover open-ended cases.",
+      "distractors": {"a": "M27", "b": "M37", "d": "M20"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "In a workflow the code sets the number of model calls, so cost per request is known; an agent's number of calls depends on the model's choices and is only capped by the limit.",
+      "distractors": {"a": "M29", "b": "M39", "d": "M20"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Keep the known steps as a fixed workflow (cheap, predictable) and give an agent only the one step whose searches are open-ended. Branches for known reasons cannot cover unknown ones.",
+      "distractors": {"b": "M31", "c": "M27", "d": "M40"}
+    }
+  ]
+}

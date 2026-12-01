@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, an agent is the loop where the model picks an action, the program runs it and the result returns; a longer prompt or bigger window still gives one call that ends after a single answer."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, the model outputs only a structured request naming check_calendar with the laser cutter and the date; the program runs the tool, so the model never touches the booking system or the tool's code."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "No, it will not eventually fix the bug: the model already sees all 40 failures, so a bigger window or a harder push changes nothing. A step limit halts the program after N steps and reports the failures to you."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right, but your reason is not: the model runs no tool, it only requests one and the program runs it. Calls one to three each end with a tool request, and call four writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, the program appends the result to the model's next input and calls it again, so the model can pick its next step; the makerspace assistant reads the check_calendar result before it answers."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly: the model reads the description the program sends, with each tool's name, purpose and parameters. A bare name fails: check_calendar beside a book_machine tool with no description leaves it guessing."
+    }
+  ],
+  "summary": "You have the loop structure (q1), what the model outputs when it picks a tool (q2) and what happens to a tool result (q5). Three groups need fixing. Stopping (q3): a looping agent does not fix itself, since all its failures are already in its context, so a stopping condition such as a step limit is the safeguard; action: write a Python loop with a step limit that reports what happened when it stops. Who runs tools (q4): your count of 4 is right, but the model only requests a tool and the program runs it, like a coach calling plays that players run; action: trace the q4 run on paper in two columns, model output and program action. Choosing a tool (q6): the model picks from each tool's name, purpose and parameters, not its name alone; action: write a three-line description for check_calendar (purpose, parameters, when to use it). You will know it is fixed when you can predict what the booking-script loop does after 40 identical failures and what stops it, say for each tool call in q4 who runs it, and say what a model reads to pick between check_calendar and a book_machine tool."
+}

@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 176087,
+  "stop_reason": "end_turn",
+  "session_id": "75d3cf83-6810-4863-9d9a-2f5fecc29680",
+  "total_cost_usd": 0.6674519000000002,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 9260,
+    "cache_read_input_tokens": 238950,
+    "output_tokens": 4356,
+    "output_tokens_details": {
+      "thinking_tokens": 163
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9260,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 681,
+        "cache_read_input_tokens": 52118,
+        "cache_creation_input_tokens": 1572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1572
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 76,
+      "outputTokens": 25367,
+      "cacheReadInputTokens": 773539,
+      "cacheCreationInputTokens": 108900,
+      "webSearchRequests": 0,
+      "costUSD": 0.6674519000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7689,
+      "cacheCreationEphemeral5mInputTokens": 66216,
+      "cacheCreationEphemeral1hInputTokens": 42684,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3yk25e-be0bee52"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0001, submission s1: 2 correct, 2 partial, 2 wrong.\n\n- **Down:** q1 (the loop is pick an action, run it, return the result) and q3 (a step limit stops a stuck loop).\n- **Model vs program (q2, q4, wrong):**\n  - The model only writes a request naming the tool and its arguments. The program runs the tool and calls the model again with the result. Three tool requests plus the final answer make 4 model calls, not 1.\n  - Think of the model as a coach calling the play and the program as the players running it.\n  - Action: sketch the laser cutter question as a table, one row per model call. Add a column for what the model outputs and one for what the program does. Then recount q4.\n- **Why results go back (q5, partial):** the program puts the result into the model's next input and calls it again, so the model can pick the next step or write the answer. Action: rewrite q5 in two sentences, covering what the program does and why.\n- **How tools get chosen (q6, partial):** the model never sees tool code, so descriptions are all it has to choose by. It keeps no memory of past picks, and only the program can store them. Action: rewrite q6 without mentioning remembering. Then write a one-line description for `check_calendar`.\n- **Fixed when:** you can say who runs `check_calendar` and how many model calls happen, without looking. Your q5 and q6 rewrites should each cover what happens and why. Then retry q2, q4, q5 and q6.\n\nWhat you've mastered: nothing yet, since an idea counts once you get it right on two quizzes. You have q1 (what makes a system an agent) and q3 (a step limit stops a stuck loop) right once.\n\nWhat changed since last time: this is your first grade on this topic. `s2` is still ungraded.\n\nWhat to learn next:\n- Believing the model runs the tools itself (M4). Retry q4 first.\n- Believing the model remembers past tool picks on its own (M3). Retry q6.\n\nI saved the two misconceptions as learning records 0003 and 0004 and added them to `NOTES.md`.",
+  "ttft_ms": 1829,
+  "type": "result",
+  "duration_ms": 30795,
+  "uuid": "661917e5-b475-4293-b88c-54ec492b4b96",
+  "ttft_stream_ms": 970,
+  "time_to_request_ms": 13,
+  "first_content_frame_ms": 971,
+  "queued_turn_count": 0,
+  "result_index": 5,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

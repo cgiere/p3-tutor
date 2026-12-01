@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model's weights do not change when called and a closed session's window is gone, so apparent memory is a note the program saved and loaded back into the new context."
+    },
+    {
+      "id": "q2",
+      "answer": 15000,
+      "tolerance": 0,
+      "rationale": "The calls carry 3,000, 5,000 and 7,000 tokens, which sum to 15,000, because each call re-sends everything before it."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "120 pages is far under the roughly 500-page (200,000-token) line below which the whole knowledge base can simply go in the prompt, with caching making it cheaper. Building retrieval first is unneeded work, notes are for small stable facts, and answering without the manual risks outdated or invented answers."
+    },
+    {
+      "id": "q4",
+      "answer": "Live data that changes quickly, such as calendar availability, because a saved copy goes stale",
+      "accepted": ["calendar availability, it goes stale", "bulky text like manual pages, it refills the context", "manual pages, too big and clutters the context", "transcripts, too bulky", "live data, because it goes stale", "anything that can be looked up live, since a saved copy goes stale", "whole conversation transcripts, too bulky"],
+      "rationale": "Either answer is correct: facts that change fast (availability) go stale in a note and should come from a live tool call, and bulky text (manual pages, transcripts) belongs in searchable manuals or nowhere, not in a small per-student file."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Summarizing a conversation nearing the limit and restarting with the summary is compaction. Chunking, embedding search and contextual retrieval are about finding text in a large corpus."
+    }
+  ]
+}

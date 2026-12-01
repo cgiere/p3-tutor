@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The fault is open-ended: which check comes next depends on what the last one found, so the steps cannot be listed ahead and the model should choose them. A fixed order (c) wastes calls on faults that do not need all three; a single manual answer (d) cannot handle a case the manual does not cover; code cannot pick steps nobody can list (b).",
+      "distractors": {"b": "M11", "c": "M15", "d": "M22"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Code allows only two fixed paths; the model's label only selects one, so the code owns the control flow (a routing workflow). A model output inside the flow does not move ownership.",
+      "distractors": {"a": "M11", "b": "M21", "d": "M13"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A workflow's call count is fixed in code (3), so 500 requests cost a known amount. An agent chooses how many calls to make (3 to 8 here), so the monthly cost varies. All three steps are needed, so an agent saves nothing by skipping (c).",
+      "distractors": {"a": "M11", "c": "M14", "d": "M19"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Hand only the open-ended lookup to the model and keep the known booking steps fixed in code: predictable where steps are known, flexible where they are not. A full agent (a) and a model-run booking (b) give up predictability for no gain; refusing (c) does not handle the question.",
+      "distractors": {"a": "M12", "b": "M12", "c": "M18"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A called play is a workflow: the plan is fixed ahead by whoever owns the flow (the code) and suits plannable situations. Reading the defense is the agent: the player (model) chooses each move, which suits situations that change each time.",
+      "distractors": {"b": "M11", "c": "M24", "d": "M24"}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "When the code owns the order, every step is known, so a failure points to one step you can test. Workflows still fail (b), the model's size is a separate matter (d), and if the model owned the order the failing step would not be known ahead (a).",
+      "distractors": {"a": "M11", "b": "M22", "d": "M23"}
+    }
+  ]
+}

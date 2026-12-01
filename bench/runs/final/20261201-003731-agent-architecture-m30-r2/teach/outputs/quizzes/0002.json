@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request makes 6 model calls. A 5,000-token tool result is added to the history right after call 2, and nothing is ever cleared. Ignoring caching, how many input tokens does that one result add to the request's total input across all 6 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tells your assistant on Monday that they use a wheelchair, so they need the accessible workbench. On Wednesday they start a new conversation. Which design lets the assistant know this on Wednesday?",
+      "options": [
+        {"id": "a", "text": "Use a model with a larger window so Monday's chat still fits"},
+        {"id": "b", "text": "Tell the model in the prompt to remember every student"},
+        {"id": "c", "text": "Save a note on Monday and load it into Wednesday's context"},
+        {"id": "d", "text": "Let the model update its own training from each chat"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, why does a retrieval setup put only a few chunks of a manual into the prompt instead of the whole manual?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate says a model with a ten times larger window means the amount of text you put in no longer affects answer quality or cost. What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Accuracy stays constant because the model reads every token equally"},
+        {"id": "b", "text": "Recall still degrades as tokens grow, and every token is still billed"},
+        {"id": "c", "text": "Larger windows make the model forget its training data over time"},
+        {"id": "d", "text": "Accuracy improves automatically because more context adds more clues"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant read a 60-line calendar listing, extracted the free slot, and has 20 more steps to run. The listing is still in the context. What is the best handling?",
+      "options": [
+        {"id": "a", "text": "Clear the listing, since the tool can fetch it again if needed"},
+        {"id": "b", "text": "Move the listing into the notes store for the next session"},
+        {"id": "c", "text": "Keep it, because deleting any tool result loses information"},
+        {"id": "d", "text": "Replace the whole history with a summary after every step"}
+      ]
+    }
+  ]
+}

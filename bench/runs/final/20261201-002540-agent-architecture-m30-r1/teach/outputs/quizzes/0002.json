@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with the assistant, closes the tab, and returns next week. The assistant greets them knowing their training status. Which explanation is correct?",
+      "options": [
+        {"id": "a", "text": "The model's weights were updated during the first chat"},
+        {"id": "b", "text": "The context window stayed open between the two visits"},
+        {"id": "c", "text": "The program saved a note and loaded it into the new context"},
+        {"id": "d", "text": "The model recalled it from its general training data"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run starts with a 3,000-token context. Two tool results of 2,000 tokens each are added one after the other, and the model is called after each one (three calls in all). Ignoring caching, how many input tokens are billed across the run?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace manuals total about 120 pages. Which design is the best starting point for answering questions from them?",
+      "options": [
+        {"id": "a", "text": "Include all the manuals in the prompt, using prompt caching"},
+        {"id": "b", "text": "Build chunking, embeddings and keyword search before testing anything"},
+        {"id": "c", "text": "Save every manual page to each student's notes file"},
+        {"id": "d", "text": "Have the model answer from memory without any manual text"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one kind of fact the assistant should not save in a student's notes file, and give the reason in a few words."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long conversation is nearing the context limit. The assistant replaces the older messages with a short summary and continues in a fresh window. What is this technique called?",
+      "options": [
+        {"id": "a", "text": "Compaction"},
+        {"id": "b", "text": "Chunking"},
+        {"id": "c", "text": "Embedding search"},
+        {"id": "d", "text": "Contextual retrieval"}
+      ]
+    }
+  ]
+}

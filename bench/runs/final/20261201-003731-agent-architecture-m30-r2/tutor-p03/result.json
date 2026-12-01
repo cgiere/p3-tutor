@@ -1,0 +1,135 @@
+{
+  "duration_api_ms": 23860,
+  "stop_reason": "end_turn",
+  "session_id": "74165f08-4a08-4b62-96bb-b8e2b9ca6496",
+  "total_cost_usd": 0.0854332,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15651,
+    "cache_read_input_tokens": 84832,
+    "output_tokens": 1433,
+    "output_tokens_details": {
+      "thinking_tokens": 160
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15651,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 625,
+        "cache_read_input_tokens": 26222,
+        "cache_creation_input_tokens": 435,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 435
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1433,
+      "cacheReadInputTokens": 84832,
+      "cacheCreationInputTokens": 15651,
+      "webSearchRequests": 0,
+      "costUSD": 0.0854332,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 160,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15651,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01JbjCexib9yPTQh2gnyXs91",
+      "tool_input": {
+        "pattern": "learning-records/*"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Xp25W5xHcY6gExPoX3AxCT",
+      "tool_input": {
+        "command": "cat learning-records/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**No, that's wrong.** A language model doesn't remember earlier conversations on its own. Your assistant won't recall what a student said last week unless you build that in.\n\n**Why it feels true**\n- In one chat, the model seems to remember because the app resends the whole conversation with every message.\n- The model only \"sees\" what's in its prompt (the text sent in that call). Nothing carries over after the call ends.\n\n**Sports analogy**\n- The model is a player with no memory between games.\n- Each game, the coach (your code) hands over a playbook and a scouting sheet.\n- If the coach doesn't hand over last week's notes, the player starts blank.\n\n**What this means for your assistant**\n\n```\nWeek 1 chat ──► your code saves a note ──► database/file\n                                              │\nWeek 2 chat starts ──► your code loads note ──┘\n                         │\n                         ▼\n              prompt = instructions + note + new question ──► model\n```\n\n- **Saving:** your code writes down what matters (e.g. \"completed laser cutter training\").\n- **Loading:** at the start of the next session, your code puts that note back into the prompt.\n- **Cost:** everything you load takes up prompt space (the context window, the limit on how much text fits in one call) and costs money. Save short facts, not full transcripts.\n\nThis is the \"what to save between sessions\" decision in your mission, and it's the next topic in your plan. I can write a short lesson on it.\n\n**One question back:** Which is the best way to have the assistant know a student's training status next week?\n- (i) Nothing special; the model will retain it.\n- (ii) Save a short status note per student and add it to the prompt at the start of each session.\n- (iii) Save every full past conversation and paste them all into each new prompt.\n- (iv) Tell the model in its instructions to \"remember everything.\"\n\n**Trap:** (iv) sounds like it should work because it's an instruction. An instruction can't create storage the model doesn't have.",
+  "ttft_ms": 3799,
+  "type": "result",
+  "duration_ms": 24449,
+  "uuid": "3b2a57ed-3e9f-48e6-b268-18e97ac068c6",
+  "ttft_stream_ms": 3403,
+  "time_to_request_ms": 512,
+  "first_content_frame_ms": 3404,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1433,
+      "cacheReadInputTokens": 84832,
+      "cacheCreationInputTokens": 15651,
+      "webSearchRequests": 0,
+      "costUSD": 0.0854332,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 160,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15651,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

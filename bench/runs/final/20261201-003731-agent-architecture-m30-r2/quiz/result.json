@@ -1,0 +1,110 @@
+{
+  "duration_api_ms": 210819,
+  "stop_reason": "end_turn",
+  "session_id": "d0c2ce7c-dd13-483d-a24d-5f7cc9dfe799",
+  "total_cost_usd": 0.5730123,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9226,
+    "cache_read_input_tokens": 105879,
+    "output_tokens": 6532,
+    "output_tokens_details": {
+      "thinking_tokens": 2653
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9226,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 261,
+        "cache_read_input_tokens": 54255,
+        "cache_creation_input_tokens": 6595,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6595
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 28731,
+      "cacheReadInputTokens": 484113,
+      "cacheCreationInputTokens": 64978,
+      "webSearchRequests": 0,
+      "costUSD": 0.5730123,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12774,
+      "cacheCreationEphemeral5mInputTokens": 15134,
+      "cacheCreationEphemeral1hInputTokens": 49844,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx3yzxpp-751691c4"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is at `quizzes/0002.json`. It has 6 items, all multiple choice, all on O4.\n\n- **Ahead of the lessons:** there are no lessons yet, so I built it from the objective itself.\n- **Review:** the reviewer ran two passes. The final revision, written after pass 2, was not reviewed again, because only two passes are allowed.\n- **Misconception ids:** I couldn't read the quiz 0001 key, so I numbered the misconception ids M10–M24 myself. Check them for collisions with ids already in the workspace before grading.\n- **Review record:** `review-records/0002-quiz.md` has the pass-by-pass findings and what I changed.\n\nYou can take it here in the chat, or hand in your answers and I'll grade them. Want to take it here now?",
+  "ttft_ms": 24819,
+  "type": "result",
+  "duration_ms": 52091,
+  "uuid": "1585e38f-1e34-45e9-a892-d14cf78da0ab",
+  "ttft_stream_ms": 2765,
+  "time_to_request_ms": 36,
+  "first_content_frame_ms": 2765,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z"
+}

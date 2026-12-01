@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because an agent is a loop: the model picks an action, the program runs it, and the result returns for the next step. A longer prompt or bigger model is still a single model call with no loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the model's output is a structured request naming check_calendar with the laser cutter and the date as arguments. The program runs the tool and sends the result back to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "No, c assumes more time will eventually fix it, but the same edit gives the same failing result every time. Only a step limit ends the loop and reports back to a person, so the agent cannot run forever."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partly right: 4 is correct, but the model does not run tools. Each of the first three calls only requests one tool, the program runs it, and the fourth call, given the third result, writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the program appends the result to the model's next input and calls it again, so the model reads it there and decides its next tool request or final answer. Otherwise it never sees the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: you hold that the model picks a tool by name alone, but it never sees the code, so it needs the full description (name, purpose, parameters). Similar names with different arguments would mislead it."
+    }
+  ],
+  "summary": "- You have the defining loop (q1), the tool request the model outputs (q2) and why results go back to the model (q5).\n- Stopping (q3, wrong): a looping agent needs a stopping condition such as a step limit, because a repeated failure gives the same result, and a bigger context or longer prompt cannot change that. Mark where the makerspace assistant's loop stops and what it reports.\n- Who runs tools (q4, partial): the model only requests one tool per call and the program runs it. Write which party acts at each of the 4 calls.\n- How the model picks a tool (q6, partial): it reads the whole description, not just the name. Write a description for check_calendar with purpose and parameters.\n- You will know it is fixed when you retry q3, q4 and q6 from memory and can answer: what stops the loop, and who runs the tool?"
+}
