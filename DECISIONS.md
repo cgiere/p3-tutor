@@ -66,7 +66,7 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 The subagent summarizer is removed and I think the quality will remain within one standard deviation of being the same and the cost in terms of token usage will decrease by over 100k. 
 
-Results: The tokens actually went up for the ablation as it got 4.48M versus the 3.60M on average for final. The quality metrics for teach are the same on all fronts except for the length ratio, which is 0.51 for the ablation versus 0.54 for final. Therefore, my prediction was for the token cost but I was correct on the quality front. I am unable to claim from one run of removing the subagent if the token cost would always increase. This jump in token cost could have been from noise. However, this run does let me claim that the quality of teach will barely change when the subagent is removed. 
+Results: The tokens actually went up for the ablation as it got 4.48M versus the 3.60M on average for final. The quality metrics for teach are the same on all fronts except for the length ratio, which is 0.51 for the ablation versus 0.54 for final. Therefore, my prediction was wrong for the token cost but I was correct on the quality front. I am unable to claim from one run of removing the subagent if the token cost would always increase. This jump in token cost could have been from noise. However, this run does let me claim that the quality of teach will barely change when the subagent is removed. 
 
 ---
 
