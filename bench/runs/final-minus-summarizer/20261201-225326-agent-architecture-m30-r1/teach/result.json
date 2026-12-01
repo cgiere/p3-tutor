@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 699299,
+  "stop_reason": "end_turn",
+  "session_id": "e71e4961-5bdb-44dc-b165-8ac812515107",
+  "total_cost_usd": 2.309470985000001,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 18960,
+    "cache_read_input_tokens": 877195,
+    "output_tokens": 12565,
+    "output_tokens_details": {
+      "thinking_tokens": 913
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18960,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 842,
+        "cache_read_input_tokens": 152977,
+        "cache_creation_input_tokens": 3104,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3104
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 114,
+      "outputTokens": 96410,
+      "cacheReadInputTokens": 3955097,
+      "cacheCreationInputTokens": 267984,
+      "webSearchRequests": 0,
+      "costUSD": 2.2474087000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20662,
+      "cacheCreationEphemeral5mInputTokens": 122910,
+      "cacheCreationEphemeral1hInputTokens": 145074,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 85758,
+      "outputTokens": 15804,
+      "cacheReadInputTokens": 14711,
+      "cacheCreationInputTokens": 43499,
+      "webSearchRequests": 4,
+      "costUSD": 0.062062285,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8584,
+      "cacheCreationEphemeral5mInputTokens": 43499,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5avbum-ba3d5b4f"
+  },
+  "subagent_stats": {
+    "spawned": 6,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 6
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 6,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "exercise-builder": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 29,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson on O3, a quiz and a cheat sheet are written. I haven't counted the final words. By my estimate it is close to the low edge of the 2,700 to 6,750 range. I added the sorting and cost sections to stay inside it.\n\n**What's in the lesson** (`lessons/0001-context-and-memory.html`, 30 minutes):\n- **Context window:** what the model sees on each call and why the whole context is re-sent and billed every time.\n- **Kept between steps:** context rot, clearing old tool results and compaction.\n- **Kept between sessions:** notes and the memory tool.\n- **Retrieval:** chunking, embedding and searching, plus when to skip it.\n- **Practice:** a sorting exercise that places information in context, notes or a searchable manual. A worked cost example comes next, using made-up token numbers and a small-budget framing. A faded makerspace example follows.\n\nAll practice questions are dropdowns with immediate feedback. I kept it short, bulleted and direct, with no praise, per `PREFERENCES.md`.\n\n**How it was built:**\n- The exercise-builder turned the practice into dropdowns.\n- Two `lesson-reviewer` passes followed (49 findings, then 38). I fixed most of them by cutting repeats and out-of-scope detail, and I corrected several facts. Examples: the 200,000-token figure is now a rule of thumb, and the manual sizes follow one tokens-per-page ratio. Figure 1 now shows two calls instead of three.\n- I did not add a second worked example, and I kept the template's mission box and meta bar. `review-records/0001-lesson.md` has the details.\n- I copied the final lesson with `cp` rather than the Write tool, because the file was already complete in `drafts/`.\n- The cost table counts input tokens only, and says so.\n\n**Other files:**\n- **Quiz:** `quizzes/0002.json` has five items. Its key is in `keys/0002.json`.\n- **Cheat sheet:** `cheatsheets/context-and-memory.html`\n- **Sources:** `RESOURCES.md` lists the four sources I read, plus the Claude Community page. The community link is vendor-hosted, and I noted a gap for a neutral community.\n- **Notes:** `NOTES.md` is updated.\n\n`drafts/` still holds the draft copy of the lesson. Quizzes 0001 and 0002 are ungraded, and you can ask me about anything in the lesson.\n\nDo you want a vendor-neutral community suggested instead of the Claude one?",
+  "ttft_ms": 2500,
+  "type": "result",
+  "duration_ms": 92925,
+  "uuid": "a7a6faf5-c0d1-4c0e-b56a-1b38d5be2e6e",
+  "ttft_stream_ms": 987,
+  "time_to_request_ms": 38,
+  "first_content_frame_ms": 987,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-01T23:03:21.681Z"
+}

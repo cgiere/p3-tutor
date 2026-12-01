@@ -1,0 +1,31 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model has no memory between calls; it sees only the input of that call. If the program omits the step-2 result, the model cannot see it. Option a shows the belief that the model remembers the conversation."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Every call re-sends the whole conversation so far as input, so call 10 pays for roughly 5,000 tokens of input, and total input grows much faster than the number of steps."
+    },
+    {
+      "id": "q3",
+      "answer": "Write the status to a note or store outside the context window, and read it back into the new session's context at the start.",
+      "accepted": ["save it to notes and load it at the start of the next session", "write it to memory and read it back next session", "store it outside the context and load it into the new session", "save it to a file or database and read it at session start"],
+      "rationale": "A new session starts with an empty context, so the fact must be written to storage outside the window and read back in. Answers that only say 'the model remembers' or 'use a bigger window' miss this."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "30,000 tokens is well under the roughly 200,000 tokens Anthropic says can go in the prompt whole, so retrieval machinery is unnecessary; prompt caching lowers the cost. Options a and b add RAG without need; d treats memory as a place to dump documents."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The memory tool is client-side: the model only requests file operations and your application carries them out and owns the storage."
+    }
+  ]
+}

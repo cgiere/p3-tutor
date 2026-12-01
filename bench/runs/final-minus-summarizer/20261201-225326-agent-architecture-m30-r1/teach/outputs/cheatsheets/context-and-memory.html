@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    a { color: #9a4517; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Three homes for information</h2>
+  <table>
+    <thead><tr><th>Home</th><th>Holds</th><th>Lasts</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Context</td><td>Instructions, tool definitions, messages, tool results</td><td>One session</td><td>Re-sent and billed every call</td></tr>
+      <tr><td>Notes</td><td>Short facts to keep, such as training status</td><td>Until deleted; read back at session start</td><td>Only when read in</td></tr>
+      <tr><td>Searchable manual</td><td>Long documents, as chunks</td><td>Until updated</td><td>Only the retrieved chunks enter the context</td></tr>
+    </tbody>
+  </table>
+  <h2>Rules</h2>
+  <ul>
+    <li>The model sees only the context your program builds for that call.</li>
+    <li>Context rot: recall drops as the context grows. Keep the smallest set of useful tokens.</li>
+    <li>Clear tool results you can fetch again. Do not clear what cannot be re-fetched unless it is saved.</li>
+    <li>Compaction: summarize near the limit; details left out are gone.</li>
+    <li>Nothing survives a session unless written to notes and read back.</li>
+    <li>RAG: chunk, embed, search, add the closest chunks. Skip it when the whole document is cheap to send (rule of thumb: under about 200,000 tokens).</li>
+    <li>Total input of a loop is the sum of every call's input, not the final size.</li>
+  </ul>
+  <p>Sources: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">contextual retrieval</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>.</p>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A developer's agent loop sends the model only the system prompt and the newest message on each call. At step 3 the model is asked to use a calendar result that was returned at step 2. What happens?",
+      "options": [
+        {"id": "a", "text": "It uses the result it stored internally at step 2"},
+        {"id": "b", "text": "It cannot see the result, since the call omitted it"},
+        {"id": "c", "text": "It re-runs the calendar tool by itself to get it"},
+        {"id": "d", "text": "It recalls the result from its training on calendars"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent makes 10 model calls in one loop. Each call adds about 500 new tokens to the conversation. Why does the whole loop cost more than 10 separate calls of 500 tokens each?",
+      "options": [
+        {"id": "a", "text": "Later calls use a pricier model that handles long text"},
+        {"id": "b", "text": "Tool calls are billed at a higher rate than messages"},
+        {"id": "c", "text": "The model charges extra for remembering earlier steps"},
+        {"id": "d", "text": "Each call re-sends all the earlier tokens as input"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student passes safety training today. In one sentence, what must the assistant's program do so that a brand-new session next month knows this?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "One machine's manual is about 30,000 tokens, and the model's context window is far larger. Which is the simplest design that works for answering questions about it?",
+      "options": [
+        {"id": "a", "text": "Chunk it and build a vector database to search"},
+        {"id": "b", "text": "Chunk it, embed it, then rerank the top results"},
+        {"id": "c", "text": "Put the whole manual in the prompt on each call"},
+        {"id": "d", "text": "Save it in the memory tool and hope Claude reads it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant uses a file-based memory tool. When the model decides to save a note, what actually writes the file to storage?",
+      "options": [
+        {"id": "a", "text": "Your application code, acting on the model's request"},
+        {"id": "b", "text": "The model itself, writing directly to your disk"},
+        {"id": "c", "text": "The context window, which saves itself on exit"},
+        {"id": "d", "text": "The embedding model, as it indexes the new text"}
+      ]
+    }
+  ]
+}

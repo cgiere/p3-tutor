@@ -1,0 +1,31 @@
+{
+  "name": "final-minus-summarizer",
+  "hash": "sha256:0ca1594585ecb7ed2e17969928203b8099182e6ddc86b24ebf74d1b772f8a4b3",
+  "created_at": "2026-12-01T22:52:45Z",
+  "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/exercise-builder.md",
+    ".claude/agents/grade-reviewer.md",
+    ".claude/agents/grader.md",
+    ".claude/agents/lesson-reviewer.md",
+    ".claude/agents/quiz-reviewer.md",
+    ".claude/hooks/keys_guard.py",
+    ".claude/settings.json",
+    ".claude/skills/grade/SKILL.md",
+    ".claude/skills/progress/SKILL.md",
+    ".claude/skills/quiz/SKILL.md",
+    ".claude/skills/teach/SKILL.md",
+    ".claude/skills/teach/references/GLOSSARY-FORMAT.md",
+    ".claude/skills/teach/references/GRADING.md",
+    ".claude/skills/teach/references/LEARNING-RECORD-FORMAT.md",
+    ".claude/skills/teach/references/LESSONS.md",
+    ".claude/skills/teach/references/MISSION-FORMAT.md",
+    ".claude/skills/teach/references/QUIZZES.md",
+    ".claude/skills/teach/references/RESOURCES-FORMAT.md",
+    ".claude/skills/teach/references/TUTORING.md",
+    ".claude/skills/teach/references/lesson-template.html",
+    ".claude/skills/tutor/SKILL.md",
+    "CLAUDE.md",
+    "PREFERENCES.md"
+  ]
+}
