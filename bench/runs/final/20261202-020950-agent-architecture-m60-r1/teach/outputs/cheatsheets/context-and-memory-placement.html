@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: where information lives in the assistant</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } }
+  </style>
+</head>
+<body>
+  <h1>Where information lives in the assistant</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>. Input cost = sum of every call's whole window.</p>
+  <table>
+    <thead><tr><th>Information</th><th>Home</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td>Short rule for every reply</td><td>System prompt</td><td>Constant and tiny</td></tr>
+      <tr><td>Current, authoritative fact (bookings, training status)</td><td>Tool, result trimmed</td><td>Can change; a note would go stale</td></tr>
+      <tr><td>Large reference (manuals)</td><td>Retrieval: a few chunks</td><td>Each question needs a few pieces</td></tr>
+      <tr><td>Soft fact from chat (preferences)</td><td>Saved note</td><td>Helps next session; short; safe to store</td></tr>
+    </tbody>
+  </table>
+  <h2>When the window fills</h2>
+  <ul>
+    <li>Clear old tool results first (lightest).</li>
+    <li>Compact the chat into a summary only if needed; summaries are lossy.</li>
+  </ul>
+  <h2>Retrieval</h2>
+  <ul>
+    <li>Embeddings match meaning; BM25 matches exact words such as error codes. Use both.</li>
+    <li>Keep machine and section in each chunk's text so it is not stripped of context.</li>
+  </ul>
+</body>
+</html>

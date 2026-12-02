@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "One request takes 4 model calls. The system prompt and tool definitions total 2,000 tokens. Calls 1, 2 and 3 each end with a tool call whose 1,000-token result stays in the context for every later call. Ignoring the student's question and the model's replies, how many input tokens are read across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with the assistant on Monday and opens a new chat on Friday. The assistant does not know what was said on Monday. Which explanation is correct?",
+      "options": [
+        {"id": "a", "text": "The model's weights forget recent chats after a few days"},
+        {"id": "b", "text": "The Friday window was too small to hold Monday's chat"},
+        {"id": "c", "text": "Monday's window ended, and the app saved nothing to replay"},
+        {"id": "d", "text": "The provider deletes every chat transcript after one day"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which item is the best candidate for a saved note that the assistant reads at the start of the student's next session?",
+      "options": [
+        {"id": "a", "text": "Which 3D printers are free at this moment"},
+        {"id": "b", "text": "Whether the student passed laser-cutter safety training"},
+        {"id": "c", "text": "The full text of the 3D printer's manual"},
+        {"id": "d", "text": "The student likes photo-based step-by-step instructions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about the exact error code \"E-417\", and a meaning-based (embedding) search returns generic chunks about errors. Name the kind of search that is good at matching exact codes."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A 6-call request currently pastes 90,000 tokens of manuals into every call. Which change cuts its input cost the most?",
+      "options": [
+        {"id": "a", "text": "Save the student's name in a note for later visits"},
+        {"id": "b", "text": "Add a manual search tool returning three short chunks"},
+        {"id": "c", "text": "Switch to a model that has a larger context window"},
+        {"id": "d", "text": "Compact the chat into a summary once it finishes"}
+      ]
+    }
+  ]
+}

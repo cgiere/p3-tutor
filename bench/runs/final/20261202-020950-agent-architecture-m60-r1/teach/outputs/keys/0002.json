@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 14000,
+      "tolerance": 0,
+      "rationale": "Each call re-reads everything before it: call 1 is 2,000, call 2 is 3,000, call 3 is 4,000, call 4 is 5,000, which sums to 14,000. An answer of 5,000 counts only the last call's window, and 5,000 is also the fixed parts plus the three results counted once, which forgets that every call re-reads them."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The context window ends with the session and holds only what is sent on a call, so anything that should carry over has to be stored by the application and replayed. Model weights do not change from chats and window size is not the issue."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "A soft preference learned in conversation helps next time and is cheap to keep. Current availability and training status change and have authoritative sources, so they come from tools; a full manual belongs behind retrieval."
+    },
+    {
+      "id": "q4",
+      "answer": "keyword search (BM25)",
+      "accepted": ["keyword search", "keyword", "bm25", "lexical search", "lexical matching", "keyword matching", "keyword search such as bm25", "bm25 keyword search"],
+      "rationale": "BM25 is a lexical (keyword) ranking function that matches exact words and identifiers such as error codes, where embeddings can miss the exact string."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Input cost is the sum of every call's window, so shrinking the 90,000-token manual payload to a few chunks cuts the largest recurring part. A larger window changes the limit, not the bill; a note or end-of-chat compaction does not touch the repeated manual tokens."
+    }
+  ]
+}
