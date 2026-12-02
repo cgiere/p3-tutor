@@ -1,0 +1,26 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each call is separate; the model keeps nothing, and the program rebuilds the context by resending the history. Option a is the misconception that the model remembers earlier steps."
+    },
+    {
+      "id": "q2",
+      "answer": 6000,
+      "tolerance": 0,
+      "rationale": "Call 1 has no result, call 2 has 1, call 3 has 2, call 4 has 3: 0+1+2+3 = 6 results of 1,000 tokens = 6,000. An answer of 3,000 counts only new results and forgets the resending."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The window is gone when the session ends; only what the program wrote outside it, such as a saved note, can be loaded into the next session. The model does not learn from the chat."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Retrieval loads only the relevant pages when needed, keeping the window small and cheap. Loading the whole manual costs tokens on every call and risks context rot; training is out of scope and not what retrieval means; a note holds small facts, not a manual."
+    }
+  ]
+}

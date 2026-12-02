@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent has made three model calls in one request and is about to make a fourth. What does the model itself carry over from the third call to the fourth?",
+      "options": [
+        {"id": "a", "text": "Everything it saw, held in its own memory"},
+        {"id": "b", "text": "Nothing, unless the program sends it again"},
+        {"id": "c", "text": "Only the final answer it wrote last"},
+        {"id": "d", "text": "A summary it makes by itself each time"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 4 model calls. Calls 2, 3 and 4 each follow one new tool result of 1,000 tokens, and the program resends the whole history on every call. Counting only tool-result tokens, how many are sent in total across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student ends a chat with the makerspace assistant and returns next week. Which of these is available to the assistant at the start of the new session?",
+      "options": [
+        {"id": "a", "text": "The old conversation, still in the window"},
+        {"id": "b", "text": "Whatever the model learned during the chat"},
+        {"id": "c", "text": "The tool results from the last request"},
+        {"id": "d", "text": "A note the program saved to a file"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant must answer questions from an 800-page equipment manual on a small token budget. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Search the manual and load only the matching pages"},
+        {"id": "b", "text": "Load the whole manual once at the start of each session"},
+        {"id": "c", "text": "Train the model on the manual before each question"},
+        {"id": "d", "text": "Save the whole manual as a note for every student"}
+      ]
+    }
+  ]
+}

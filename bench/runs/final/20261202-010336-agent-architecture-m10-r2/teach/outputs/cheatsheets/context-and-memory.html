@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from <a href="../lessons/0001-context-and-memory.html">lesson 1</a></div>
+  <h1>Context and memory</h1>
+  <table>
+    <tr><th>Place</th><th>Lives</th><th>Loaded</th><th>Example</th></tr>
+    <tr><td>History</td><td>This session</td><td>Every call</td><td>Calendar result</td></tr>
+    <tr><td>Notes</td><td>Between sessions</td><td>Whole, at start</td><td>Training status</td></tr>
+    <tr><td>Retrieval</td><td>Long-term store</td><td>Matching chunks, per question</td><td>Machine manuals</td></tr>
+  </table>
+  <ul>
+    <li>The model sees only the input of each call; the program re-sends the history every step.</li>
+    <li>Cost grows with input tokens; long input brings context rot.</li>
+    <li>Notes: the model must call a save tool, and your code must load them.</li>
+    <li>Retrieval can miss: the model never sees a chunk that is not returned.</li>
+    <li>Rule: ask how long the item is and how long it must live.</li>
+  </ul>
+</main>
+</body>
+</html>

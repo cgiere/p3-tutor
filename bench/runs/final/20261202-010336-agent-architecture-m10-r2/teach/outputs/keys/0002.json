@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between sessions; the context is rebuilt from what the program sends, and nothing was saved. A large window only holds more of one session."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Each call re-sends the whole history as input, and the history grows every step, so later calls carry more input tokens."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Memory across sessions needs storage outside the model: a save tool writes the note and the program loads it at the start. A prompt instruction, an open window or a larger window saves nothing."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Retrieval loads only the chunks that match each question, which keeps input small and cheap. Pasting or loading the whole manual every time costs tokens on each call; the first ten pages would miss most of the content."
+    },
+    {
+      "id": "q5",
+      "answer": "The search did not return the right chunk, so the model never saw it.",
+      "accepted": [
+        "the right chunk was not retrieved",
+        "the search missed the right page",
+        "retrieval missed the relevant chunk",
+        "the relevant chunk was not in the context",
+        "the search returned the wrong chunks"
+      ],
+      "rationale": "The model sees only what retrieval loads; if the matching chunk is not returned, the model cannot use it, however good the manual is."
+    }
+  ]
+}

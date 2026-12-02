@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with the assistant for an hour, and the session ends. Nothing was saved. Tomorrow the same student starts a new session. What does the model have from yesterday's chat?",
+      "options": [
+        {"id": "a", "text": "Everything, because the window was large enough"},
+        {"id": "b", "text": "A summary it wrote for itself overnight"},
+        {"id": "c", "text": "Nothing, because the new input starts empty"},
+        {"id": "d", "text": "Only the final answer it gave at the end"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent loop runs ten steps for one request, and each step does similar work. Why does the input cost of the later steps exceed that of the early ones?",
+      "options": [
+        {"id": "a", "text": "The model bills more per call as it warms up"},
+        {"id": "b", "text": "The history grows, so each call sends more input"},
+        {"id": "c", "text": "Tool results are charged once in and once out"},
+        {"id": "d", "text": "The context window shrinks as the steps pile up"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team wants the assistant to know each student's preferred machine at the start of every future visit. Which design does that?",
+      "options": [
+        {"id": "a", "text": "A save tool stores it, and code loads it at session start"},
+        {"id": "b", "text": "The system prompt tells the model to remember students"},
+        {"id": "c", "text": "The chat window stays open between all of the visits"},
+        {"id": "d", "text": "A larger context window is chosen for the assistant"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace has a 400-page equipment manual, and the model budget is small. Which approach to answering questions from it suits that budget best?",
+      "options": [
+        {"id": "a", "text": "Paste the whole manual into every single call"},
+        {"id": "b", "text": "Save the whole manual as a note loaded each visit"},
+        {"id": "c", "text": "Load only the first ten pages of it into every call"},
+        {"id": "d", "text": "Search it per question and load only matching chunks"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: the manual does contain the right page, yet a retrieval-based assistant answers wrongly. What is a likely cause?"
+    }
+  ]
+}

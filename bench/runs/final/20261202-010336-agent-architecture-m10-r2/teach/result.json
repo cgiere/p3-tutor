@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 462257,
+  "stop_reason": "end_turn",
+  "session_id": "fe7c1985-01da-41b2-8cba-fc602e775f4c",
+  "total_cost_usd": 1.6050427900000004,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21809,
+    "cache_read_input_tokens": 702120,
+    "output_tokens": 13116,
+    "output_tokens_details": {
+      "thinking_tokens": 1220
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21809,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 695,
+        "cache_read_input_tokens": 126922,
+        "cache_creation_input_tokens": 4008,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4008
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 86,
+      "outputTokens": 68754,
+      "cacheReadInputTokens": 2184508,
+      "cacheCreationInputTokens": 191026,
+      "webSearchRequests": 0,
+      "costUSD": 1.5636123000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9406,
+      "cacheCreationEphemeral5mInputTokens": 71103,
+      "cacheCreationEphemeral1hInputTokens": 119923,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 63887,
+      "outputTokens": 7591,
+      "cacheReadInputTokens": 3154,
+      "cacheCreationInputTokens": 9718,
+      "webSearchRequests": 3,
+      "costUSD": 0.04143049000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3554,
+      "cacheCreationEphemeral5mInputTokens": 9718,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5hdzzd-95299322"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 4,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "exercise-builder": 1,
+      "lesson-reviewer": 2,
+      "summarizer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson is written: `lessons/0001-context-and-memory.html`, a 10-minute lesson on objective O3. I haven't opened it in a browser or run the bench's length and link checks. Everything is written, so the last step is this message.\n\n**What it covers**\n- **Context window:** what the model sees in each call, what accumulates between steps, and why cost and context rot grow with it.\n- **Notes:** how facts survive between sessions, using a save tool plus loading code.\n- **Retrieval:** searching chunks per question for long manuals, and how it can miss.\n- **Practice:** placing items from your makerspace assistant into history, notes or retrieval, with a worked example first.\n- **Format:** each check is a dropdown with immediate feedback, and the lesson has one diagram, bullets, and one sports analogy (the locker-room whiteboard).\n\n**Also written**\n- `quizzes/0002.json` and its key, `keys/0002.json`. The quiz has 5 items and is ready when you are. The key is not shown.\n- `cheatsheets/context-and-memory.html`: a one-page lookup of the place-versus-lifetime table.\n- `RESOURCES.md`, `review-records/0001-lesson.md` (two review passes), `assets/lesson.css` and an update to `NOTES.md`.\n\n**Things to know**\n- **Length:** the second review pass counted about 1,250 words, before the Summary was replaced and the pass-2 fixes went in. The final lesson is probably 1,500–1,600 words, which is within the length rule's 1.5× limit for 10 minutes but may run slightly over your time. Tell me if you want it shorter.\n- **Sources and framing:** the main sources are Anthropic's context-engineering article and the Claude docs on context windows. The chunk-search and notes-across-sessions framing is my application, and the lesson says so where it matters.\n- **Left open:** the three checks share the same dropdown format. I also skipped a second worked trace, and the summarizer added a table instead.\n\nAsk me anything about the lesson in the chat. Which part would you like me to re-explain first?",
+  "ttft_ms": 1565,
+  "type": "result",
+  "duration_ms": 81416,
+  "uuid": "ad5827ea-a823-48b5-9ca1-0d4801d60d7d",
+  "ttft_stream_ms": 556,
+  "time_to_request_ms": 13,
+  "first_content_frame_ms": 556,
+  "queued_turn_count": 0,
+  "result_index": 4,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T02:04:13.364Z"
+}

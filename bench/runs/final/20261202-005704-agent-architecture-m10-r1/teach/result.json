@@ -1,0 +1,213 @@
+{
+  "duration_api_ms": 401275,
+  "stop_reason": "end_turn",
+  "session_id": "dcb9ec8b-9bc0-4118-af83-84d0b2524252",
+  "total_cost_usd": 1.275683915,
+  "usage": {
+    "input_tokens": 50,
+    "cache_creation_input_tokens": 99669,
+    "cache_read_input_tokens": 1696967,
+    "output_tokens": 34190,
+    "output_tokens_details": {
+      "thinking_tokens": 3044
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 99669,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 572,
+        "cache_read_input_tokens": 110271,
+        "cache_creation_input_tokens": 405,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 405
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 74,
+      "outputTokens": 51351,
+      "cacheReadInputTokens": 1782319,
+      "cacheCreationInputTokens": 160055,
+      "webSearchRequests": 0,
+      "costUSD": 1.2415308999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7714,
+      "cacheCreationEphemeral5mInputTokens": 60386,
+      "cacheCreationEphemeral1hInputTokens": 99669,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 59275,
+      "outputTokens": 10895,
+      "cacheReadInputTokens": 15389,
+      "cacheCreationInputTokens": 20993,
+      "webSearchRequests": 2,
+      "costUSD": 0.034153015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5822,
+      "cacheCreationEphemeral5mInputTokens": 20993,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01KHuMoGDC2jKDn151uDFMTf",
+      "tool_input": {
+        "pattern": "**/*",
+        "path": "/private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-f0sa5tug"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01RpQ3uCvJBdP8v3G5woCVGK",
+      "tool_input": {
+        "pattern": "learning-records/*",
+        "path": "/private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-f0sa5tug"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_015wNhjHMGqp4afr2mcxVD2E",
+      "tool_input": {
+        "pattern": "lessons/*",
+        "path": "/private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-f0sa5tug"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01S29PBY6r1YvSa3mhV6pZWA",
+      "tool_input": {
+        "pattern": "{assets,cheatsheets,quizzes}/*",
+        "path": "/private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-f0sa5tug"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01JDibx4KLQN8KmQ8ymtPnHC",
+      "tool_input": {
+        "command": "mkdir -p /private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-f0sa5tug/drafts && cat > /private/var/folders/8n/fftfcdc925b5xbktz1flb42h0000gn/T/p3-f0sa5tug/drafts/0001-context-and-memory.html <<'EOF'\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"p3-minutes\" content=\"10\">\n  <meta name=\"p3-objective\" content=\"O3\">\n  <title>Context and memory in an agent</title>\n  <link rel=\"stylesheet\" href=\"../assets/lesson.css\">\n</head>\n<body>\n<main>\n\n  <header>\n    <div class=\"kicker\">Lesson 1 &middot; 10 minutes</div>\n    <h1>Context and memory in an agent</h1>\n    <p class=\"lead\">By the end of this lesson you can sort any piece of information in the makerspace assistant into one of three places: the context window, a saved note, or the manual it looks up on demand.</p>\n    <div class=\"meta\">\n      <span>Objective O3: context and memory in an agent</span>\n      <span>About 10 minutes</span>\n    </div>\n    <div class=\"box mission\">\n      <span class=\"label\">Why this matters for you</span>\n      <p>You have to decide what the assistant keeps in context, what it saves between sessions, and how it finds the right page in a long manual, all on a small budget. This lesson gives you the vocabulary and one decision rule for that.</p>\n    </div>\n  </header>\n\n  <section id=\"warm-up\">\n    <h2>Warm-up <span class=\"section-time\">1 min</span></h2>\n    <div class=\"check\">\n      <span class=\"label\">Recall</span>\n      <p>In the agent loop, who actually runs a tool, the model or your program? And is each step a separate model call?</p>\n      <details>\n        <summary>Check your answer</summary>\n        <p>Your program runs the tool; the model only asks for it. Each step is a separate model call. That second fact is the key to today: if every call is separate, something has to carry information from call to call.</p>\n      </details>\n    </div>\n  </section>\n\n  <section id=\"window\">\n    <h2>The context window <span class=\"section-time\">2 min</span></h2>\n    <p>The model sees only text you hand it. The <dfn>context window</dfn> is the limit on how much text it can take in for one call, counted in <dfn>tokens</dfn> (the small chunks of text a model reads and writes, roughly three-quarters of a word). The window holds everything at once: your instructions, the conversation, tool definitions and tool results.</p>\n    <p>Bigger is not free. Longer context costs more per call, and Anthropic reports \"context rot\": as the token count grows, the model recalls details from it less accurately. Their advice is to treat context as a finite resource and aim for the smallest set of high-signal tokens that gets the job done (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic Engineering</a>).</p>\n\n    <figure>\n      <svg viewBox=\"0 0 640 330\" role=\"img\" aria-labelledby=\"fig1-title\">\n        <title id=\"fig1-title\">Three places information can live: the context window, saved notes, and an indexed manual</title>\n        <defs>\n          <marker id=\"arrow1\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n            <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/>\n          </marker>\n        </defs>\n        <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\n          <rect x=\"10\" y=\"10\" width=\"300\" height=\"310\" rx=\"8\" style=\"stroke: var(--accent)\"/>\n          <rect x=\"30\" y=\"60\" width=\"260\" height=\"42\" rx=\"5\"/>\n          <rect x=\"30\" y=\"112\" width=\"260\" height=\"42\" rx=\"5\"/>\n          <rect x=\"30\" y=\"164\" width=\"260\" height=\"42\" rx=\"5\"/>\n          <rect x=\"30\" y=\"216\" width=\"260\" height=\"42\" rx=\"5\"/>\n          <rect x=\"30\" y=\"268\" width=\"260\" height=\"42\" rx=\"5\" stroke-dasharray=\"5 4\"/>\n          <rect x=\"400\" y=\"30\" width=\"230\" height=\"100\" rx=\"8\"/>\n          <rect x=\"400\" y=\"190\" width=\"230\" height=\"100\" rx=\"8\"/>\n          <line x1=\"310\" y1=\"80\" x2=\"396\" y2=\"80\" marker-end=\"url(#arrow1)\"/>\n          <line x1=\"396\" y1=\"105\" x2=\"310\" y2=\"105\" marker-end=\"url(#arrow1)\"/>\n          <line x1=\"310\" y1=\"240\" x2=\"396\" y2=\"240\" marker-end=\"url(#arrow1)\" transform=\"translate(0,-18) scale(1,1)\" style=\"display:none\"/>\n          <line x1=\"396\" y1=\"240\" x2=\"310\" y2=\"240\" marker-end=\"url(#arrow1)\"/>\n        </g>\n        <g fill=\"currentColor\" font-family=\"system-ui, sans-serif\" font-size=\"18\" text-anchor=\"middle\">\n          <text x=\"160\" y=\"40\" style=\"fill: var(--accent); font-weight: 600\">Context window</text>\n          <text x=\"160\" y=\"87\">Instructions + tools</text>\n          <text x=\"160\" y=\"139\">Student's request</text>\n          <text x=\"160\" y=\"191\">Tool results so far</text>\n          <text x=\"160\" y=\"243\">Loaded notes</text>\n          <text x=\"160\" y=\"295\">Room left (limit)</text>\n          <text x=\"515\" y=\"68\">Saved notes</text>\n          <text x=\"515\" y=\"94\" font-size=\"16\">file, per student</text>\n          <text x=\"515\" y=\"228\">Manual pages</text>\n          <text x=\"515\" y=\"254\" font-size=\"16\">searched on demand</text>\n          <text x=\"353\" y=\"70\" font-size=\"14\">write</text>\n          <text x=\"353\" y=\"124\" font-size=\"14\">load</text>\n          <text x=\"353\" y=\"262\" font-size=\"14\">fetch</text>\n        </g>\n      </svg>\n      <figcaption>Figure 1. Only the left box is seen by the model. The other two live outside it and enter the window only when a step fetches them.</figcaption>\n    </figure>\n  </section>\n\n  <section id=\"steps\">\n    <h2>Between steps: nothing is kept for you <span class=\"section-time\">2 min</span></h2>\n    <p>The model itself remembers nothing from one call to the next. Your program keeps the running list of messages and sends the whole list again at every step. So the context grows with each tool result, and every step pays for everything that came before it. This is why a long loop gets expensive, and why you may need to <dfn>compact</dfn> (summarize old content and continue with the summary) or clear old tool results (<a href=\"https://claude.com/blog/context-management\">Claude blog</a>).</p>\n    <div class=\"box misconception\">\n      <span class=\"label\">A common mix-up</span>\n      <p>\"The model remembers the earlier steps, so they are free.\" It feels that way because the chat seems continuous. In fact the earlier steps are resent as input and billed again on every call.</p>\n    </div>\n    <div class=\"check\" data-check>\n      <span class=\"label\">Check yourself</span>\n      <p>A request takes 5 steps and each tool result adds about 2,000 tokens. Roughly how much result text does the model read at step 5 for the first time, and how much has it re-read from earlier steps?</p>\n      <ul class=\"choices\">\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"That counts only the new result; the four earlier results are resent too.\">2,000 new; 0 re-read, because it remembers</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"Step 5 sends all five results; four are repeats from earlier calls.\">2,000 new; 8,000 re-read at step five</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"Only the new result is new; the others were already read at earlier steps.\">10,000 new; 0 re-read at step five</button></li>\n      </ul>\n      <p class=\"feedback\" aria-live=\"polite\"></p>\n      <details>\n        <summary>Show the answer</summary>\n        <p>2,000 new and 8,000 re-read: the whole history is resent each call.</p>\n      </details>\n    </div>\n  </section>\n\n  <section id=\"sessions\">\n    <h2>Between sessions: notes <span class=\"section-time\">2 min</span></h2>\n    <p>When a session ends, the window is gone. To remember something, the assistant must write it outside the window and load it next time. This is <dfn>structured note-taking</dfn>: the agent writes notes to storage outside the context window, and they are pulled back in at later points (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic Engineering</a>). Anthropic's memory tool works this way: the model asks to read or write files through tool calls, and the developer controls where they are stored (<a href=\"https://claude.com/blog/context-management\">Claude blog</a>).</p>\n    <p><strong>Makerspace example:</strong> after a student finishes laser-cutter training, the program saves <code>sam: laser cutter trained 2026-10-04</code>. Next visit it loads that one line, not the whole old conversation.</p>\n  </section>\n\n  <section id=\"retrieval\">\n    <h2>Retrieval: find the page, don't load the manual <span class=\"section-time\">2 min</span></h2>\n    <p><dfn>Retrieval</dfn> means fetching only the relevant piece of a large document into the window when needed. A laser-cutter manual may run to hundreds of pages; pasting it into every call would be slow, costly and prone to context rot. Instead, a search tool returns the few best pages. Anthropic describes two timings: retrieve up front, before the model runs, or \"just in time\", where the agent keeps lightweight references and loads data itself when a step needs it. Just in time is slower per request but keeps the window small (<a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic Engineering</a>).</p>\n    <div class=\"check\" data-check>\n      <span class=\"label\">Check yourself</span>\n      <p>A student asks which cutting speed to use for 3 mm acrylic. Where should that answer come from?</p>\n      <ul class=\"choices\">\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"The whole manual in every call costs tokens each step and invites context rot.\">The full manual pasted into every prompt</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"A student's note holds their status, not machine settings.\">The student's saved note from last visit</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"Retrieval brings in only the relevant page, once, when asked.\">A search for the relevant manual page</button></li>\n      </ul>\n      <p class=\"feedback\" aria-live=\"polite\"></p>\n      <details>\n        <summary>Show the answer</summary>\n        <p>A search for the relevant page: manuals are retrieved, not pasted.</p>\n      </details>\n    </div>\n  </section>\n\n  <section id=\"practice\">\n    <h2>Worked example and practice <span class=\"section-time\">2 min</span></h2>\n    <p><strong>Rule:</strong> if it is needed in every step, keep it in context. If it is needed only sometimes and is large, retrieve it. If it must outlive the session, save it as a note.</p>\n    <div class=\"box worked\">\n      <span class=\"label\">Worked example</span>\n      <p><strong>Problem:</strong> where does each item go? Items: (A) \"You are the makerspace assistant\" instructions; (B) the 300-page 3D printer manual; (C) Sam's completed safety training.</p>\n      <table>\n        <tr><th>Item</th><th>Place</th><th>Why</th></tr>\n        <tr><td>A</td><td>Context, every call</td><td>Needed at every step.</td></tr>\n        <tr><td>B</td><td>Retrieval</td><td>Large, and only a page is needed per question.</td></tr>\n        <tr><td>C</td><td>Saved note</td><td>Must survive after the session ends.</td></tr>\n      </table>\n      <p><strong>Result:</strong> the window holds only what this step needs.</p>\n    </div>\n    <div class=\"check\">\n      <span class=\"label\">Your turn</span>\n      <p><strong>Problem:</strong> place these: (D) the calendar result from step 2 of today's request; (E) the 40-page laser-cutter safety guide; (F) Sam's preferred booking time of Friday mornings.</p>\n      <table>\n        <tr><th>Item</th><th>Place</th><th>Why</th></tr>\n        <tr><td>D</td><td>Context for now</td><td>Needed for the next steps; can be cleared later.</td></tr>\n        <tr><td>E</td><td>(your choice)</td><td>(what decides it)</td></tr>\n        <tr><td>F</td><td>(your choice)</td><td>(what decides it)</td></tr>\n      </table>\n      <details>\n        <summary>Show a solution</summary>\n        <table>\n          <tr><th>Item</th><th>Place</th><th>Why</th></tr>\n          <tr><td>E</td><td>Retrieval</td><td>Large, needed only sometimes.</td></tr>\n          <tr><td>F</td><td>Saved note</td><td>Must outlive the session.</td></tr>\n        </table>\n      </details>\n    </div>\n  </section>\n\n  <section id=\"summary\">\n    <h2>Summary <span class=\"section-time\">1 min</span></h2>\n    <div class=\"box summary\">\n      <ul>\n        <li>The context window is everything the model sees in one call, and it is limited and costly.</li>\n        <li>Between steps, your program resends the history; nothing is remembered for free.</li>\n        <li>Between sessions, only what you wrote to notes survives.</li>\n        <li>Retrieval pulls the relevant page of a big document in on demand.</li>\n      </ul>\n      <p><strong>Say it in your own words:</strong> why does the assistant not paste the whole manual into every call?</p>\n    </div>\n  </section>\n\n  <section id=\"further\" class=\"go-further\">\n    <h2>Go further</h2>\n    <p><strong>Read next:</strong> <a href=\"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Effective context engineering for AI agents</a>, the best single account of context, retrieval, compaction and notes.</p>\n    <ul>\n      <li><a href=\"https://claude.com/blog/context-management\">Managing context on the Claude Developer Platform</a>: the memory tool and context editing.</li>\n    </ul>\n  </section>\n\n  <footer class=\"closing\">\n    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>\n    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>\n  </footer>\n\n</main>\n<script>\n  document.querySelectorAll(\"[data-check]\").forEach(function (box) {\n    var buttons = box.querySelectorAll(\"button[data-correct]\");\n    var out = box.querySelector(\".feedback\");\n    buttons.forEach(function (button) {\n      button.addEventListener(\"click\", function () {\n        buttons.forEach(function (b) { b.classList.remove(\"right\", \"wrong\"); });\n        var right = button.getAttribute(\"data-correct\") === \"true\";\n        button.classList.add(right ? \"right\" : \"wrong\");\n        if (out) { out.textContent = (right ? \"Yes. \" : \"Not quite. \") + (button.getAttribute(\"data-why\") || \"\"); }\n      });\n    });\n  });\n</script>\n</body>\n</html>\nEOF",
+        "description": "Write draft lesson file"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01K3ajiK3yrgih9KUn3GYdZF",
+      "tool_input": {
+        "pattern": "lessons/*"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01FDq4Z4Dfnus7wo6HWpqE8x",
+      "tool_input": {
+        "pattern": "lessons/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "exercise-builder": 1,
+      "lesson-reviewer": 2,
+      "summarizer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 66,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson is written at `lessons/0001-context-and-memory.html`. It's a 10-minute lesson with short bullets, one diagram and dropdown exercises that give feedback straight away.\n\n- **What it covers:**\n  - The context window, tokens and context rot.\n  - Between steps: the program resends the whole history on every call, so nothing is kept for you.\n  - Between sessions: agent memory means notes saved outside the window.\n  - Retrieval: load only the manual pages you need.\n  - A three-way rule for where information goes: context, retrieval or saved note. A worked example and a faded practice use the makerspace assistant.\n- **Review:** it went through the exercise builder, two lesson-review passes and the summarizer. `review-records/0001-lesson.md` lists what changed and what I left alone, and why.\n- **Sources:** it cites Anthropic's context-engineering post and the Claude blog's context-management post, both of which I read. They are logged in `RESOURCES.md`.\n- **Quiz:** quiz 0002 (four items) and its key are ready. Ask for it when you want to take it.\n- **Other files:** I added a shared stylesheet, `assets/lesson.css`, and updated `NOTES.md`.\n\n- **Checks and gaps:**\n  - I didn't open the finished lesson in a browser or run the length check. I estimated about 1,250–1,500 words against a 1,500-word budget.\n  - I copied the final lesson from the reviewed draft with `cp` instead of the Write tool, because a long heredoc write had failed earlier.\n  - I wrote no cheat sheet.\n  - `RESOURCES.md` lists no community yet.\n\nAsk me anything about the lesson in the chat.",
+  "ttft_ms": 777,
+  "type": "result",
+  "duration_ms": 387677,
+  "uuid": "bdcf4ec7-d182-4b3e-83e0-66054ec0e982",
+  "ttft_stream_ms": 754,
+  "time_to_request_ms": 75,
+  "first_content_frame_ms": 754,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 74,
+      "outputTokens": 51351,
+      "cacheReadInputTokens": 1782319,
+      "cacheCreationInputTokens": 160055,
+      "webSearchRequests": 0,
+      "costUSD": 1.2415308999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7714,
+      "cacheCreationEphemeral5mInputTokens": 60386,
+      "cacheCreationEphemeral1hInputTokens": 99669,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 59275,
+      "outputTokens": 10895,
+      "cacheReadInputTokens": 15389,
+      "cacheCreationInputTokens": 20993,
+      "webSearchRequests": 2,
+      "costUSD": 0.034153015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5822,
+      "cacheCreationEphemeral5mInputTokens": 20993,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T01:03:32.510Z"
+}

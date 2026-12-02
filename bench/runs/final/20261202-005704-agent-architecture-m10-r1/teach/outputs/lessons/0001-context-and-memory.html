@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="10">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <style>
+    select.dd { font: inherit; font-size: 0.95rem; color: inherit; background: var(--bg); max-width: 100%; padding: 0.4rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; margin-top: 0.5rem; }
+    select.dd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    select.dd.right { border-color: var(--ok); background: var(--ok-soft); }
+    select.dd.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    td select.dd { margin-top: 0; width: 100%; }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 10 minutes</div>
+    <h1>Context and memory in an agent</h1>
+    <p class="lead">By the end of this lesson you can sort any piece of information in the makerspace assistant into one of three places: the context window, a saved note, or a manual it looks up on demand.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 10 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You have to decide what the assistant keeps in context, what it saves between sessions, and how it finds the right page in a long manual, all on a small budget.</p>
+    </div>
+  </header>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In the agent loop, who actually runs a tool: the model or your program?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Your program runs the tool; the model only asks for it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="window">
+    <h2>The context window <span class="section-time">1 min</span></h2>
+    <ul>
+      <li>The <dfn>context window</dfn> is all the text the model sees in one call: instructions, conversation, tool definitions and tool results. It is capped at a number of <dfn>tokens</dfn> (the small chunks of text a model reads and writes, roughly three-quarters of a word each).</li>
+      <li>More tokens cost more per call. They also cause <dfn>context rot</dfn>: as the token count grows, the model recalls details from the context less accurately. Anthropic's advice is the smallest set of high-signal tokens that gets the job done (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering</a>).</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Three places information can live: the context window, saved notes, and a manual searched on demand</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="10" width="300" height="310" rx="8" style="stroke: var(--accent)"/>
+          <rect x="30" y="60" width="260" height="42" rx="5"/>
+          <rect x="30" y="112" width="260" height="42" rx="5"/>
+          <rect x="30" y="164" width="260" height="42" rx="5"/>
+          <rect x="30" y="216" width="260" height="42" rx="5"/>
+          <rect x="30" y="268" width="260" height="42" rx="5" stroke-dasharray="5 4"/>
+          <rect x="400" y="30" width="230" height="100" rx="8"/>
+          <rect x="400" y="190" width="230" height="100" rx="8"/>
+          <line x1="310" y1="80" x2="396" y2="80" marker-end="url(#arrow1)"/>
+          <line x1="396" y1="108" x2="310" y2="108" marker-end="url(#arrow1)"/>
+          <line x1="396" y1="240" x2="310" y2="240" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="160" y="40" style="fill: var(--accent); font-weight: 600">Context window</text>
+          <text x="160" y="87">Instructions + tools</text>
+          <text x="160" y="139">Student's request</text>
+          <text x="160" y="191">Tool results so far</text>
+          <text x="160" y="243">Loaded notes</text>
+          <text x="160" y="295">Room left (limit)</text>
+          <text x="515" y="68">Saved notes</text>
+          <text x="515" y="94" font-size="16">file, per student</text>
+          <text x="515" y="228">Manual pages</text>
+          <text x="515" y="254" font-size="16">searched on demand</text>
+          <text x="353" y="72" font-size="16">write</text>
+          <text x="353" y="130" font-size="16">load</text>
+          <text x="353" y="232" font-size="16">load</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Only the left box is seen by the model. The next sections cover the other two.</figcaption>
+    </figure>
+  </section>
+
+  <section id="steps">
+    <h2>Between steps: nothing is kept for you <span class="section-time">2 min</span></h2>
+    <ul>
+      <li>The model itself remembers nothing from one call to the next. Your program keeps the running list of messages and resends the whole list at every step.</li>
+      <li>So the context grows with each tool result, and long loops get expensive. Anthropic's fix is to clear old tool results once they are stale (<a href="https://claude.com/blog/context-management">Claude blog</a>).</li>
+    </ul>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers earlier steps, so they are free." It does not; they only look free because the chat feels continuous.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Each tool result adds about 2,000 tokens. The model has just received the fifth result and is called again. How much result text is new in this call, and how much is resent?</p>
+      <label for="q-steps">Your answer:</label>
+      <div>
+        <select id="q-steps" class="dd">
+          <option value="">Choose an answer</option>
+          <option value="a" data-correct="false" data-why="That counts only the new result; the four earlier results are resent too (nothing is kept for you between steps).">2,000 new and none resent, because it remembers</option>
+          <option value="b" data-correct="true" data-why="Step 5 sends all five results; four are repeats from earlier calls, because the program resends the whole history.">2,000 new and 8,000 resent from earlier calls</option>
+          <option value="c" data-correct="false" data-why="Only the newest result is new; the others were already read at earlier steps and are resent as history.">10,000 new and none resent at that step</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sessions">
+    <h2>Between sessions: notes <span class="section-time">2 min</span></h2>
+    <ul>
+      <li>When a session ends, the window is gone. Anything to remember must be written outside it and loaded next time.</li>
+      <li>Agent <dfn>memory</dfn> means notes: the agent writes them to storage outside the window and pulls them back in later; Anthropic calls this structured note-taking (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering</a>). Anthropic's memory tool does it with file reads and writes requested through tool calls, stored wherever the developer chooses (<a href="https://claude.com/blog/context-management">Claude blog</a>).</li>
+      <li><strong>Makerspace:</strong> after laser-cutter training, the program saves one line such as <code>sam: laser cutter trained 2026-10-04</code>. Next visit it loads that line, not the old conversation.</li>
+    </ul>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>After a booking, which fact is worth saving as a note for Sam's next visit?</p>
+      <label for="q-notes">Your answer:</label>
+      <div>
+        <select id="q-notes" class="dd">
+          <option value="">Choose an answer</option>
+          <option value="a" data-correct="false" data-why="Raw tool output is bulky and stale by next visit; it belongs in the window only while it is needed.">The full calendar listing returned by the tool</option>
+          <option value="b" data-correct="false" data-why="That is the model's chain of steps for this session, which helps no one next visit.">The model's step-by-step reasoning for this booking</option>
+          <option value="c" data-correct="true" data-why="A short fact about the student that will still be true and useful next visit.">Sam has completed the laser-cutter training</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="retrieval">
+    <h2>Retrieval: find the page <span class="section-time">1 min</span></h2>
+    <p><dfn>Retrieval</dfn> means loading only the relevant piece of a large document into the window when it is needed. Pasting a whole manual into every call is costly and invites context rot, so the agent searches and loads only the best-matching pages. Anthropic describes this as keeping lightweight references and loading data when needed, rather than pre-loading everything (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering</a>).</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The assistant holds a 250-page laser-cutter manual and a student asks which cutting speed suits 3 mm acrylic. What should the call contain?</p>
+      <label for="q-retrieval">Your answer:</label>
+      <div>
+        <select id="q-retrieval" class="dd">
+          <option value="">Choose an answer</option>
+          <option value="a" data-correct="false" data-why="Roughly 250 pages of tokens would ride along at every step; the answer is likely on one page.">The first twenty pages, where settings usually are</option>
+          <option value="b" data-correct="false" data-why="A short summary of the manual would drop exact settings, and nothing says it contains them.">A short summary of the whole manual</option>
+          <option value="c" data-correct="true" data-why="Only the best-matching pages enter the window, with exact values.">The pages that match acrylic and 3 mm</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">2 min</span></h2>
+    <p><strong>Rule:</strong> if it is needed at every step, keep it in context. If it is large and needed only sometimes, retrieve it. If it must outlive the session, save it as a note.</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p><strong>Problem:</strong> where does each item go? (A) the "You are the makerspace assistant" instructions; (B) the 300-page 3D printer manual; (C) Sam's completed safety training.</p>
+      <table>
+        <tr><th>Item</th><th>Place</th><th>Why</th></tr>
+        <tr><td>A</td><td>Context, every call</td><td>Needed at every step.</td></tr>
+        <tr><td>B</td><td>Retrieval</td><td>Large, and only a page is needed per question.</td></tr>
+        <tr><td>C</td><td>Saved note</td><td>Must survive after the session ends.</td></tr>
+      </table>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p><strong>Problem:</strong> place these: (D) the calendar result from step 2 of today's request; (E) the 40-page laser-cutter safety guide; (F) Sam's preferred booking time of Friday mornings.</p>
+      <table>
+        <tr><th>Item</th><th>Place</th><th>Why</th></tr>
+        <tr><td>D</td><td>Context for now</td><td>Needed for the next steps; can be cleared later.</td></tr>
+        <tr><td>E</td>
+          <td><select class="dd" aria-label="Place for item E">
+            <option value="">Choose an answer</option>
+            <option data-correct="false" data-why="A 40-page guide in every call is the 'paste the manual' mistake: costly and prone to context rot.">Context, every call</option>
+            <option data-correct="true" data-why="Retrieval fits a large document needed only sometimes: fetch the relevant page on demand.">Retrieval</option>
+            <option data-correct="false" data-why="Notes hold small facts that must outlive the session, not a large guide.">Saved note</option>
+          </select><p class="feedback" aria-live="polite"></p></td>
+          <td><select class="dd" aria-label="Why for item E">
+            <option value="">Choose an answer</option>
+            <option data-correct="false" data-why="Large size is a reason to keep it out of the window, not in; the rule keeps only what every step needs.">Large, needed at every step.</option>
+            <option data-correct="false" data-why="Surviving the session is the test for a saved note, and a guide already exists outside the session.">Must outlive the session.</option>
+            <option data-correct="true" data-why="The rule: large and needed only sometimes means retrieve it.">Large, needed only sometimes.</option>
+          </select><p class="feedback" aria-live="polite"></p></td></tr>
+        <tr><td>F</td>
+          <td><select class="dd" aria-label="Place for item F">
+            <option value="">Choose an answer</option>
+            <option data-correct="true" data-why="A preference that must outlive the session belongs in a saved note, loaded next visit.">Saved note</option>
+            <option data-correct="false" data-why="Context vanishes when the session ends, so Sam's preference would be forgotten.">Context for now</option>
+            <option data-correct="false" data-why="Retrieval is for large documents; a single preference is small and personal.">Retrieval</option>
+          </select><p class="feedback" aria-live="polite"></p></td>
+          <td><select class="dd" aria-label="Why for item F">
+            <option value="">Choose an answer</option>
+            <option data-correct="false" data-why="It is not needed at every step of one request; what decides it is lasting past the session.">Needed at every step.</option>
+            <option data-correct="false" data-why="A single preference is small, so size is not what decides it.">Large, needed only sometimes.</option>
+            <option data-correct="true" data-why="The rule: anything that must outlive the session is saved as a note.">Must outlive the session.</option>
+          </select><p class="feedback" aria-live="polite"></p></td></tr>
+      </table>
+      <details>
+        <summary>Show a solution</summary>
+        <table>
+          <tr><th>Item</th><th>Place</th><th>Why</th></tr>
+          <tr><td>E</td><td>Retrieval</td><td>Large, needed only sometimes.</td></tr>
+          <tr><td>F</td><td>Saved note</td><td>Must outlive the session.</td></tr>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><strong>Context window:</strong> all the text the model sees in one call. It is capped, costs tokens, and rots as it fills. Keep only high-signal tokens.</li>
+        <li><strong>Between steps:</strong> nothing is kept for you. Your program resends the whole history each call, so loops grow costly unless stale results are cleared.</li>
+        <li><strong>Between sessions:</strong> the window vanishes, so small facts that must last are saved as notes and loaded next visit.</li>
+        <li><strong>Retrieval:</strong> big documents stay outside; only the best-matching pages enter the window.</li>
+      </ul>
+      <p><strong>The thread:</strong> the window is scarce, so the rule decides what goes in. Keeping each call small is how the assistant stays inside the sponsor's budget.</p>
+      <p><strong>Say it in your own words:</strong> why does the assistant not paste the whole manual into every call, and what would it save instead?</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+    <ul>
+      <li><a href="https://claude.com/blog/context-management">Managing context on the Claude Developer Platform</a>: the memory tool and context editing.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("select.dd").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      var opt = sel.options[sel.selectedIndex];
+      var out = sel.parentNode.querySelector(".feedback");
+      sel.classList.remove("right", "wrong");
+      if (!opt || !opt.value && !opt.hasAttribute("data-correct")) {
+        if (out) { out.textContent = ""; }
+        return;
+      }
+      var right = opt.getAttribute("data-correct") === "true";
+      sel.classList.add(right ? "right" : "wrong");
+      if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (opt.getAttribute("data-why") || ""); }
+    });
+  });
+</script>
+</body>
+</html>
