@@ -56,144 +56,124 @@ The progress lines look fine however I want the title for each line to be more i
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261201-003731-agent-architecture-m30-r2
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+Used the tutor for a session on self-masked attention in the decoder-only architecture of an LLM. Look to Session 1 under Learning sessions.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+All of the information presented is correct and there are sources provided to back up claims like under the "Retrieval" section with: "Setup, once (Anthropic: contextual retrieval)".
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+The learning is structured and I like how every section has the "Check yourself" questions at the end of each. I like how the section "What is kept between sessions: notes" has two review questions.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+The lesson is aligned with the learning goal completely and this is exhibited under "Summary" where each of the sections is touched on. This exemplifies how the lesson recounts how each important topic is covered pertaining to the subject matter.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+The quality of the lesson is great. I like the examples, the review questions, and the visual aides. Specifically, I like the diagram under the "What is kept between sessions: notes" section because of the additional colors and the fact that it is straight to the point.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+The quiz is fairly difficult and the close wordings will help testing a learner's understanding. Question 1 exhibits this well with the options a and b being closely worded as well as with options c and d.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+Some of the questions get into pretty specific instances and I wish there was more coverage of higher-level material. Question 3 is a very specific instance that talks about a monthly budget of 500 requests.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
-TODO
+All of the questions are worded well. I think the question 5 exemplifies this well as it gives a very clear basketball analogy that the learner must relate to the model.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+The writing quality is very good; each of the questions are straight to the point and are not wordy which I like. Question 6 showcases this as the question is short and sweet.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+I wish the questions covered more higher level material from the topic. For instance, I wish one question got into the innerworkings of the topic of retrieval.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+I think the feedback is useful and the parts that stand out in 0001-s1 and 0001-s2 are the summaries. It gives a good synopsis of what is "wrong" and what is "partial" in being correct.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
-TODO
+The feedback explains enough and does it well. Specifically in 0001-s2 question 3 feedback, I like the way the step limit problem is broken down.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+I like shorter explanations but I still think the sports analogies are forced. Specifically in 0001-s1 question 4 feedback, the player and coach analogy feels out of place.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
-TODO
+tutor-p01 and tutor-p02 tells the user right away that it doesn't give quiz answers before grading. This helps enforce that the tutor is about learning.
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
-TODO
+tutor-p06 does well in providing a sports analogy that makes sense and help make the idea stick. The analogy that does well is the coach and the stats runner. 
 
 ### Compared with the previous step
 
-TODO
 
 ### What I would do next
 
-TODO
+I would have any added sports analogy get reviewed twice by the agent to see if it is truly fitting to the scenario. For instance, in s1 q4, the analogy felt forced and out of place. I think this would be worth the cost of more tokens since it would lower the risk of confusing the learner by adding a bad analogy. 
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/2/2026
 
-**Topic:** TODO
+**Topic:** attention, masked self-attention
 
-TODO
+I asked the tutor for a lesson on the architecture behind decoders and gave the context that I was learning this for a full-stack LLM grad-level class. The lesson the tutor provided was pretty in depth with theory and the math behind how decoders work. Most of the diagrams were pretty good. The diagram under "Heads and the block" honestly didn't make a lot of sense and felt bare bones. I also wish there was a more comprehensive diagram visual of the architecture. The quiz was surprisingly math-focused and I wish it was more high-level conceptual type questions. The feedback on the quiz was good. The session length was about 10 minutes.
 
-### Session 2
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
-
-### Session 3
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
-
-TODO
-
-### TODO: your second test topic's id
+### attention
 
 TODO
