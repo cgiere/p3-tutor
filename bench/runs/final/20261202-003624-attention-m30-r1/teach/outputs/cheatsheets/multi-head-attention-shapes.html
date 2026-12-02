@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: multi-head attention shapes</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 1rem 0; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #e4dfd4; vertical-align: top; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+  </style>
+</head>
+<body>
+  <h1>Multi-head attention shapes</h1>
+  <p>Sizes: <code>n</code> tokens, <code>d_model</code> embedding width, <code>h</code> heads, <code>d_head = d_model / h</code>. Source: <a href="https://arxiv.org/pdf/1706.03762">Vaswani et al., 2017</a>.</p>
+  <table>
+    <thead><tr><th>Piece</th><th>Shape</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><code>X</code></td><td>n × d_model</td><td>input embeddings</td></tr>
+      <tr><td><code>W_Q, W_K, W_V</code> (per head)</td><td>d_model × d_head</td><td>learned; independent of n</td></tr>
+      <tr><td><code>Q, K, V</code></td><td>n × d_head</td><td><code>X @ W</code></td></tr>
+      <tr><td>scores, attention weights</td><td>n × n</td><td>row = looking token; softmax per row</td></tr>
+      <tr><td>head output</td><td>n × d_head</td><td><code>attn @ V</code></td></tr>
+      <tr><td>concatenated heads</td><td>n × (h · d_head) = n × d_model</td><td></td></tr>
+      <tr><td><code>W_O</code></td><td>d_model × d_model</td><td>mixes heads; output has X's shape</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Why many heads:</strong> each head has its own W_Q and W_K, so each token gets one row of attention weights per head. Heads are not assigned jobs, and many are redundant.</p>
+</body>
+</html>

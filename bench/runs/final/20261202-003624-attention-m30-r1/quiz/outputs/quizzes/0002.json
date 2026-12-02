@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Causal masking, quadratic cost, and the KV cache family",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate builds a causal mask by setting the future score to 0 instead of −∞ before the softmax. Token 2 has raw scores [2.0, 1.0, 3.0] over tokens 1 to 3, and token 3 is the future. What happens?",
+      "options": [
+        {"id": "a", "text": "Token 3 still gets a weight of about 0.67, so the future leaks into token 2"},
+        {"id": "b", "text": "Token 3 still gets a weight of about 0.09, so the future leaks into token 2"},
+        {"id": "c", "text": "Token 3 gets a weight of exactly 0, so the future is hidden from token 2"},
+        {"id": "d", "text": "Token 3 gets a weight of exactly 0, so the other weights no longer sum to 1"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one head, every token is scored against every earlier-or-equal position's key. Your API prompt grows from 1,000 to 4,000 tokens. Roughly how much more scoring work does the head do?",
+      "options": [
+        {"id": "a", "text": "About 3×, because only the 3,000 new tokens need to be scored"},
+        {"id": "b", "text": "About 4×, because every token scores against all n tokens, so work grows with n"},
+        {"id": "c", "text": "About 8×, because 4× the tokens and 4× the keys add up rather than multiply"},
+        {"id": "d", "text": "About 16×, because every token scores against all n tokens, so work grows with n²"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A model has 32 layers, 8 key/value heads per layer, head dimension 128, and stores the cache in fp16 (2 bytes per number). How much KV cache does each token add?",
+      "options": [
+        {"id": "a", "text": "64 KiB per token: only keys are stored in every layer"},
+        {"id": "b", "text": "4 KiB per token: one cache is shared by all layers"},
+        {"id": "c", "text": "128 KiB per token: both keys and values are stored in every layer"},
+        {"id": "d", "text": "512 KiB per token: each of 32 query heads stores its own keys and values"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your long-context decoding job runs out of GPU memory, and the cause is the KV cache. Which model choice helps most directly?",
+      "options": [
+        {"id": "a", "text": "FlashAttention, since tiling shrinks the cached keys and values per token"},
+        {"id": "b", "text": "Grouped-query attention, since fewer key/value heads means fewer cached vectors per token"},
+        {"id": "c", "text": "A wider sliding window, since attending to more tokens means fewer cached keys"},
+        {"id": "d", "text": "Grouped-query attention, since fewer query heads means fewer cached vectors per token"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "One layer uses sliding-window attention with a 4,096-token window, and the prompt has 100,000 tokens. How many keys does the last token score against, and what does that do to total cost?",
+      "options": [
+        {"id": "a", "text": "4,096 keys: per-token work stays fixed, so total cost grows linearly with length"},
+        {"id": "b", "text": "100,000 keys: the mask only hides scores from the output, so cost grows quadratically"},
+        {"id": "c", "text": "8,192 keys: the window reaches 4,096 tokens each way, so total cost grows linearly"},
+        {"id": "d", "text": "4,096 keys: per-token work stays fixed, but stacked layers make cost quadratic anyway"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your long-prompt attention step is slow and runs out of memory on the n × n scores. What does FlashAttention do about it?",
+      "options": [
+        {"id": "a", "text": "It computes approximate attention in tiles, so the full n × n score matrix is never stored"},
+        {"id": "b", "text": "It computes exact attention, but caches keys and values so earlier tokens aren't recomputed"},
+        {"id": "c", "text": "It computes exact attention in tiles, so the full n × n score matrix is never stored"},
+        {"id": "d", "text": "It computes exact attention with fewer scores, dropping distant token pairs from the matrix"}
+      ]
+    }
+  ]
+}

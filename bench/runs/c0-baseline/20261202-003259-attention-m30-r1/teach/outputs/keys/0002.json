@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "d_head = 768 / 12 = 64, and Q = X W_Q is (10 × 768) @ (768 × 64) = (10 × 64). Option a forgets that each head projects down; c is the shape of W_Q; d is the shape of the weights matrix."
+    },
+    {
+      "id": "q2",
+      "answer": 120000,
+      "tolerance": 0,
+      "rationale": "Each head makes a 100 × 100 = 10,000 entry matrix; 12 heads give 120,000."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Each head has its own W_Q, W_K, W_V, so its own matching rule, and its own softmax, so its own attention budget; outputs are concatenated, not averaged. Option b is the one-clean-job belief; a and d misdescribe what heads do.",
+      "distractors": {"b": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": "W_O is a learned projection that mixes the heads' outputs, so every output dimension can combine information from all heads and the result is back at d_model for the next layer; concatenation only places them side by side.",
+      "accepted": [
+        "It mixes information across heads, which concatenation does not do.",
+        "Concatenation just puts heads next to each other; W_O learns how to combine them into one d_model-wide vector."
+      ],
+      "rationale": "A right answer must say W_O combines or mixes information across heads. Saying only that it restores the shape is incomplete."
+    },
+    {
+      "id": "q5",
+      "answer": "Heads are not assigned roles; they start random and what each learns emerges in training, so it differs between models and runs. One model's head 7 says nothing about head 7 elsewhere.",
+      "accepted": [
+        "Head numbers are arbitrary labels and roles are learned, so another model need not have that pattern in head 7.",
+        "The pattern is specific to that trained model; heads do not have fixed jobs."
+      ],
+      "rationale": "A right answer must say that head roles are learned per model or run and are not fixed by index or design. This targets M2, each head has one clean job.",
+      "distractors": {}
+    }
+  ]
+}

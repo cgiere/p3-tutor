@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because the query encodes what a token searches for, the key encodes what it offers for matching, and the value carries the content that gets passed on once the match is scored."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "No, the head outputs 0.70·v1 + 0.20·v2 + 0.10·v3, so every token with nonzero weight contributes. Returning only v1 is a dict hit or cache hit on one key, which is a hard lookup; attention blends all values."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "No, softmax makes the weights sum to 1; dividing by √d_head only shrinks the scores. Without it, a score of 40 beside 0s gives that token about 100% of the weight, and a near one-hot softmax has near-zero gradients."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because √64 = 8 and 40 / 8 = 5. The same division applies to every score, so at d_head = 256 you divide by 16 and the scores keep the same spread as at d_head = 64, which keeps the softmax stable."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "That's right, because you named both halves: every key gets a softmax weight, and the output is the weighted sum of all values. A dict or cache get returns exactly one stored value for one exactly matching key."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: separate learned W_Q, W_K and W_V let what to match on be learned apart from what to pass on, which \"specialize\" leaves unsaid. With copies, every score is just x_i·x_j, a fixed embedding similarity."
+    }
+  ],
+  "summary": "You have the roles of query, key and value (q1), the √d_head division as a calculation (q4), and soft lookup versus a dictionary (q5). Three ideas to fix:\n- q2: the output is a weighted sum of all value vectors, not the top token's value. Action: compute 0.70·v1 + 0.20·v2 + 0.10·v3 by hand with v1 = [1, 0], v2 = [0, 1], v3 = [1, 1], laid out as weights x values:\n  [0.70 0.20 0.10] x [[1,0],[0,1],[1,1]] = [0.80, 0.30]. Check: you can retry q2 and say why the answer is not [1, 0].\n- q3: softmax alone makes the weights sum to 1; dividing by √d_head only keeps scores small enough that softmax does not go near one-hot. Action: predict the softmax of [40, 0, 0] against [5, 0, 0], then compute both. Check: you can retry q3 and say which step sums to 1 and which controls score size.\n- q6: Q, K and V differ because W_Q, W_K and W_V are separate learned matrices, so what to match on is learned apart from what content to pass on. Action: write one line saying what each of W_Q, W_K and W_V does. Check: you can explain why Q, K and V differ without the word \"specialize\", including what would go wrong with three copies of the embedding.\nYou are done when you can retry q2, q3 and q6 and explain each one without looking at these notes."
+}

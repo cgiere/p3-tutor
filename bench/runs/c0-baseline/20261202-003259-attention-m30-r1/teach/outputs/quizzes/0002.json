@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "One head's shapes, and why many heads",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A layer has d_model = 768 and h = 12 heads, and the prompt has n = 10 tokens. What is the shape of the query matrix Q inside one head?",
+      "options": [
+        {"id": "a", "text": "10 × 768, one full-width row per token"},
+        {"id": "b", "text": "10 × 64, one narrow row per token"},
+        {"id": "c", "text": "768 × 64, one row per model dimension"},
+        {"id": "d", "text": "10 × 10, one score per token pair"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A layer has 12 heads and the prompt has 100 tokens. How many numbers are in all of the layer's softmax weight matrices together (one n × n matrix per head)?",
+      "unit": "numbers"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which statement best explains why multi-head attention can help compared with one head of the same total width?",
+      "options": [
+        {"id": "a", "text": "Each head reads a different slice of the prompt, so long prompts are split among heads"},
+        {"id": "b", "text": "Each head is assigned a fixed job, such as grammar, before training, so jobs never overlap"},
+        {"id": "c", "text": "Each head has its own projections and softmax, so different relationships are learned in parallel"},
+        {"id": "d", "text": "Each head is a copy of the others, and averaging their outputs cancels noise in the scores"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In multi-head attention the head outputs are concatenated and then multiplied by W_O. In one or two sentences, what does the W_O step add that concatenation alone does not?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A colleague reads a blog post showing that head 7 in one model attends to the previous token, and says: \"so head 7 in any transformer handles previous-token lookups.\" In one or two sentences, what is wrong with that?"
+    }
+  ]
+}

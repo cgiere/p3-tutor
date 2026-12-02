@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Token 2 may see tokens 1 and 2 only, so the third score is set to −∞; exp(−∞) = 0 gives it exactly zero weight. Setting it to 0 (option a) gives exp(0) = 1, a nonzero weight, so the future still leaks in. Option c masks the wrong side.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Every token scores against every other, so the matrix has n² entries: 4× the tokens means 16× the entries. Answering 4× treats cost as linear in n.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Earlier keys and values never change under the causal mask, so the cache stores and reuses them, trading memory for compute. That memory grows linearly with context length. Option c shows the belief that the cache makes long contexts cheap in memory. Option d is wrong because the new token still scores against every cached key.",
+      "distractors": {"c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "With 32 query heads and 8 key/value heads, 4 query heads share each K/V head, so the cache holds 8 heads instead of 32: 4× smaller. All 32 query heads still compute scores, so score compute is not reduced (option a). One K/V head shared by all queries is multi-query attention (option b).",
+      "distractors": {}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The window is causal, so the last token scores against its previous 4,096 tokens. Fixed work per token means total cost grows linearly. Option d treats the window as a constant factor on an n² cost; option b ignores that out-of-window pairs are never scored.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "FlashAttention is exact: it tiles the computation so the n × n matrix never goes to main GPU memory, cutting memory traffic and extra memory while doing the same n² arithmetic. Option d calls it an approximation.",
+      "distractors": {}
+    }
+  ]
+}

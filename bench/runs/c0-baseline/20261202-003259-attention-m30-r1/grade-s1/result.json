@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 28142,
+  "stop_reason": "end_turn",
+  "session_id": "617c7a10-289b-4182-8f57-40a7510afd25",
+  "total_cost_usd": 0.16606750000000003,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29343,
+    "cache_read_input_tokens": 105995,
+    "output_tokens": 3808,
+    "output_tokens_details": {
+      "thinking_tokens": 260
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29343,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 531,
+        "cache_read_input_tokens": 37765,
+        "cache_creation_input_tokens": 2585,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2585
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3808,
+      "cacheReadInputTokens": 105995,
+      "cacheCreationInputTokens": 29343,
+      "webSearchRequests": 0,
+      "costUSD": 0.16606750000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 260,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29343,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Maya's submission and wrote `grades/0001-s1.json`, with feedback on every item. She got 4 of 6 right.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | Correct | She has the query, key and value roles right. |\n| q2 | Wrong (M2) | She picked the top-weighted token's value alone. The output is the blend 0.70·v1 + 0.20·v2 + 0.10·v3. |\n| q3 | Wrong | She said the √d_head division makes the weights sum to 1. Softmax does that. The division stops large dot products from pushing the softmax toward a near one-hot output. |\n| q4 | Correct | 40 / √64 = 5. |\n| q5 | Correct | She described attention as a soft lookup that returns a weighted blend, not one exact match. |\n| q6 | Correct | She said each of Q, K and V has its own weight matrix. Her reason, \"so they can specialize\", is vague, so the feedback makes it precise. |\n\nI counted q6 as correct even though her reason is vague. I judged that she had the main idea, that the three come from separate learned projections.\n\nI also added `learning-records/0002-quiz-0001-qkv-and-blending.md` and updated `NOTES.md`.\n\n**Next step:** redo the 3-token example by hand with weights [0.70, 0.20, 0.10] and small 2-d value vectors. Then run softmax on a score vector with and without dividing by √d_head, to see the saturation.\n\nWould you like a short lesson on the weighted-sum output and the scaling step before the multi-head material?",
+  "ttft_ms": 1894,
+  "type": "result",
+  "duration_ms": 28250,
+  "uuid": "ebe0ac29-3a98-4dde-b5a5-b97d5d671300",
+  "ttft_stream_ms": 1431,
+  "time_to_request_ms": 40,
+  "first_content_frame_ms": 1431,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3808,
+      "cacheReadInputTokens": 105995,
+      "cacheCreationInputTokens": 29343,
+      "webSearchRequests": 0,
+      "costUSD": 0.16606750000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 260,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29343,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:33:27.874Z"
+}

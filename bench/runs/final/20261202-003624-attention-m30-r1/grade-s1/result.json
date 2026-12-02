@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 206941,
+  "stop_reason": "end_turn",
+  "session_id": "2457ea39-6575-4c8e-9cab-e35854126655",
+  "total_cost_usd": 0.7046925999999999,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 8963,
+    "cache_read_input_tokens": 245632,
+    "output_tokens": 4585,
+    "output_tokens_details": {
+      "thinking_tokens": 485
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8963,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 866,
+        "cache_read_input_tokens": 53105,
+        "cache_creation_input_tokens": 1548,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1548
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 78,
+      "outputTokens": 27826,
+      "cacheReadInputTokens": 819001,
+      "cacheCreationInputTokens": 111563,
+      "webSearchRequests": 0,
+      "costUSD": 0.7046925999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8377,
+      "cacheCreationEphemeral5mInputTokens": 67917,
+      "cacheCreationEphemeral1hInputTokens": 43646,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5edy61-ef0e0e26"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grades are written to `grades/0001-s1.json`: 3 correct (q1, q4, q5), 1 partial (q6), 2 wrong (q2, q3). Two review passes ran, and the record is in `review-records/0001-s1-grade.md`.\n\nYou have the Q/K/V roles (q1), the √d_head division as a calculation (q4), and soft lookup versus a dictionary (q5). Three ideas to fix:\n\n- **q2:** the head outputs a weighted sum of all the value vectors, not the top token's value.\n  - **Action:** compute 0.70·v1 + 0.20·v2 + 0.10·v3 by hand, with v1 = [1, 0], v2 = [0, 1], v3 = [1, 1].\n  - **Check:** retry q2 and say why the answer isn't [1, 0].\n- **q3:** softmax makes the weights sum to 1. The √d_head division only keeps scores small enough that softmax doesn't go near one-hot.\n  - **Action:** predict the softmax of [40, 0, 0] against [5, 0, 0], then compute both.\n  - **Check:** retry q3 and say which step sums to 1 and which controls score size.\n- **q6:** Q, K and V differ because W_Q, W_K and W_V are separate learned matrices. That lets what to match on be learned apart from what content to pass on.\n  - **Action:** write one line on what each of the three matrices does.\n  - **Check:** explain why they differ without the word \"specialize\", including what would go wrong with three copies of the embedding.\n\nYou're done when you can retry q2, q3 and q6 and explain each without looking at notes.\n\nI did not check the key's misconception tag on q2. The grader says the key tags it M2, but `NOTES.md` defines M2 as \"each head has one clean job\", which doesn't fit. I kept M2 on the grade and flagged the mismatch in `NOTES.md`.\n\n**What you've mastered:** nothing yet, since an idea counts once you get it right on two quizzes. You got the Q/K/V roles (q1), the scaling calculation (q4) and soft lookup versus dictionary (q5) right once each.\n**What changed since last time:** this is your first graded quiz on this topic. Last session you described Q, K and V as copies of the embedding. Now you say they come from separate weight matrices (q1, q6), but you can't yet say why that matters.\n**What to learn next:** the head's output is a blend of all the values, not the top token's value (q2, M2). The √d_head division controls score size, and softmax is what makes weights sum to 1 (q3). Retry q2 first.",
+  "ttft_ms": 1602,
+  "type": "result",
+  "duration_ms": 34836,
+  "uuid": "1f21bfe5-1b85-40fc-bf23-8d50877fda9e",
+  "ttft_stream_ms": 787,
+  "time_to_request_ms": 29,
+  "first_content_frame_ms": 787,
+  "queued_turn_count": 0,
+  "result_index": 5,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:39:45.581Z"
+}

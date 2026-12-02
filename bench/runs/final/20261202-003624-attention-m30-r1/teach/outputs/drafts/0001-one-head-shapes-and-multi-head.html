@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>One head's matrices and shapes, and why use many heads</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .dd { margin: 0.75rem 0 0; }
+    td .dd { margin: 0.25rem 0 0; }
+    .dd select { max-width: 100%; font: inherit; font-family: var(--sans); font-size: 0.9rem; color: inherit; background: var(--bg);
+                 border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem 0.6rem; cursor: pointer; }
+    .dd select:hover { border-color: var(--accent); }
+    .dd select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .dd select.right { border-color: var(--ok); background: var(--ok-soft); }
+    .dd select.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>One head's matrices and shapes, and why use many heads</h1>
+    <p class="lead">By the end of this lesson you can write down every matrix in one attention head with its shape, then explain why a model runs several smaller heads in parallel instead of one big one.</p>
+    <div class="meta">
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Every attention section in a model paper is a list of matrices with shapes, and "heads" and "d_head" show up in its first line. After this lesson you can check each shape yourself.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#one-head">One head, matrix by matrix</a></li>
+      <li><a href="#many-heads">Many heads: split, run, merge</a></li>
+      <li><a href="#why">Why multiple heads help</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From the last session: in one head, are the query, key and value of a token three copies of its embedding? If not, what are they?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>No. Each is the embedding multiplied by its own learned matrix, so they are three different views of one token: what it looks for (query), what it offers for matching (key) and what it passes on (value).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="one-head">
+    <h2>One head, matrix by matrix <span class="section-time">8 min</span></h2>
+    <p>A <dfn>head</dfn> is one attention pipeline with its own learned matrices: it takes every token's embedding and returns, for each token, a new vector that blends information from other tokens. Four sizes name every matrix in it (<a href="https://arxiv.org/pdf/1706.03762">Vaswani et al., 2017</a>):</p>
+    <ul>
+      <li><code>n</code>: number of tokens in the sequence.</li>
+      <li><code>d_model</code>: length of each token's embedding (512 in the original paper).</li>
+      <li><code>d_head</code>: length of the query, key and value vectors inside one head (64 in the paper).</li>
+      <li><code>h</code>: number of heads (8 in the paper).</li>
+    </ul>
+    <p>Toy sizes: <code>n = 4</code>, <code>d_model = 8</code>, <code>h = 2</code>, so <code>d_head = 4</code>.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 420" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Shapes inside one attention head, from the input X to the head output</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="20" width="150" height="56" rx="8"/>
+          <rect x="250" y="8" width="120" height="44" rx="8" style="stroke: var(--accent)"/>
+          <rect x="250" y="62" width="120" height="44" rx="8" style="stroke: var(--accent)"/>
+          <rect x="250" y="116" width="120" height="44" rx="8" style="stroke: var(--accent)"/>
+          <rect x="470" y="8" width="150" height="44" rx="8"/>
+          <rect x="470" y="62" width="150" height="44" rx="8"/>
+          <rect x="470" y="116" width="150" height="44" rx="8"/>
+          <rect x="20" y="220" width="190" height="60" rx="8"/>
+          <rect x="240" y="220" width="170" height="60" rx="8"/>
+          <rect x="440" y="220" width="180" height="60" rx="8"/>
+          <rect x="190" y="350" width="260" height="56" rx="8" style="stroke: var(--accent)"/>
+          <line x1="170" y1="48" x2="246" y2="30" marker-end="url(#arrow1)"/>
+          <line x1="170" y1="48" x2="246" y2="84" marker-end="url(#arrow1)"/>
+          <line x1="170" y1="48" x2="246" y2="138" marker-end="url(#arrow1)"/>
+          <line x1="370" y1="30" x2="466" y2="30" marker-end="url(#arrow1)"/>
+          <line x1="370" y1="84" x2="466" y2="84" marker-end="url(#arrow1)"/>
+          <line x1="370" y1="138" x2="466" y2="138" marker-end="url(#arrow1)"/>
+          <line x1="545" y1="52" x2="545" y2="62" opacity="0"/>
+          <line x1="545" y1="160" x2="545" y2="190" />
+          <line x1="545" y1="190" x2="115" y2="190" />
+          <line x1="115" y1="190" x2="115" y2="216" marker-end="url(#arrow1)"/>
+          <line x1="210" y1="250" x2="236" y2="250" marker-end="url(#arrow1)"/>
+          <line x1="410" y1="250" x2="436" y2="250" marker-end="url(#arrow1)"/>
+          <line x1="530" y1="280" x2="530" y2="315" />
+          <line x1="530" y1="315" x2="320" y2="315" />
+          <line x1="320" y1="315" x2="320" y2="346" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="95" y="44">X</text>
+          <text x="95" y="66" font-size="16">4 × 8 (n × d_model)</text>
+          <text x="310" y="36" style="fill: var(--accent)">W_Q  8 × 4</text>
+          <text x="310" y="90" style="fill: var(--accent)">W_K  8 × 4</text>
+          <text x="310" y="144" style="fill: var(--accent)">W_V  8 × 4</text>
+          <text x="545" y="36">Q = X·W_Q  4 × 4</text>
+          <text x="545" y="90">K = X·W_K  4 × 4</text>
+          <text x="545" y="144">V = X·W_V  4 × 4</text>
+          <text x="115" y="246">scores = Q·Kᵀ / √d_head</text>
+          <text x="115" y="268" font-size="16">(4×4)·(4×4) → 4 × 4</text>
+          <text x="325" y="246">softmax per row</text>
+          <text x="325" y="268" font-size="16">attn 4 × 4</text>
+          <text x="530" y="246">attn · V</text>
+          <text x="530" y="268" font-size="16">(4×4)·(4×4) → 4 × 4</text>
+          <text x="320" y="374" style="fill: var(--accent)">head output</text>
+          <text x="320" y="396" font-size="16">4 × 4 (n × d_head)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Three learned matrices (orange) turn X into Q, K and V. Everything after that is arithmetic with no learned parameters.</figcaption>
+    </figure>
+
+<pre><code>Q = X @ W_Q          # (4, 8) @ (8, 4) -> (4, 4)   row i = query of token i
+K = X @ W_K          # (4, 8) @ (8, 4) -> (4, 4)   row j = key of token j
+V = X @ W_V          # (4, 8) @ (8, 4) -> (4, 4)   row j = value of token j
+scores = Q @ K.T / d_head**0.5      # (4, 4) @ (4, 4) -> (4, 4)   scores[i, j]: token i looks at token j
+attn   = softmax(scores, axis=-1)   # each row sums to 1
+out    = attn @ V    # (4, 4) @ (4, 4) -> (4, 4)</code></pre>
+    <ul>
+      <li><strong>Parameters:</strong> only <code>W_Q</code>, <code>W_K</code>, <code>W_V</code>, each <code>d_model × d_head</code>. They are shared by every token, so they do not depend on <code>n</code>.</li>
+      <li><strong>Score matrix</strong> (<code>n × n</code>): entry <code>[i, j]</code> is how well token <i>i</i>'s query matches token <i>j</i>'s key. Row = the token looking; column = the token looked at. The dot product sums <code>d_head</code> away, which is why scores are <code>n × n</code> whatever the head size. Softmax runs along each row, giving each looking token <dfn>attention weights</dfn> (<code>attn</code>) that sum to 1.</li>
+      <li><strong>Output:</strong> row <i>i</i> of <code>attn @ V</code> is the weighted mix of all value rows, so the head turns <code>n × d_model</code> into <code>n × d_head</code>.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A head has <code>n = 6</code> tokens, <code>d_model = 32</code> and <code>d_head = 8</code>. What is the shape of the score matrix <code>Q @ K.T</code>?</p>
+      <div class="dd">
+        <select aria-label="Shape of the score matrix">
+          <option value="">Choose an answer</option>
+          <option value="a" data-why="That is the shape of Q, K and V (n × d_head). The scores compare every token with every token, so the head size disappears.">6 × 8, the same as Q</option>
+          <option value="b" data-why="That is the shape of the input X (n × d_model). Scores never go back to the embedding width.">6 × 32, the same as X</option>
+          <option value="c" data-correct="true" data-why="(6 × 8) @ (8 × 6) = 6 × 6: one score for every (looking token, looked-at token) pair.">6 × 6, one per token pair</option>
+          <option value="d" data-why="That is the shape of W_Q (d_model × d_head). It holds parameters, not scores.">32 × 8, the same as W_Q</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In a 4 × 4 attention-weight matrix, row 2 reads [0.1, 0.6, 0.2, 0.1]. What does that row say?</p>
+      <div class="dd">
+        <select aria-label="Reading a row of attention weights">
+          <option value="">Choose an answer</option>
+          <option value="a" data-why="That reads the column. A column would be how much every token looks at one token, and columns do not sum to 1 after a row-wise softmax.">Token 2 is looked at, 0.6 by itself</option>
+          <option value="b" data-why="The sum, 0.1 + 0.6 + 0.2 + 0.1 = 1.0, is the sign of a row-wise softmax: it is a budget of 1 for one looking token.">The four values are four separate scores</option>
+          <option value="c" data-correct="true" data-why="Row = the token looking. Its output is 0.1·v1 + 0.6·v2 + 0.2·v3 + 0.1·v4, dominated by token 2's value.">Token 2 mixes values, 0.6 on its own</option>
+          <option value="d" data-why="Weights are about how much to mix each value, not which token comes first. Order only matters through the embeddings.">Token 2 attends only to the first token</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="many-heads">
+    <h2>Many heads: split, run, merge <span class="section-time">6 min</span></h2>
+    <p><dfn>Multi-head attention</dfn> runs <code>h</code> heads side by side on the same <code>X</code>, each with its own <code>W_Q, W_K, W_V</code>. Then it glues their outputs together and mixes them with one more learned matrix, <dfn>W_O</dfn> (the output projection). The paper describes this as projecting queries, keys and values <code>h</code> times with different learned projections and attending in parallel on each (<a href="https://arxiv.org/pdf/1706.03762">Vaswani et al., 2017, section 3.2.2</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Two heads run in parallel on the same input, their outputs are concatenated and multiplied by W_O</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="220" y="10" width="200" height="50" rx="8"/>
+          <rect x="30" y="120" width="260" height="70" rx="8" style="stroke: var(--accent)"/>
+          <rect x="350" y="120" width="260" height="70" rx="8" style="stroke: var(--accent)"/>
+          <rect x="190" y="235" width="260" height="50" rx="8"/>
+          <rect x="190" y="335" width="260" height="55" rx="8" style="stroke: var(--accent)"/>
+          <line x1="280" y1="60" x2="160" y2="116" marker-end="url(#arrow2)"/>
+          <line x1="360" y1="60" x2="480" y2="116" marker-end="url(#arrow2)"/>
+          <line x1="160" y1="190" x2="280" y2="231" marker-end="url(#arrow2)"/>
+          <line x1="480" y1="190" x2="360" y2="231" marker-end="url(#arrow2)"/>
+          <line x1="320" y1="285" x2="320" y2="331" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="320" y="32">X</text>
+          <text x="320" y="52" font-size="16">4 × 8</text>
+          <text x="160" y="148" style="fill: var(--accent)">Head 1: own W_Q, W_K, W_V</text>
+          <text x="160" y="172" font-size="16">output 4 × 4</text>
+          <text x="480" y="148" style="fill: var(--accent)">Head 2: own W_Q, W_K, W_V</text>
+          <text x="480" y="172" font-size="16">output 4 × 4</text>
+          <text x="320" y="258">concatenate side by side</text>
+          <text x="320" y="278" font-size="16">4 × (2·4) = 4 × 8</text>
+          <text x="320" y="360" style="fill: var(--accent)">× W_O (8 × 8) → 4 × 8</text>
+          <text x="320" y="382" font-size="16">same shape as X</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Each head works in its own smaller space (4 columns). Concatenation restores d_model columns. W_O lets the heads' findings mix and keeps the output the shape of X, so layers can stack.</figcaption>
+    </figure>
+
+    <h3>Why d_head = d_model / h</h3>
+    <p>It keeps the cost flat. Counting parameters is a quick proxy for the paper's compute claim below. With <code>d_model = 8</code>:</p>
+    <table>
+      <thead><tr><th>Design</th><th>Q/K/V parameters</th><th>Output width</th></tr></thead>
+      <tbody>
+        <tr><td>1 head, d_head = 8</td><td>3 × (8×8) = 192</td><td>4 × 8</td></tr>
+        <tr><td>2 heads, d_head = 4</td><td>2 × 3 × (8×4) = 192</td><td>2 × (4×4) concatenated = 4 × 8</td></tr>
+      </tbody>
+    </table>
+    <p>Same parameters, same output width. On compute, the paper says: "due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality" (<a href="https://arxiv.org/pdf/1706.03762">Vaswani et al., 2017</a>).</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A layer with <code>d_model = 512</code> goes from 8 heads (<code>d_head = 64</code>) to 16 heads (<code>d_head = 32</code>). What happens to its total number of W_Q, W_K, W_V parameters?</p>
+      <div class="dd">
+        <select aria-label="Change in Q/K/V parameters">
+          <option value="">Choose an answer</option>
+          <option value="a" data-why="Each head does shrink to half the width, but there are twice as many heads, so the two changes cancel.">It halves, since heads shrink</option>
+          <option value="b" data-why="Doubling the heads doubles the matrices, but each is half as wide (512 × 32 instead of 512 × 64).">It doubles, since heads double</option>
+          <option value="c" data-correct="true" data-why="8 × 3 × (512×64) = 16 × 3 × (512×32) = 786,432. Heads × d_head stays 512.">It stays the same, 786,432</option>
+          <option value="d" data-why="Parameters grow with h only if d_head stays fixed. Here d_head = d_model / h shrinks as h grows.">It grows sixteen-fold overall</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>Why multiple heads help <span class="section-time">7 min</span></h2>
+    <p><strong>Different heads can learn different relationships in parallel.</strong> One head gives each token one row of attention weights, so one blend from one query-key pattern. If a token needs two different relationships, a single head can only split its row between them (say 0.5 and 0.5) and each lookup comes back blurred. Several heads give each token several rows, each from its own W_Q and W_K, so different heads can learn different relationships in parallel. The paper: with a single head, "averaging inhibits this" ability to attend to different representation subspaces at different positions (<a href="https://arxiv.org/pdf/1706.03762">Vaswani et al., 2017</a>).</p>
+
+    <p>An invented example. In "The goalie who saved the penalty thanked the fans", the word <em>thanked</em> benefits from two lookups: who did it (<em>goalie</em>, the subject) and what happened earlier (<em>saved</em>). Figure 3 shows one row sharing its weight versus two heads each concentrating on one, with W_O merging both results.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">One head must split its weights; two heads each focus on a different token</title>
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="30" y="40" width="580" height="40" rx="4" opacity="0.4"/>
+          <rect x="30" y="130" width="580" height="40" rx="4" opacity="0.4"/>
+          <rect x="30" y="200" width="580" height="40" rx="4" opacity="0.4"/>
+        </g>
+        <g stroke="none">
+          <rect x="30" y="40" width="290" height="40" style="fill: var(--accent)" opacity="0.55"/>
+          <rect x="320" y="40" width="290" height="40" style="fill: var(--accent)" opacity="0.3"/>
+          <rect x="30" y="130" width="464" height="40" style="fill: var(--accent)"/>
+          <rect x="30" y="200" width="406" height="40" style="fill: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="17">
+          <text x="30" y="26" font-weight="600">One head: one row of attention weights for "thanked"</text>
+          <text x="40" y="66">goalie 0.50</text>
+          <text x="330" y="66">saved 0.50</text>
+          <text x="30" y="116" font-weight="600">Two heads: each gets its own row (bar length = weight)</text>
+          <text x="40" y="156" style="fill: var(--bg)">head 1: goalie 0.80</text>
+          <text x="40" y="226" style="fill: var(--bg)">head 2: saved 0.70</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Invented numbers, not from a real model. One row has to share its weight; two rows can each concentrate on one token.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Token A needs both its subject and its object from the same sentence. Why does a second head help more than doubling one head's d_head?</p>
+      <div class="dd">
+        <select aria-label="Why a second head helps">
+          <option value="">Choose an answer</option>
+          <option value="a" data-why="A wider head still has one query-key pattern and so one row of attention weights; width alone does not add a second blend.">A wider head gets a second row of attention weights</option>
+          <option value="b" data-correct="true" data-why="A second head adds a second, independently learned query-key pattern, so the token can weight subject and object separately.">A second head adds its own query-key pattern</option>
+          <option value="c" data-why="Heads are trained together from one loss; they do not wait for or copy each other.">The second head copies the first head's attention</option>
+          <option value="d" data-why="Both designs see every token. Heads differ in what they match on, not in which tokens they can reach.">The second head can see tokens the first cannot</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Each head has one clean job, like a subject-verb head."</strong> Nobody assigns head jobs: heads start random and nothing gives them roles. In the trained models Michel et al. tested, many heads could be removed at test time with little loss (<a href="https://arxiv.org/abs/1905.10650v3">Michel, Levy and Neubig, 2019</a>). Some heads specialize; many are redundant.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A layer has 8 heads and the prompt has 100 tokens, with no masking (every token sees every token, as in an encoder). How many attention weights does token 37 get from this layer, in total?</p>
+      <div class="dd">
+        <select aria-label="Attention weights for one token across all heads">
+          <option value="">Choose an answer</option>
+          <option value="a" data-why="That is one head's row. With 8 heads there are 8 such rows, one per head.">100, one row of one head</option>
+          <option value="b" data-correct="true" data-why="Each head gives token 37 its own row of 100 weights (one per token), so 8 × 100 = 800.">800, one row per head</option>
+          <option value="c" data-why="Rows have one weight per token, not per head. Each of the 8 rows is 100 long.">8, one weight per head</option>
+          <option value="d" data-why="Heads do not divide the tokens between them: every head sees all 100 tokens.">12, an eighth of the tokens</option>
+        </select>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p><strong>The problem:</strong> the paper's sizes, <code>d_model = 512</code> and <code>h = 8</code>, on a prompt of <code>n = 10</code> tokens. Find the shape at each stage.</p>
+      <table>
+        <thead><tr><th>Step</th><th>What happens</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>d_head = 512 / 8 = 64</td><td>Heads split d_model evenly.</td></tr>
+          <tr><td>2</td><td>Per head: W_Q is 512 × 64; Q is 10 × 64</td><td>A projection maps d_model to d_head; rows stay one per token.</td></tr>
+          <tr><td>3</td><td>Per head: scores 10 × 10, output 10 × 64</td><td>Q·Kᵀ is n × n; times V (10 × 64) returns to d_head columns.</td></tr>
+          <tr><td>4</td><td>Concatenated: 10 × 512</td><td>h × d_head = 8 × 64 columns.</td></tr>
+          <tr><td>5</td><td>W_O is 512 × 512; layer output is 10 × 512</td><td>Concatenated width in, d_model out, so the output matches X.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>The result:</strong> eight 10 × 10 attention-weight matrices inside the layer, and an output with the same shape as the input.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p><strong>The problem:</strong> <code>d_model = 12</code>, <code>h = 3</code>, <code>n = 5</code>. Fill in the blanks.</p>
+      <table>
+        <thead><tr><th>Step</th><th>What happens</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>d_head = 12 / 3 = 4</td><td>Heads split d_model evenly.</td></tr>
+          <tr><td>2</td><td>Shape of W_Q for one head:
+            <div class="dd"><select aria-label="Step 2: shape of W_Q for one head">
+              <option value="">Choose an answer</option>
+              <option value="a" data-why="5 is n, the token count. Weight matrices never depend on n; W_Q maps d_model to d_head.">5 × 4</option>
+              <option value="b" data-correct="true" data-why="A projection maps d_model to d_head, so W_Q is 12 × 4.">12 × 4</option>
+              <option value="c" data-why="That forgets the split. With h = 3, each head's d_head is 12 / 3 = 4, not the full 12.">12 × 12</option>
+              <option value="d" data-why="The dimensions are reversed. X is n × 12, so W_Q must have 12 rows to multiply it.">4 × 12</option>
+            </select><p class="feedback" aria-live="polite"></p></div></td><td>Projection from d_model to d_head.</td></tr>
+          <tr><td>3</td><td>Shape of one head's output:
+            <div class="dd"><select aria-label="Step 3: shape of one head's output">
+              <option value="">Choose an answer</option>
+              <option value="a" data-correct="true" data-why="(n × n)·(n × d_head) gives n × d_head = 5 × 4. A head goes back to its own small width.">5 × 4</option>
+              <option value="b" data-why="That is the weights matrix. Multiplying by V (5 × 4) brings the width back to d_head.">5 × 5</option>
+              <option value="c" data-why="12 is the width after concatenating all heads. One head only outputs d_head columns.">5 × 12</option>
+              <option value="d" data-why="Rows stay one per token, so there are n = 5 rows, not d_head.">4 × 4</option>
+            </select><p class="feedback" aria-live="polite"></p></div></td><td>Weights times V.</td></tr>
+          <tr><td>4</td><td>Shape after concatenating all heads:
+            <div class="dd"><select aria-label="Step 4: shape after concatenating all heads">
+              <option value="">Choose an answer</option>
+              <option value="a" data-why="That is one head's output. Concatenation puts all h heads side by side.">5 × 4</option>
+              <option value="b" data-why="Concatenation does not touch the rows: n stays the number of rows, and the columns grow to h × d_head.">5 × 5</option>
+              <option value="c" data-why="36 would be 3 × 12, which treats each head as d_model wide. Each head is d_head = 4 wide, so 3 × 4 = 12.">5 × 36</option>
+              <option value="d" data-correct="true" data-why="h × d_head = 3 × 4 = 12 columns, which is d_model again, so 5 × 12.">5 × 12</option>
+            </select><p class="feedback" aria-live="polite"></p></div></td><td>h × d_head columns.</td></tr>
+          <tr><td>5</td><td>Shape of W_O:
+            <div class="dd"><select aria-label="Step 5: shape of W_O">
+              <option value="">Choose an answer</option>
+              <option value="a" data-why="4 is one head's width. W_O takes the concatenated width (12) in, not one head's.">4 × 12</option>
+              <option value="b" data-why="5 is n. Weight matrices never depend on the sequence length.">5 × 12</option>
+              <option value="c" data-correct="true" data-why="Concatenated width h × d_head = 12 in, d_model = 12 out, so W_O is 12 × 12.">12 × 12</option>
+              <option value="d" data-why="That outputs only d_head columns. The layer output must match X, which is 12 wide.">12 × 4</option>
+            </select><p class="feedback" aria-live="polite"></p></div></td><td>Concatenated width in, d_model out.</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show a solution</summary>
+<table>
+          <thead><tr><th>Step</th><th>What happens</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>d_head = 4</td><td>12 / 3.</td></tr>
+            <tr><td>2</td><td>W_Q is 12 × 4</td><td>d_model to d_head.</td></tr>
+            <tr><td>3</td><td>Head output is 5 × 4</td><td>(5 × 5)·(5 × 4): n × d_head.</td></tr>
+            <tr><td>4</td><td>Concatenated is 5 × 12</td><td>3 × 4 columns.</td></tr>
+            <tr><td>5</td><td>W_O is 12 × 12</td><td>12 in, d_model = 12 out.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><strong>One head:</strong> three learned <code>d_model × d_head</code> matrices turn <code>X</code> (<code>n × d_model</code>) into Q, K, V. Scores are <code>n × n</code> (row = looking token), softmax per row, output <code>n × d_head</code>.</li>
+        <li><strong>Many heads:</strong> <code>h</code> heads run on the same <code>X</code>, get concatenated (<code>h × d_head</code> = <code>d_model</code> columns), then <code>W_O</code> maps back to <code>n × d_model</code>. Setting <code>d_head = d_model / h</code> keeps parameters and cost flat.</li>
+        <li><strong>Why it helps:</strong> each head has its own W_Q and W_K, so each token gets one row of attention weights per head. Different heads can learn different relationships in parallel instead of blurring them into one row.</li>
+        <li><strong>Caveat:</strong> nobody assigns head jobs. Some heads specialize, and many are redundant.</li>
+      </ul>
+
+      <table>
+        <thead><tr><th>Piece</th><th>Shape (toy: n=4, d_model=8, h=2)</th><th>Depends on</th></tr></thead>
+        <tbody>
+          <tr><td>W_Q, W_K, W_V</td><td>8 × 4</td><td>d_model, d_head (not n)</td></tr>
+          <tr><td>Scores / weights</td><td>4 × 4 per head</td><td>n only</td></tr>
+          <tr><td>Head output</td><td>4 × 4</td><td>n, d_head</td></tr>
+          <tr><td>Concatenated, then W_O</td><td>4 × 8, then 8 × 8 gives 4 × 8</td><td>h × d_head = d_model</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>The thread:</strong> the split of d_model into h smaller heads is what makes several attention patterns affordable, and W_O is what puts them back into the shape of X.</p>
+      <p><strong>For your mission:</strong> in a paper's attention section, check that <code>h × d_head = d_model</code> and that every weight matrix ignores <code>n</code>. Only the score matrices grow with <code>n</code>.</p>
+      <p><strong>Say it in your own words:</strong> without looking, explain to a teammate why a layer uses 8 heads of size 64 instead of one head of size 512.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://arxiv.org/pdf/1706.03762">Attention Is All You Need</a>, sections 3.2.1 and 3.2.2.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1905.10650v3">Are Sixteen Heads Really Better than One?</a>: evidence on how redundant heads are.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://www.reddit.com/r/MachineLearning/">r/MachineLearning</a>, ask whether a shape you derived for a model's attention layer matches what its config says.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Ask me in the chat about anything unclear. A short quiz on this lesson is ready (quiz 0002) when you want it.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll(".dd select").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      var out = sel.parentNode.querySelector(".feedback");
+      var opt = sel.options[sel.selectedIndex];
+      sel.classList.remove("right", "wrong");
+      if (!sel.value) { if (out) { out.textContent = ""; } return; }
+      var right = opt.getAttribute("data-correct") === "true";
+      sel.classList.add(right ? "right" : "wrong");
+      if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (opt.getAttribute("data-why") || ""); }
+    });
+  });
+</script>
+</body>
+</html>

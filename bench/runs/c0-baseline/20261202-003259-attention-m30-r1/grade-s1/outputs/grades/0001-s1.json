@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the query is what a token looks for, the key is what it offers for matching, and the value is the content it passes on. This is the exact split that the 'three copies of the embedding' idea blurs, and you have it clear."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "You picked 'the value of the first token only'. Attention does not select one token. The output is 0.70·v1 + 0.20·v2 + 0.10·v3, so the highest weight dominates but the other two values still contribute. It is tempting because it matches the dictionary habit of 'best match wins', and that is the hard-versus-soft difference you described well in q5. Try applying your own q5 answer to these numbers."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Making the weights sum to 1 is the softmax's job, and it does that with or without the division. The division by √d_head is there because dot products grow as d_head grows. Large scores push the softmax toward a near one-hot output with tiny gradients, so dividing keeps the scores in a stable range. Quick check: with d_head = 64, a raw score of 40 becomes 5, which is much gentler for the softmax."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: √64 = 8, and 40 / 8 = 5. Your calculation is right, so the part to firm up is why the division is done, which is q3."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and well put. A dict returns one value for an exact key match. Attention scores the query against every key, applies softmax, and returns a weighted sum of all the values. The 'fuzzy lookup that blends instead of picking one' framing is the idea to carry into multi-head attention."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: Q, K, and V each come from their own learned weight matrix (W_Q, W_K, W_V) applied to the same embedding, so they are three different vectors. To make 'specialize' more precise: the separate matrices let the model learn what to match on (query and key) independently of what content to pass on (value)."
+    }
+  ],
+  "summary": "You have the core picture: Q, K, and V play different roles and come from separate learned projections, a lookup in attention is soft rather than exact, and you can do the scaling arithmetic. Two things to fix. First, a head's output is a weighted blend of all the value vectors, not the value of the top-weighted token (q2). Second, the √d_head division keeps the scores from growing with d_head and saturating the softmax; it does not make the weights sum to 1 (q3). Next step: redo the 3-token example by hand with weights [0.70, 0.20, 0.10] and small 2-d value vectors, then compute the blended output. Then try the softmax on a score vector with and without dividing by √d_head, so you can see the saturation."
+}

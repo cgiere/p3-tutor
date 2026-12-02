@@ -1,0 +1,307 @@
+{
+  "run_id": "20261202-003259-attention-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "attention",
+  "topic_hash": "sha256:b481843a41b9a1ffa225d774dfb2f48ba304d8c155a5f81f9d9d0184c4093bc0",
+  "topic_commit": "d5e918161113fce865d8e63d5da3496498e9a6f0",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-02T00:32:59Z",
+  "finished_at": "2026-12-02T00:35:55Z",
+  "claude_version": "2.1.334 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 176406,
+      "num_turns": 23,
+      "tokens": {
+        "input": 40927,
+        "output": 29213,
+        "cache_read": 221310,
+        "cache_write": 67121
+      },
+      "cost_usd_list": 0.589305,
+      "web_searches": 3,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/multi-head-attention-shapes.html",
+        "keys/0002.json",
+        "lessons/0001-one-head-shapes-and-why-many-heads.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "multi-head attention Attention Is All You Need d_k = d_model/h W^O different representation subspaces",
+        "Jay Alammar illustrated transformer multi-head attention",
+        "Are Sixteen Heads Really Better than One? Michel Levy Neubig"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 38100,
+      "num_turns": 12,
+      "tokens": {
+        "input": 8,
+        "output": 4997,
+        "cache_read": 106564,
+        "cache_write": 30692
+      },
+      "cost_usd_list": 0.18341,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 29043,
+      "num_turns": 14,
+      "tokens": {
+        "input": 8,
+        "output": 3808,
+        "cache_read": 105995,
+        "cache_write": 29343
+      },
+      "cost_usd_list": 0.166068,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-quiz-0001-qkv-and-blending.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 9079,
+      "num_turns": 6,
+      "tokens": {
+        "input": 4,
+        "output": 893,
+        "cache_read": 35677,
+        "cache_write": 17561
+      },
+      "cost_usd_list": 0.08275,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 16527,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1860,
+        "cache_read": 68104,
+        "cache_write": 24090
+      },
+      "cost_usd_list": 0.121782,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 14901,
+      "num_turns": 9,
+      "tokens": {
+        "input": 8,
+        "output": 1705,
+        "cache_read": 102726,
+        "cache_write": 24127
+      },
+      "cost_usd_list": 0.123847,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 20622,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 2616,
+        "cache_read": 68010,
+        "cache_write": 24529
+      },
+      "cost_usd_list": 0.131089,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.334"
+    }
+  ],
+  "claude_versions": [
+    "2.1.334"
+  ]
+}

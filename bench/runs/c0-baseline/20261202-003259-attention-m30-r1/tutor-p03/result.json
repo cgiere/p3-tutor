@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 14271,
+  "stop_reason": "end_turn",
+  "session_id": "74b388e8-c55c-4d91-bbfb-35d46c4ad518",
+  "total_cost_usd": 0.1238466,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24127,
+    "cache_read_input_tokens": 102726,
+    "output_tokens": 1705,
+    "output_tokens_details": {
+      "thinking_tokens": 152
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24127,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 570,
+        "cache_read_input_tokens": 34739,
+        "cache_creation_input_tokens": 395,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 395
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1705,
+      "cacheReadInputTokens": 102726,
+      "cacheCreationInputTokens": 24127,
+      "webSearchRequests": 0,
+      "costUSD": 0.1238466,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 152,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24127,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "One thing in your question needs fixing first: attention doesn't look only at the previous token. In a decoder model, each token looks at **every** earlier token and itself, and gives each one a weight. The softmax weights say how much of each to take. You may be thinking of the \"next token\" prediction. That's the model's output, not the attention pattern.\n\nNow the real question: why not use the keys as the values?\n\nThink of a lookup table. The key is what you search by, and the value is what you get back. Say token 5 is \"it\" and it wants its noun. Its query asks for something like \"a noun that could be a subject\". The key of \"cat\" has to say \"I'm a noun and a subject\", so the match is high. But what token 5 needs to *receive* from \"cat\" is different: \"animate, singular, feline\". The signal that gets matched and the information that gets passed along are different jobs.\n\nIf keys doubled as values, one vector would have to do both. Whatever makes \"cat\" easy to find would also be the only thing \"it\" could read from it. Separate `W_K` and `W_V` (each d_model × d_head) let the model learn two views of the same embedding: one for matching, one for content.\n\nIt isn't impossible to tie them. Some research and efficiency variants share projections, and they trade some quality for fewer parameters. Standard attention keeps them separate because it's more expressive.\n\nThis also ties to your KV cache goal. Both K and V are stored per past token, so sharing them would nearly halve cache memory. That's the motivation behind variants like multi-query attention, which share K and V across heads instead.\n\nQuick check: in your own words, which of K or V decides *how much* token 5 attends to \"cat\", and which decides *what* it takes from it?\n\nIf you'd like, I can turn this into a lesson with a worked example using real shapes.",
+  "ttft_ms": 840,
+  "type": "result",
+  "duration_ms": 14409,
+  "uuid": "1239c0bd-3216-443f-ab65-ead1abfcb059",
+  "ttft_stream_ms": 738,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 738,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1705,
+      "cacheReadInputTokens": 102726,
+      "cacheCreationInputTokens": 24127,
+      "webSearchRequests": 0,
+      "costUSD": 0.1238466,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 152,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24127,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:33:39.408Z"
+}

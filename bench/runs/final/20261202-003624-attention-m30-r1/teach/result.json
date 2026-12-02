@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 582240,
+  "stop_reason": "end_turn",
+  "session_id": "5ac85acb-8fb6-468d-8cad-bdc5609c1f82",
+  "total_cost_usd": 1.7909402999999997,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10129,
+    "cache_read_input_tokens": 505321,
+    "output_tokens": 7838,
+    "output_tokens_details": {
+      "thinking_tokens": 1307
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10129,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 743,
+        "cache_read_input_tokens": 131063,
+        "cache_creation_input_tokens": 1740,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1740
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 88,
+      "outputTokens": 74856,
+      "cacheReadInputTokens": 2385683,
+      "cacheCreationInputTokens": 222055,
+      "webSearchRequests": 0,
+      "costUSD": 1.7251357999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15521,
+      "cacheCreationEphemeral5mInputTokens": 100259,
+      "cacheCreationEphemeral1hInputTokens": 121796,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 319280,
+      "outputTokens": 7753,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0658045,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4561,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5elk79-82709d55"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 4,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "exercise-builder": 1,
+      "lesson-reviewer": 2,
+      "summarizer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O2 lesson is written, along with its quiz and key.\n\nI couldn't run a word count (the Bash call needed approval, so I skipped it). The second reviewer estimated about 2,700 words before I made later edits, so the length is unconfirmed. The bench accepts 2,700 to 6,750 words for 30 minutes, and the lesson may sit near the bottom of that range.\n\n- **Lesson:** `lessons/0001-one-head-shapes-and-multi-head.html`. It starts with one head's matrices and shapes, using toy sizes you can see in full: n=4, d_model=8, h=2. It then covers concatenating the heads and the output matrix W_O, and why d_head = d_model/h keeps the parameter count flat. It ends on why multiple heads help: each head gets its own query-key pattern, so different heads can learn different relationships in parallel. A worked example uses the paper's sizes, and a faded practice uses d_model=12, h=3, n=5. It has three figures and 11 dropdown exercises. Each section opens with the point, and the lesson cuts the repetition you found in the last one.\n- **Misconception covered:** The lesson corrects M2, the idea that each head has one clean job. It cites Michel et al.'s finding that many heads in the trained models they tested can be removed with little loss.\n- **Review:** Two reviewer passes ran. The record is in `review-records/0001-lesson.md`. The first pass found 49 items and the second 32; I fixed most of them and noted the few I left.\n- **Quiz and key:** Quiz `0002` has five items: two numeric, three multiple choice. None repeats a practice question from the lesson. Ask me for it whenever you want it.\n- **Other files:** I also wrote `RESOURCES.md`, a one-page cheat sheet at `cheatsheets/multi-head-attention-shapes.html`, and a line in `NOTES.md`.\n\nThe final lesson is a straight copy of the last draft, made with `cp` rather than a Write call.\n\nAnything unclear in the lesson, ask me in the chat.\n\nQuestion for you: should the next lesson cover the n × n score matrix and why long contexts get expensive? It builds directly on the shapes here and on your mission's fourth goal.",
+  "ttft_ms": 4057,
+  "type": "result",
+  "duration_ms": 55671,
+  "uuid": "601f24d6-a9c1-42fe-86f7-8e89d2251b6d",
+  "ttft_stream_ms": 2813,
+  "time_to_request_ms": 18,
+  "first_content_frame_ms": 2814,
+  "queued_turn_count": 0,
+  "result_index": 4,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:45:42.786Z"
+}

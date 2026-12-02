@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "With the future score set to 0, the softmax runs over [2, 1, 0]: exp values 7.39, 2.72, 1 sum to 11.11, so token 3 gets about 0.09. exp(0) = 1, not 0, so the future leaks; only −∞ gives exactly 0. Option a uses the original score 3.0 instead of the replaced 0.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Every token scores against every position, so the matrix has n² entries: 4× the tokens means 16× the entries. Answering 4× treats cost as linear in n; 8× adds instead of multiplying.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Per token: 2 (keys and values) × 32 layers × 8 heads × 128 dims × 2 bytes = 131,072 bytes = 128 KiB. Option a forgets the values, b forgets the layers, d uses 32 heads as if there were no grouped sharing.",
+      "distractors": {}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The cache holds keys and values per K/V head, so grouped-query (or multi-query) attention shrinks it by sharing K/V heads across query heads. FlashAttention cuts score-matrix memory and traffic, not the cache (a). A wider window keeps more keys (c). Reducing query heads does not shrink the cache (d).",
+      "distractors": {}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The window is causal, so the last token scores against its previous 4,096 tokens. Fixed work per token means total cost grows linearly; stacking layers widens reach but not per-layer cost (d). Option b ignores that out-of-window pairs are never scored.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "FlashAttention is exact: it tiles the computation so the n × n matrix never goes to main GPU memory, cutting memory use and traffic while doing the same n² arithmetic. Option a calls it approximate, b describes the KV cache, d describes sparse attention.",
+      "distractors": {}
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Masking, quadratic cost, and the KV cache",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a decoder-only model, how is causal masking applied inside one attention head?",
+      "options": [
+        {"id": "a", "text": "Future positions are zeroed after the softmax, and the remaining weights are left as they are"},
+        {"id": "b", "text": "Future scores are set to -infinity before the softmax, so their weights are 0 and each row still sums to 1"},
+        {"id": "c", "text": "Future tokens' value vectors are zeroed before the weighted sum, and the scores are left as they are"},
+        {"id": "d", "text": "Future tokens are removed from the embeddings before the projections, so no scores are computed for them"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A prompt grows from 4,000 tokens to 16,000 tokens. For one head in one layer, the n x n score matrix is computed over the whole prompt. How many times more entries does the score matrix have at 16,000 tokens than at 4,000?",
+      "unit": "times"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A model generates a reply one token at a time and keeps a KV cache. What does the cache do?",
+      "options": [
+        {"id": "a", "text": "It makes long contexts cheap, because past tokens no longer need any memory once they are processed"},
+        {"id": "b", "text": "It stores each past token's queries, so the model does not recompute the attention weights each step"},
+        {"id": "c", "text": "It stores each past token's keys and values, so each step computes only the new token's projections, at the price of memory that grows with length"},
+        {"id": "d", "text": "It stores the full n x n score matrix, so each step reads the weights directly and skips the softmax"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A model has 32 layers, 8 key/value heads per layer, d_head = 128, and stores the cache in 16-bit numbers (2 bytes each). Both keys and values are cached. How large is the KV cache for one sequence of 4,096 tokens, in MiB? (1 MiB = 1,048,576 bytes.)",
+      "unit": "MiB"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A model has 32 query heads. Grouped-query attention makes groups of 4 query heads share one key/value head. What changes?",
+      "options": [
+        {"id": "a", "text": "There are 8 key/value heads instead of 32, so the KV cache is 4 times smaller while all 32 query heads remain"},
+        {"id": "b", "text": "There are 8 query heads instead of 32, so the score matrix is 4 times smaller while the KV cache stays the same"},
+        {"id": "c", "text": "Each token attends to only 4 earlier tokens, so the cost stops growing quadratically with sequence length"},
+        {"id": "d", "text": "The scores are computed in blocks of 4 tokens, so the n x n matrix is never written to slow GPU memory"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Sliding-window attention and FlashAttention both make attention faster or lighter. Which one changes the numbers the model computes (which tokens each token can attend to), and which one gives the same result as standard attention? Answer in a few words."
+    }
+  ]
+}

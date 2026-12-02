@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: multi-head attention shapes</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } }
+    table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #8884; vertical-align: top; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.88em; }
+  </style>
+</head>
+<body>
+  <h1>Multi-head attention shapes</h1>
+  <p>n = tokens, d_model = model width, h = heads, d_head = d_model / h. From <a href="../lessons/0001-one-head-shapes-and-why-many-heads.html">lesson 1</a>.</p>
+  <table>
+    <thead><tr><th>Object</th><th>Shape</th><th>Example: n=100, d_model=512, h=8</th></tr></thead>
+    <tbody>
+      <tr><td><code>X</code></td><td>n × d_model</td><td>100 × 512</td></tr>
+      <tr><td><code>W_Q, W_K, W_V</code> (per head)</td><td>d_model × d_head</td><td>512 × 64</td></tr>
+      <tr><td><code>Q, K, V</code> (per head)</td><td>n × d_head</td><td>100 × 64</td></tr>
+      <tr><td><code>QKᵀ / √d_head</code>, softmax (per head)</td><td>n × n, rows sum to 1</td><td>100 × 100, 8 of them</td></tr>
+      <tr><td>head output <code>A V</code></td><td>n × d_head</td><td>100 × 64</td></tr>
+      <tr><td>concatenated heads</td><td>n × (h · d_head) = n × d_model</td><td>100 × 512</td></tr>
+      <tr><td><code>W_O</code></td><td>d_model × d_model</td><td>512 × 512</td></tr>
+      <tr><td>layer output</td><td>n × d_model</td><td>100 × 512</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Why many heads:</strong> each head has its own projections (own matching rule) and own softmax (own budget), so different relationships can be learned in parallel and are not averaged; <code>W_O</code> then mixes them. Cost stays about that of one full-width head. Roles are learned, not assigned, and many heads are redundant.</p>
+  <p><strong>Cost to remember:</strong> score entries per layer = h · n², so doubling n quadruples them.</p>
+</body>
+</html>

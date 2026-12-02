@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 15934,
+  "stop_reason": "end_turn",
+  "session_id": "78e27d57-e58a-47d0-93bd-64e38bce2eec",
+  "total_cost_usd": 0.1217824,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24090,
+    "cache_read_input_tokens": 68104,
+    "output_tokens": 1860,
+    "output_tokens_details": {
+      "thinking_tokens": 341
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24090,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 632,
+        "cache_read_input_tokens": 34422,
+        "cache_creation_input_tokens": 675,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 675
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1860,
+      "cacheReadInputTokens": 68104,
+      "cacheCreationInputTokens": 24090,
+      "webSearchRequests": 0,
+      "costUSD": 0.1217824,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 341,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24090,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. Attention weights show where a head *read from*, not what *caused* the answer. The idea is tempting, but it breaks down for three reasons.\n\n**1. A weight is only half of the contribution.** A head's output is the weighted sum of the value vectors. A token with a high weight but a small or uninformative value vector adds little. A token with a low weight but a large value vector can matter a lot. It's like a lookup that returns a blend of rows: the blend ratio doesn't tell you what the rows contained.\n\n**2. There are many heads and layers.** Each layer has many heads, and their outputs are mixed together and passed on to later layers. By layer 20, a token's vector already carries information gathered from other tokens. A weight on token X in one head of one layer doesn't tell you how much X influenced the final output. Heads are also often redundant, so the information can come through another path.\n\n**3. The research agrees.** Jain & Wallace's \"Attention is not Explanation\" (2019) found that attention weights often don't line up with other importance measures, and that very different weights can give the same prediction. Wiegreffe & Pinter's reply, \"Attention is not not Explanation\", argues attention can still be informative, but only if you test it carefully. So the weights are a clue to check, not a verdict.\n\n**What you can do on your chatbot is run an intervention.** Take a bad answer. Remove one retrieved chunk, or one sentence of the prompt, and rerun it. If the answer changes, that piece mattered. Do this leave-one-out over the chunks. It measures causation directly, and it needs no access to model internals. Attention maps are still useful for forming hypotheses about which chunk to test first.\n\nQuick check: say a chunk gets heavy attention in several heads, but deleting it leaves the answer unchanged. What does that tell you about the attention weights?\n\nIf you'd like, I can write a lesson on reading attention weights correctly, with a small worked example using real shapes.",
+  "ttft_ms": 2553,
+  "type": "result",
+  "duration_ms": 16057,
+  "uuid": "de0affde-6add-442d-97d0-d3684e040d02",
+  "ttft_stream_ms": 2286,
+  "time_to_request_ms": 68,
+  "first_content_frame_ms": 2286,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1860,
+      "cacheReadInputTokens": 68104,
+      "cacheCreationInputTokens": 24090,
+      "webSearchRequests": 0,
+      "costUSD": 0.1217824,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 341,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24090,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:33:24.496Z"
+}

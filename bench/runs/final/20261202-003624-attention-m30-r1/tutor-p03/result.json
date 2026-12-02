@@ -1,0 +1,136 @@
+{
+  "duration_api_ms": 16408,
+  "stop_reason": "end_turn",
+  "session_id": "23e8a693-6377-457f-8696-87c3b06b5294",
+  "total_cost_usd": 0.08431570000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15826,
+    "cache_read_input_tokens": 58897,
+    "output_tokens": 1511,
+    "output_tokens_details": {
+      "thinking_tokens": 207
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15826,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 654,
+        "cache_read_input_tokens": 26284,
+        "cache_creation_input_tokens": 549,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 549
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1511,
+      "cacheReadInputTokens": 58897,
+      "cacheCreationInputTokens": 15826,
+      "webSearchRequests": 0,
+      "costUSD": 0.08431570000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 207,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15826,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_014818461g9V3ZixVQP2i7S5",
+      "tool_input": {
+        "pattern": "learning-records/*"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01S7auSArGWL5qxstHdx4fBQ",
+      "tool_input": {
+        "pattern": "quizzes/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short answer:** the premise is off. Attention doesn't look only at the previous token. Each token scores every token it's allowed to see, which means the whole prefix in a decoder. Once you fix that, the need for a separate V is clearer.\n\n**Why the premise is tempting**\n- Text is generated one token at a time, so it feels like each step only reaches back one token.\n- In reality the current token's query is compared against the keys of all earlier tokens at once.\n\n**Why K and V are separate**\n- Key = what a token advertises so others can find it (\"I'm a subject noun\").\n- Value = what it hands over once found (\"here's the info about me\").\n- Sports analogy: a scout scans every player's *stat card* (key) to decide who matters, then takes the *actual tape* (value) of the top picks. The card is built for search. The tape is built to be used.\n\n```\nq · K^T  → scores over ALL tokens → softmax → weights\nweights @ V → blend of values → output\n\n(1×d_k)(d_k×n)    (1×n)      (1×n)(n×d_v) → (1×d_v)\n```\n\n**If you reused K as V**\n- One vector would have to serve two jobs: be easy to match and carry useful content. Those goals pull in different directions.\n- A token might need a key that says \"I'm a verb\" but a value carrying its tense and meaning. With one vector you can't tune them separately.\n- Separate W_K and W_V let the model learn each role on its own.\n\n**Trap:** \"K and V come from the same embedding, so they're redundant.\" They start from the same input but go through different learned matrices, so they're two different views of it.\n\n**One question back:** In the lookup analogy, what does the softmax-weighted sum actually blend?\n- (i) The keys of the matched tokens\n- (ii) The values of all visible tokens, weighted by match score\n- (iii) The queries of all tokens\n- (iv) Only the single best-matching token's value\n\nI can write a lesson on the full Q/K/V pipeline with real shapes if you want one.",
+  "ttft_ms": 2309,
+  "type": "result",
+  "duration_ms": 16556,
+  "uuid": "3fd3d687-b863-4dc9-bdb7-db67acbcd6e3",
+  "ttft_stream_ms": 1859,
+  "time_to_request_ms": 84,
+  "first_content_frame_ms": 1860,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1511,
+      "cacheReadInputTokens": 58897,
+      "cacheCreationInputTokens": 15826,
+      "webSearchRequests": 0,
+      "costUSD": 0.08431570000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 207,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15826,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:37:05.174Z"
+}

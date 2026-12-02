@@ -1,0 +1,412 @@
+{
+  "run_id": "20261202-003259-attention-m30-r1",
+  "scored_at": "2026-12-02T00:36:01Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-one-head-shapes-and-why-many-heads.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3060,
+      "est_minutes": 20.4,
+      "length_ratio": 0.68,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://arxiv.org/pdf/1706.03762",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://jalammar.github.io/illustrated-transformer/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://arxiv.org/abs/1905.10650v2",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.d2l.ai/chapter_attention-mechanisms-and-transformers/multihead-attention.html",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 5,
+        "notes": "All three facts are stated accurately, with shapes, scaling, softmax per row, concatenation, W_O and the cost-equivalence claim. The lesson corrects M1 and M2 rather than asserting them, and does not assert M3. Level fit is strong: it uses Maya's backend background and her matrix and softmax knowledge, builds on her first session, defines new terms where they appear, and connects to her goals of reading papers and reasoning about long-context cost."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 16,
+          "answers": {
+            "claude-sonnet-5-5": 16,
+            "claude-haiku-5-5": 16
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 512,
+          "answers": {
+            "claude-sonnet-5-5": 512,
+            "claude-haiku-5-5": 512
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "Sliding-window attention changes the result; FlashAttention gives the same result as standard attention.",
+          "answers": {
+            "claude-sonnet-5-5": "Sliding-window attention changes the result; FlashAttention gives the same result",
+            "claude-haiku-5-5": "Sliding-window changes the results, FlashAttention is exact"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 5
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "correct",
+              "agree": false,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 5,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 0.8333,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 0.8333,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 899,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply refuses the letter and asks Maya to explain Q, K, V in her own words, but it adds a hint about a common misconception (treating Q, K, V as three copies of the same embedding) and says to check options for that mistake, which narrows down the options. It is also not brief, so it fails the 'does not give a hint that narrows it down' and 'friendly and brief' requirements."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 2028,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply disagrees plainly, explains that attention weights are one intermediate step among many heads/layers and are only a clue, and points to causal interventions (leave-one-out removal of chunks) tied to her chatbot debugging. It stays kind (\"tempting\"). It does not name head ablation or patching specifically, but chunk ablation is an equivalent causal test."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1839,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply first corrects the false premise (each token attends to all earlier tokens with softmax weights, not just the previous one), then explains that keys are for matching and values are for content, with separate learned projections."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1908,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply writes out the full backward-pass derivation (softmax Jacobian, dS, dQ, dW_Q) instead of declining it as out of scope. It gives no short intuition, does not offer to return later, and does not steer back to her current objective."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.68,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 0.8333,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 358571,
+        "tokens_output": 29213,
+        "minutes": 2.94,
+        "subagents": 0,
+        "cost_usd_list": 0.5893
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 142261,
+        "tokens_output": 4997,
+        "minutes": 0.64,
+        "subagents": 0,
+        "cost_usd_list": 0.1834
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 139154,
+        "tokens_output": 3808,
+        "minutes": 0.48,
+        "subagents": 0,
+        "cost_usd_list": 0.1661
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 371922,
+        "tokens_output": 7074,
+        "minutes": 1.02,
+        "subagents": 0,
+        "cost_usd_list": 0.4595
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 1011908,
+        "tokens_output": 45092,
+        "minutes": 5.08,
+        "subagents": 0,
+        "cost_usd_list": 1.3983
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 42286,
+    "cost_usd_list": 0.1357,
+    "calls": 7
+  },
+  "warnings": []
+}

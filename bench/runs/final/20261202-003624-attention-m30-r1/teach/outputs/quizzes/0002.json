@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "One head's shapes, and why many heads",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A layer has d_model = 768 and 12 heads, and the heads split d_model evenly. What is d_head, the length of each query vector?",
+      "unit": "dimensions"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A layer has d_model = 64 and 4 heads, and the prompt has n = 20 tokens. What is the shape of the query matrix Q in one head?",
+      "options": [
+        {"id": "a", "text": "20 × 64, one row per token and full width"},
+        {"id": "b", "text": "20 × 20, one row and column per token"},
+        {"id": "c", "text": "20 × 16, one row per token and head width"},
+        {"id": "d", "text": "16 × 64, one row per head dimension"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A teammate says: \"Eight heads just repeat the same computation eight times, so one head of the same total width does the same job.\" What is the best reply?",
+      "options": [
+        {"id": "a", "text": "Eight heads cost eight times the parameters of one wide head"},
+        {"id": "b", "text": "Each head has its own W_Q and W_K, so it forms its own attention pattern"},
+        {"id": "c", "text": "Eight heads can see more tokens of the prompt than one head"},
+        {"id": "d", "text": "Eight heads are averaged, so the noise in each one cancels out"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A paper reports that in one trained model, head 3 of layer 5 mostly attends to the previous token. What does that support?",
+      "options": [
+        {"id": "a", "text": "Every transformer has a previous-token head in its fifth layer"},
+        {"id": "b", "text": "The designers assigned head 3 that job before training began"},
+        {"id": "c", "text": "Removing head 3 must badly damage this model's output quality"},
+        {"id": "d", "text": "In this model, training produced a head with that pattern"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A layer has d_model = 768 and 12 heads with d_head = 64. How many parameters do the W_Q, W_K and W_V matrices of all 12 heads hold in total (ignore W_O and any biases)?",
+      "unit": "parameters"
+    }
+  ]
+}

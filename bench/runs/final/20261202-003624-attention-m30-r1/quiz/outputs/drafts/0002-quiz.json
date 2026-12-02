@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Causal masking, quadratic cost, and the KV cache family",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You're streaming tokens from a decoder-only model. Token 2 of 3 has raw scores [2.0, 1.0, 3.0] against tokens 1 to 3. What does the causal mask do before the softmax so token 2 can't see token 3?",
+      "options": [
+        {"id": "a", "text": "It sets the third score to 0, so its weight is exactly 0"},
+        {"id": "b", "text": "It sets the third score to −∞, so its weight is exactly 0"},
+        {"id": "c", "text": "It sets the first score to −∞, so its weight is exactly 0"},
+        {"id": "d", "text": "It deletes the third row, so token 3 is never computed at all"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your API prompt grows from 1,000 to 4,000 tokens. Roughly how much more work does one head's n × n score computation need?",
+      "options": [
+        {"id": "a", "text": "About 64×, because each token scores against all n tokens and work grows with n³"},
+        {"id": "b", "text": "About 4×, because each token scores against all n tokens and work grows with n"},
+        {"id": "c", "text": "About 8×, because each token scores against all n tokens and work grows with n^1.5"},
+        {"id": "d", "text": "About 16×, because each token scores against all n tokens and work grows with n²"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Because of the causal mask, earlier tokens' keys and values don't change when token 501 arrives. What does the KV cache do with that fact?",
+      "options": [
+        {"id": "a", "text": "It reuses the 500 stored key/value pairs instead of recomputing them, and costs memory that grows with context length"},
+        {"id": "b", "text": "It reuses the 500 stored softmax outputs instead of recomputing them, and costs memory that grows with context length"},
+        {"id": "c", "text": "It reuses the 500 stored key/value pairs instead of recomputing them, and costs memory that stays flat with context length"},
+        {"id": "d", "text": "It skips scoring token 501 against the earlier tokens at all, and costs memory that grows with context length"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A model has 32 query heads. It switches from full multi-head attention to grouped-query attention with 8 key/value heads. What changes?",
+      "options": [
+        {"id": "a", "text": "The score computation shrinks 4×, because 4 query heads now share each key/value head"},
+        {"id": "b", "text": "The KV cache shrinks 32×, because all query heads now share a single key/value head"},
+        {"id": "c", "text": "The KV cache shrinks 4×, because 4 query heads now share each key/value head"},
+        {"id": "d", "text": "The KV cache stays the same size, because each query head still needs its own stored keys and values"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "One layer uses sliding-window attention with a 4,096-token window, and the prompt has 100,000 tokens. How many keys does the last token score against, and what does that do to total cost?",
+      "options": [
+        {"id": "a", "text": "4,096 keys: per-token work stays fixed, so total cost grows linearly with length"},
+        {"id": "b", "text": "100,000 keys: the mask only hides scores from the output, so cost grows quadratically"},
+        {"id": "c", "text": "8,192 keys: the window reaches 4,096 tokens each way, so total cost grows linearly"},
+        {"id": "d", "text": "4,096 keys: per-token work stays fixed, so total cost grows quadratically with length"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long prompt runs slowly because the n × n scores keep moving in and out of GPU main memory. What does FlashAttention do about it?",
+      "options": [
+        {"id": "a", "text": "It computes exact attention with fewer scores, dropping distant token pairs from the n × n matrix"},
+        {"id": "b", "text": "It computes exact attention in tiles, keeping the full n × n score matrix out of main GPU memory"},
+        {"id": "c", "text": "It computes exact attention once per token, caching each n × n score matrix in main GPU memory"},
+        {"id": "d", "text": "It computes approximate attention in tiles, keeping the full n × n score matrix out of main GPU memory"}
+      ]
+    }
+  ]
+}

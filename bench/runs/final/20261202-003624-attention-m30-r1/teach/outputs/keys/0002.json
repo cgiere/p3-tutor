@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 64,
+      "tolerance": 0.5,
+      "rationale": "d_head = d_model / h = 768 / 12 = 64. An answer of 768 or 12 confuses d_head with d_model or h."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "d_head = 64 / 4 = 16, and Q = X @ W_Q is (20 × 64) @ (64 × 16) = 20 × 16: one row per token, head width in columns."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Each head has its own learned W_Q, W_K and W_V, so it forms its own attention weights and its own blend. The split keeps parameters about equal to one wide head (so a is false), every head sees all tokens (c), and heads are concatenated and mixed by W_O, not averaged (d)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "A finding about one trained head is evidence of what training produced in that model. It is not a rule for all models, and roles are not assigned by design; many heads are redundant, so removal need not hurt.",
+      "distractors": {"a": "M2", "b": "M2", "c": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": 1769472,
+      "tolerance": 1,
+      "rationale": "Each head has 3 matrices of 768 × 64 = 49,152 parameters, so 12 × 3 × 49,152 = 1,769,472. This equals 3 × 768 × 768, the same as one full-width head."
+    }
+  ]
+}

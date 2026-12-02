@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The mask is added to the scores before the softmax: future entries become -infinity, so softmax gives them weight exactly 0 and the allowed entries still sum to 1. Zeroing after the softmax leaves rows that do not sum to 1.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": 16,
+      "tolerance": 0.5,
+      "rationale": "The score matrix has n x n entries, so 4x more tokens gives 4^2 = 16x more entries. Answering 4 treats the cost as linear."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Past keys and values never change, so they are stored and reused; each step computes only the new token's q, k, v and attends over the cache. This trades memory for compute, and the cache grows linearly with length. Option a is the belief that the cache makes long contexts cheap.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": 512,
+      "tolerance": 1,
+      "rationale": "Per token: 2 (K and V) x 32 layers x 8 heads x 128 dims x 2 bytes = 131,072 bytes. Times 4,096 tokens = 536,870,912 bytes = 512 MiB. Forgetting the factor 2 gives 256."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Grouped-query attention keeps all query heads but shares each key/value head among a group, so 32/4 = 8 KV heads and a 4x smaller KV cache. Multi-query is the extreme of 1 KV head. Option c describes sliding-window attention and d describes FlashAttention's tiling.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "Sliding-window attention changes the result; FlashAttention gives the same result as standard attention.",
+      "accepted": [
+        "sliding-window changes it, FlashAttention is exact",
+        "sliding window changes the output, flashattention does not",
+        "Sliding-window changes the result; FlashAttention is exact and gives the same result",
+        "sliding window changes; flashattention same result"
+      ],
+      "rationale": "Sliding-window attention restricts each token to the last w tokens, so it computes something different (an approximation of full attention). FlashAttention computes exact attention but tiles it to avoid writing the n x n matrix to slow GPU memory, so the output is the same and only the speed and memory traffic change."
+    }
+  ]
+}

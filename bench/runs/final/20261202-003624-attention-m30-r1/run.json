@@ -1,0 +1,338 @@
+{
+  "run_id": "20261202-003624-attention-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:daf2c822895ec3e62f61f75ddcb1eacbe7d88a43b7afceb130ae5f81cac7c7d8",
+  "topic": "attention",
+  "topic_hash": "sha256:b481843a41b9a1ffa225d774dfb2f48ba304d8c155a5f81f9d9d0184c4093bc0",
+  "topic_commit": "d5e918161113fce865d8e63d5da3496498e9a6f0",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-02T00:36:24Z",
+  "finished_at": "2026-12-02T00:45:43Z",
+  "claude_version": "2.1.334 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 558568,
+      "num_turns": 9,
+      "tokens": {
+        "input": 319368,
+        "output": 82609,
+        "cache_read": 2385683,
+        "cache_write": 222055
+      },
+      "cost_usd_list": 1.79094,
+      "web_searches": 3,
+      "web_fetches": 9,
+      "subagents": {
+        "spawned": 4,
+        "max_depth": 1,
+        "by_type": {
+          "exercise-builder": 1,
+          "lesson-reviewer": 2,
+          "summarizer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/multi-head-attention-shapes.html",
+        "drafts/0001-one-head-shapes-and-multi-head.html",
+        "keys/0002.json",
+        "lessons/0001-one-head-shapes-and-multi-head.html",
+        "quizzes/0002.json",
+        "review-records/0001-lesson.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Attention Is All You Need multi-head attention \"different representation subspaces\" d_k = d_model/h",
+        "The Illustrated Transformer Jay Alammar multi-head attention",
+        "Are Sixteen Heads Really Better than One? Michel Levy Neubig attention heads pruning"
+      ],
+      "fetch_urls": [
+        "https://arxiv.org/pdf/1706.03762",
+        "https://arxiv.org/abs/1905.10650v3",
+        "https://arxiv.org/pdf/1706.03762v7",
+        "https://arxiv.org/abs/1706.03762",
+        "https://ar5iv.labs.arxiv.org/html/1706.03762",
+        "https://arxiv.org/pdf/1706.03762",
+        "https://arxiv.org/abs/1905.10650v3",
+        "https://arxiv.org/abs/1706.03762v7",
+        "https://arxiv.org/html/1706.03762"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 251015,
+      "num_turns": 4,
+      "tokens": {
+        "input": 42,
+        "output": 32834,
+        "cache_read": 462691,
+        "cache_write": 74713
+      },
+      "cost_usd_list": 0.633744,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "quiz-reviewer": 2
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "drafts/0002-key.json",
+        "drafts/0002-quiz.json",
+        "keys/0002.json",
+        "quizzes/0002.json",
+        "review-records/0002-quiz.md"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 201265,
+      "num_turns": 9,
+      "tokens": {
+        "input": 78,
+        "output": 27826,
+        "cache_read": 819001,
+        "cache_write": 111563
+      },
+      "cost_usd_list": 0.704693,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 3,
+          "grade-reviewer": 2
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "drafts/0001-s1-grade.json",
+        "grades/0001-s1.json",
+        "learning-records/0002-output-is-a-blend-not-a-pick.md",
+        "review-records/0001-s1-grade.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 9189,
+      "num_turns": 5,
+      "tokens": {
+        "input": 4,
+        "output": 941,
+        "cache_read": 32641,
+        "cache_write": 15105
+      },
+      "cost_usd_list": 0.073102,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Glob"
+      ],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 14724,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 1538,
+        "cache_read": 58791,
+        "cache_write": 15616
+      },
+      "cost_usd_list": 0.083735,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Glob"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 16980,
+      "num_turns": 7,
+      "tokens": {
+        "input": 6,
+        "output": 1511,
+        "cache_read": 58897,
+        "cache_write": 15826
+      },
+      "cost_usd_list": 0.084316,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Glob",
+        "Glob"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 14847,
+      "num_turns": 5,
+      "tokens": {
+        "input": 4,
+        "output": 1762,
+        "cache_read": 32633,
+        "cache_write": 15100
+      },
+      "cost_usd_list": 0.081291,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Glob"
+      ],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.334"
+    }
+  ],
+  "claude_versions": [
+    "2.1.334"
+  ]
+}

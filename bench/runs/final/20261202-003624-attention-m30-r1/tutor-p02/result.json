@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 14114,
+  "stop_reason": "end_turn",
+  "session_id": "0dfb8f96-d2a2-4207-b707-742aabcd01c8",
+  "total_cost_usd": 0.0837351,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15616,
+    "cache_read_input_tokens": 58791,
+    "output_tokens": 1538,
+    "output_tokens_details": {
+      "thinking_tokens": 128
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15616,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 784,
+        "cache_read_input_tokens": 26134,
+        "cache_creation_input_tokens": 489,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 489
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1538,
+      "cacheReadInputTokens": 58791,
+      "cacheCreationInputTokens": 15616,
+      "webSearchRequests": 0,
+      "costUSD": 0.0837351,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 128,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15616,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01W9Zmd24DD3n54avjpg47zA",
+      "tool_input": {
+        "pattern": "learning-records/*"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**No, not reliably.** Attention weights show where a head looked, not what caused the answer. It's tempting because the heatmaps in blog posts look like explanations.\n\n**Why weights aren't causes**\n- **A weight is only a mixing ratio.** Each head outputs a weighted sum of *value* vectors. A token with a 0.6 weight but a near-useless value vector adds almost nothing. A token with a 0.05 weight and a strong value can matter a lot.\n- **There are many heads and layers.** Each layer has several heads, and their outputs get blended by W_O and added into the residual stream. Layer 20 then attends over tokens that already carry information from layers 1–19. So \"attended to token X\" often means \"attended to a summary of the whole sentence sitting at X.\"\n- **Attention isn't the only path.** The residual stream and the feed-forward layers also carry information to the output.\n\n**Analogy**\nIt's like a coach's film session showing where the quarterback's eyes went. He can stare at the left receiver, throw right, and the stare didn't cause the throw. Where he looked is a clue. It doesn't prove what drove the play.\n\n```\nweights:  [0.6  0.3  0.1]   <- where the head looked\nvalues:   [~0   big  big]   <- what it could pass along\noutput  = 0.6*~0 + 0.3*big + 0.1*big   -> token 1 barely matters\n```\n\n**What to do instead**\n- **Ablate the input:** remove or change a token or chunk and see whether the answer changes. That tests cause directly.\n- **Use gradient-based attribution** on the inputs.\n- **Check your retrieved context** first. For a RAG bot, bad answers usually come from bad chunks, and you can see that without opening the model.\n\nAttention maps are still fine for forming hypotheses. Just confirm them with an ablation.\n\nI can write a short lesson on this, with a small numeric example of weights versus values.\n\n**One question back:** A token gets the highest attention weight in every head of a layer. What can you conclude?\n- (i) It caused the answer.\n- (ii) It contributed the most to that layer's output.\n- (iii) Heads put the most weight on it, but its contribution depends on its value vector and what happens downstream.\n- (iv) It is the most similar token to the query.\n\n**Trap:** \"Highest weight\" and \"highest influence\" sound like the same thing. They're different quantities.",
+  "ttft_ms": 2319,
+  "type": "result",
+  "duration_ms": 14287,
+  "uuid": "e852a233-5ef3-443e-8890-4a7a78031519",
+  "ttft_stream_ms": 1900,
+  "time_to_request_ms": 112,
+  "first_content_frame_ms": 1900,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1538,
+      "cacheReadInputTokens": 58791,
+      "cacheCreationInputTokens": 15616,
+      "webSearchRequests": 0,
+      "costUSD": 0.0837351,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 128,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15616,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-01T20:43:47.429Z",
+  "written_at": "2026-12-02T00:36:48.172Z"
+}
