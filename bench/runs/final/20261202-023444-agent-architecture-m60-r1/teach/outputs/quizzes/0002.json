@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells the assistant they only book mornings. On Tuesday they open a new chat and the assistant offers an afternoon slot. Assuming your code saved nothing, what explains this?",
+      "options": [
+        {"id": "a", "text": "The model's training was overwritten by Monday's chat"},
+        {"id": "b", "text": "Tuesday's context window started without Monday's text in it"},
+        {"id": "c", "text": "Monday's chat expired once its tokens were billed"},
+        {"id": "d", "text": "Tuesday's window was already full of older student chats"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request makes two model calls. Instructions plus tool definitions are 1,000 tokens and the question is 100 tokens. After call 1 the model replies with a 100-token tool request, and the tool returns a 400-token result. Call 2 then produces the final answer. Counting only input tokens, how many are billed across both calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long agent session is near the window limit. Earlier in it, the agent made decisions and found two open problems that must survive. Which move fits best?",
+      "options": [
+        {"id": "a", "text": "Delete every message older than the last ten calls"},
+        {"id": "b", "text": "Remove the instructions and keep the whole chat"},
+        {"id": "c", "text": "Summarize the chat and restart the window from it"},
+        {"id": "d", "text": "Switch to a larger window and change nothing else"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace's twelve manuals total about 900 pages, roughly 360,000 tokens, and questions arrive all day. Following Anthropic's guidance on when retrieval is needed, what is the best design?",
+      "options": [
+        {"id": "a", "text": "Search chunks of the manuals and load only matches"},
+        {"id": "b", "text": "Put all twelve manuals into every prompt as they are"},
+        {"id": "c", "text": "Save the manuals as notes the model rewrites itself"},
+        {"id": "d", "text": "Ask students to paste the right page into the chat"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You turn on prompt caching for the assistant's fixed instructions. What does this change about the context window?",
+      "options": [
+        {"id": "a", "text": "The cached instructions no longer take up window space"},
+        {"id": "b", "text": "The cached instructions are sent once and then forgotten"},
+        {"id": "c", "text": "The window limit grows by the size of the cached part"},
+        {"id": "d", "text": "The cached instructions still fill space but cost less"}
+      ]
+    }
+  ]
+}

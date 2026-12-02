@@ -1,0 +1,31 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each session starts with an empty window; nothing from Monday is there unless code saved it and loaded it back. The model's weights do not change from chats, so a is wrong."
+    },
+    {
+      "id": "q2",
+      "answer": 2700,
+      "tolerance": 0,
+      "rationale": "Call 1 input = 1,000 + 100 = 1,100. Call 2 input = 1,100 + 100 (tool request) + 400 (result) = 1,600. Total = 2,700. An answer of 1,600 counts only the last call; billing is the sum of every call's input."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Compaction summarizes a conversation nearing the limit and restarts the window with the summary, keeping decisions and open problems. Deleting old messages loses them; a larger window does not fix context rot or cost."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The knowledge base is over about 200,000 tokens, so including it all is not an option; chunk search puts only relevant pieces in the window."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Per the Claude docs, cached prompt prefixes still occupy the context window; caching changes what you pay, not whether the tokens count."
+    }
+  ]
+}
