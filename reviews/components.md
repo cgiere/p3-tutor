@@ -25,7 +25,7 @@ An example of a finished entry:
 - Purpose: Tutor needs this for shaping content and how it is delivered.
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: The writing is more concise and the analogies don't feel forced. 
-- Kept in final: TODO
+- Kept in final: yes
 
 ### tutor
 
@@ -34,7 +34,7 @@ An example of a finished entry:
 - Purpose: Deliver concepts with brevity and intention.
 - With and without: reviews/c1-skills.md, Round 3 (without) and Round 4 (with)
 - Review: Keeps the language direct and organizes learning mechanisms into succinct diagrams and mcq questions.
-- Kept in final: TODO
+- Kept in final: yes
 
 ### quiz
 
@@ -43,7 +43,7 @@ An example of a finished entry:
 - Purpose: Assess the learner quickly by directly covering topics.
 - With and without: reviews/c1-skills.md, Round 7 (without) and Round 8 (with)
 - Review: Quizzes are quick and to the point with all questions being mcq.
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grade
 
@@ -52,7 +52,7 @@ An example of a finished entry:
 - Purpose: Give the learner direct feedback that is brief and informative.
 - With and without: reviews/c1-skills.md, Round 8 (without) and Round 9 (with)
 - Review: Limits the feedback to under 200 characters and cuts down on fragmented phrasing so it reads better.
-- Kept in final: TODO
+- Kept in final: yes
 
 ### quiz-reviewer
 
@@ -61,7 +61,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### lesson-reviewer
 
@@ -70,7 +70,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grade-reviewer
 
@@ -79,7 +79,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 4 (without) and Round 5 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### summarizer
 
@@ -88,7 +88,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### exercise-builder
 
@@ -97,7 +97,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grader
 
@@ -106,7 +106,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/final.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### progress
 
@@ -115,4 +115,4 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/final.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
