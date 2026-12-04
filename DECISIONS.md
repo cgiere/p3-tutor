@@ -119,4 +119,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-
+I compared the final configuration against c1-skills on 10-minute and 60-minute lessons, scoring level_fit, blind-review identifiability, adherence to the 0.60 length target, and cost per minute. Final cost about 4.5× more per minute at both lengths (304k vs 68k at 10 minutes, 150k vs 34k at 60), and that ratio is the one number that settles the cost question. Its only level_fit difference was at 10 minutes, where it scored 4.5 against c1-skills' 4.0, and that 0.5 gap sits exactly on the section 4 boundary. I could also pick out final in blind review in 2 of 2 cases at both lengths, so its ratings may be biased. Both configs missed the 0.60 length target at 60 minutes, so those cells can't support a clean comparison. The outcome the PREREG.md rule points to is inconclusive: the study showed no quality benefit that would justify final's cost, but it doesn't rule one out.

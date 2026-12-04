@@ -44,5 +44,125 @@
       "picked_at": "2026-12-02T22:00:51Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-04T21:06:28Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "I like the left better since it is the clear config that I made. It is personalized to my liking and there doesn't seem to be added and unneeded wordiness. The writing style is more to the point."
+        },
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "Same with this one, I know the left is the config I personalized and it shows."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.86,
+          0.653
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.538,
+          0.532
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          677936,
+          578720
+        ],
+        "output": [
+          28834,
+          28455
+        ],
+        "minutes": [
+          3.04,
+          2.83
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.607349,
+          0.559464
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          3122849,
+          4068633
+        ],
+        "output": [
+          117211,
+          121579
+        ],
+        "minutes": [
+          11.42,
+          12.86
+        ],
+        "subagents": [
+          7,
+          6
+        ],
+        "cost": [
+          2.314344,
+          2.423465
+        ]
+      }
+    }
+  }
 }

@@ -374,5 +374,137 @@
       "picked_at": "2026-12-02T22:05:57Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-04T21:12:44Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 24
+    },
+    "ties": 0,
+    "non_tie": 24,
+    "p_value": 0.0,
+    "could_tell": {
+      "yes": 17,
+      "pairs": 24,
+      "share": 0.7083
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "The left one fits me better since the writing style seems more relaxed."
+        },
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "The answer is shorter but achieves the same result in my mind."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 22,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          135289,
+          138097,
+          134195,
+          136416
+        ],
+        "output": [
+          3675,
+          3666,
+          3733,
+          3782
+        ],
+        "minutes": [
+          0.44,
+          0.43,
+          0.42,
+          0.45
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.164715,
+          0.164396,
+          0.165558,
+          0.168032
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          907882,
+          993176,
+          1157453,
+          926461
+        ],
+        "output": [
+          25367,
+          25966,
+          28141,
+          25920
+        ],
+        "minutes": [
+          2.91,
+          2.95,
+          4.01,
+          3.62
+        ],
+        "subagents": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "cost": [
+          0.667452,
+          0.675572,
+          0.729885,
+          0.667665
+        ]
+      }
+    }
+  }
 }
