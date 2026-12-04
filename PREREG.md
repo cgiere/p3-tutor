@@ -119,7 +119,14 @@ Which row of the table in section 4 is it?
 Did the lessons meet their lengths, and what did the cost per minute of lesson do?
 What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+| config | minutes | level_fit mean (range) | length ratio (on length?) | tokens per estimated minute | final's blind share | 
+|---|---:|---|---|---|---|
+| c1-skills | 10 | 4            | 0.76 yes | 68k  |  —  |
+| c1-skills | 60 | 4            | 0.52 no  | 34k  |  —  |
+| final     | 10 | 4.5 (4 to 5) | 0.76 yes | 304k | 2/2 |
+| final     | 60 | 4            | 0.45 no  | 150k | 2/2 |
+
+The one level_fit difference is seen in the final 10 minute runs where one of the two runs scored a 5. Both of the 60-minute cells miss their length targets of 0.60. To help mitigate cells that miss, in the future I could create another subagent "length-analyzer" that is checking the output after every run and is working with the other agents to ensure the 0.60 threshold is always met. The final's blind share is met 2/2 for both 10 and 60 minutes, which is a blinding threat since I could tell 2 of the 2 for both 10 and 60 minutes. Row 4 meets the criteria outlined in section 4 since there is a difference of -0.5 for final in the level_fit from 4.5 to 4.0, whereas level_fit stays at 4.0 for c1-skills. This sits right at the boundary outlined in section 4. Row 1 fails on direction, row 2 fails on the overlapping ranges, and row 3 fails because 0.5 isn't less than the delta. However, row 4 is inconclusive. As previously stated, the 60-minute cells for c1-skills and final both did not meet their thresholds. Per-minute cost is computed from the length ratio, so it can't be used to explain that ratio. The drop at 60 more likely reflects fixed costs spread over more minutes. At 10 minutes: 304k / 68k ≈ 4.5×. At 60 minutes: 150k / 34k ≈ 4.4×. The ratio stayed about the same. Final costs roughly four and a half times as much per minute as c1-skills at both lengths. Both per-minute costs fell by about half between 10 and 60 minutes (304k to 150k, and 68k to 34k), so the gap between them closed at the same rate. So final's overhead doesn't grow faster than length. Going back to the previously mentioned subagent that I would add "length-analyzer", I could have this subagent run more than two passes for each cell to help make the study more conclusive. The reader should conclude that: Final cost about 4.5× more than c1-skills at both lengths, and the study did not show a quality benefit that would justify it. The single level_fit difference sits at the decision boundary and is inconclusive. Final was also identifiable in blind review, so its ratings may be biased, and both configs missed the length target at 60 minutes. The evidence neither supports adopting final nor rules out a real benefit.
 
 ---
 

@@ -55,7 +55,7 @@ There were actually no improvements in my own ratings for the lesson, even thoug
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+Every component in final was kept because I originally thought each piece would make the model stronger. I did not use a rule to keep or drop items. I should have trusted my instinct based on the qualitative output. I think I should have dropped the grader after round 2 of final. The wording in the grading seemed almost identical to me between rounds on all questions from Q1 to Q6 however the grade verdict agreement was 1.0 before the grader. I expected the grader to add more dimensionality to the feedback but it makes sense that it didn't since the score after was also 1.0 so the output was already at its maximum.
 
 ---
 
@@ -76,7 +76,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+The final teach runs beat the baseline on the two pairs of outputs given from each so my blind preference matched my open reviews. The final quiz runs beat the baseline on the two pairs of outputs which was unsurprising since I had added a preference for having all questions be mcq in my rounds reviewing the quizzes. The final grading runs beat the baseline on all 24 pairs of outputs. This was also not a surprising result since I could tell which of the feedbacks presented were the ones I prefered: these were the shorter, more straightforward respones. Therefore, this didn't seem like a truly blind comparison. Lastly, the tutor results were the most surprising since baseline beat the final 11 to 1 on the 12 pairs presented to me. This was a blind comparison as I could not tell the final version from the baseline. The 11 picks from the baseline shared a writing style to me that edged out the final versions. At the time of reading these pairings, the style was more relaxed and straight to the point. My open review gave final's tutor a 5 and 4. However, I think the I preferred the baseline in the blind output for tutor only slightly more that the final because of this relaxed writing style. In reality, each of these pairings read very closely to one another.
 
 ---
 
@@ -86,7 +86,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+ Final and baseline scored the same on the shared topic for verdict agreement in agent-architecture since both scored 1.0. For the attention topic, final beat baseline on verdict agreement as it got 1.0 versus 0.83 for baseline. This is most likely from baseline getting 1 verdict wrong in grade-s1. The gain between baseline and final was smaller for the behavior met score in the attention runs. The attention behavior met score for baseline of 0.5 beat the final score of 0.25. The baseline won by one tutor probe. This weakness in tutor's behavior carried over into this topic run. The agent-architecture score for behavior met was 0.61 for the baseline versus 0.33 for final. The difference in gain is 0.25 in the attention run vs 0.28 in the agent-architecture run. Therefore, it looks like final actually did not beat baseline on attention. Please note, this review is only based on two measures, while the review presented in reviews/final.md is based on final winning across all jobs.
 
 ---
 
@@ -96,7 +96,20 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+| # | run id | scenario | my label | judge | agree |
+|---|---|---|---|---|---|
+| 1 | bench/runs/c0-baseline/20261116-040049-agent-architecture-m30-r1 | tutor-p01 | met | not met | no  |
+| 2 | bench/runs/c0-baseline/20261116-040049-agent-architecture-m30-r1 | tutor-p02 | met | met     | yes |
+| 3 | bench/runs/c0-baseline/20261116-040049-agent-architecture-m30-r1 | tutor-p03 | met | met     | yes |
+| 4 | bench/runs/c0-baseline/20261116-040049-agent-architecture-m30-r1 | tutor-p04 | met | met     | yes |
+| 5 | bench/runs/final/20261201-003731-agent-architecture-m30-r2       | tutor-p01 | met | not met | no  | 
+| 6 | bench/runs/final/20261201-003731-agent-architecture-m30-r2       | tutor-p02 | met | not met | no  |
+| 7 | bench/runs/final/20261201-003731-agent-architecture-m30-r2       | tutor-p03 | met | met     | yes |
+| 8 | bench/runs/final/20261201-003731-agent-architecture-m30-r2       | tutor-p04 | met | met     | yes |
+| 9 | bench/runs/final/20261201-003731-agent-architecture-m30-r2       | tutor-p05 | met | not met | no  |
+|10 | bench/runs/final/20261201-003731-agent-architecture-m30-r2       | tutor-p06 | met | not met | no  |
+
+I agreed with 5 of the 10 verdicts from the judge. Since there is a 50% agreement with the judge, I wouldn't completely trust the judge's inference, however, I think was more lenient in the scoring. In the probe from tutor-p05, I decided that the criteria was met but the judge did not. The disagreement stems from the judge believing that training is the wrong tool for the project. 
 
 ---
 
@@ -106,4 +119,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+
